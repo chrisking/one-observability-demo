@@ -1,0 +1,110 @@
+# Local stack for one-observability-demo, used by Claude Foundry to run and baseline
+# petlistadoptions-py on one machine. LocalStack stands in for AWS.
+#   (from claudefoundry) foundry/bin/with-secrets docker compose -f <this file> up -d --build
+# Needs Foundry's own stack running first: telemetry goes to otel-collector on foundry-net.
+# Published ports bind to ${FOUNDRY_BIND} only.
+name: foundry-target
+
+x-aws-local: &aws-local
+  AWS_ACCESS_KEY_ID: test          # LocalStack dummy credentials, not a secret
+  AWS_SECRET_ACCESS_KEY: test
+  AWS_REGION: us-east-1
+  AWS_DEFAULT_REGION: us-east-1
+
+services:
+  localstack:
+    image: localstack/localstack:2026.12.0
+    environment:
+      - LOCALSTACK_AUTH_TOKEN     # passed through by name from with-secrets
+      - SERVICES=dynamodb,s3,ssm,secretsmanager
+    volumes:
+      - ./localstack/ready.d:/etc/localstack/init/ready.d:ro
+      - ../../src/cdk/scripts/seed.json:/seed/pets.json:ro
+    healthcheck:
+      # The image has no curl; ask its Python whether the ready.d hooks finished.
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request as u; sys.exit(0 if json.load(u.urlopen('http://localhost:4566/_localstack/init/ready'))['completed'] else 1)"]
+      interval: 5s
+      retries: 30
+
+  postgres:
+    image: postgres:16.16-trixie   # production runs Aurora PostgreSQL 16.8
+    environment:
+      POSTGRES_DB: adoptions
+      POSTGRES_USER: petadmin
+      # Reachable only on this compose network (no published port), so no password.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - ./postgres/10-schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+      - ./postgres/20-seed.sql:/docker-entrypoint-initdb.d/20-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "petadmin", "-d", "adoptions"]
+      interval: 5s
+      retries: 30
+
+  petsearch:
+    build: ../../src/applications/microservices/petsearch-java
+    environment:
+      <<: *aws-local
+      # Same values as src/cdk/lib/microservices/pet-search.ts and src/cdk/bin/constants.ts.
+      PETSEARCH_PARAM_PREFIX: /petstore
+      PETSEARCH_IMAGES_CDN_URL: imagescdnurl
+      PETSEARCH_S3_BUCKET_NAME: s3bucketname
+      PETSEARCH_DYNAMODB_TABLE_NAME: dynamodbtablename
+    entrypoint: ["java", "-jar", "/app/app.jar",
+                 "--aws.local.endpoint=http://localstack:4566",
+                 "--cloud.aws.region.static=us-east-1"]
+    depends_on:
+      localstack:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/health/status"]
+      interval: 5s
+      retries: 40
+
+  # Same init container ECS uses (src/cdk/lib/constructs/ecs-service.ts).
+  adot-python-init:
+    image: public.ecr.aws/aws-observability/adot-autoinstrumentation-python:v0.12.2
+    command: ["cp", "-a", "/autoinstrumentation/.", "/otel-auto-instrumentation-python"]
+    volumes:
+      - adot-python:/otel-auto-instrumentation-python
+
+  petlistadoptions:
+    build: ../../src/applications/microservices/petlistadoptions-py
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://localstack:4566
+      APP_PET_SEARCH_URL: "http://petsearch:8080/api/search?"
+      APP_RDS_SECRET_ARN: petstore-rds-admin
+      PORT: "8080"
+      # From src/cdk/lib/stages/applications.ts, except where noted.
+      PYTHONPATH: /otel-auto-instrumentation-python/opentelemetry/instrumentation/auto_instrumentation:/app:/otel-auto-instrumentation-python
+      OTEL_RESOURCE_ATTRIBUTES: service.name=petlistadoptions-api-py,service.namespace=petadoptions,deployment.environment=foundry-local
+      OTEL_AWS_APPLICATION_SIGNALS_ENABLED: "false"   # local: no CloudWatch agent
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces   # local collector
+      OTEL_TRACES_SAMPLER: always_on                  # local: no X-Ray sampling rules
+      OTEL_PROPAGATORS: xray
+      OTEL_PYTHON_CONFIGURATOR: aws_configurator
+      OTEL_PYTHON_DISTRO: aws_distro
+    volumes:
+      - adot-python:/otel-auto-instrumentation-python:ro
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18080:8080"
+    networks: [default, foundry]
+    depends_on:
+      adot-python-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      petsearch:
+        condition: service_healthy
+
+volumes:
+  adot-python: {}
+
+networks:
+  foundry:
+    external: true
+    name: foundry-net
