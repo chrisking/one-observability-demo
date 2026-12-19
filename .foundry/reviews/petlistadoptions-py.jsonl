@@ -17,3 +17,4 @@
 {"format_version":1,"id":"r-0009","task":"r2.review","ts":"2026-12-19T20:10:52Z","status":"fixed","commit":"39f7b173"}
 {"format_version":1,"id":"r-0010","task":"r2.review","ts":"2026-12-19T20:10:52Z","status":"fixed","commit":"39f7b173"}
 {"format_version":1,"id":"r-0011","task":"r2.review","ts":"2026-12-19T20:10:52Z","status":"fixed","commit":"39f7b173"}
+{"format_version": 1, "id": "r-0009", "task": "orchestrator", "ts": "2026-12-19T20:12:19Z", "status": "open", "note": "Reopened: dropping Application Signals is a design decision for Chris (chrisking/claudefoundry#20). The fixer recorded it in the port README and the reviewer accepted that; it stays open until Chris decides."}
