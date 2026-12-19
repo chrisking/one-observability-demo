@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Per-target checks run by foundry/bin/gate: every oracle's contract suite against the
+# running service. On oracle/ branches that is the original; on port/ branches, the port.
+# Start the local stack first (.foundry/local/README.md). Override with ORACLE_BASE_URL.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+cfg="$HOME/.config/foundry/runtime.env"   # non-secret settings only (FOUNDRY_BIND)
+[[ -f "$cfg" ]] && { set -a; source "$cfg"; set +a; }
+export ORACLE_BASE_URL="${ORACLE_BASE_URL:-http://${FOUNDRY_BIND:-127.0.0.1}:18080}"
+command -v node >/dev/null || { echo "FAIL: node not installed (oracles need Node 24+)"; exit 1; }
+curl -fsS -o /dev/null --max-time 5 "$ORACLE_BASE_URL/health/status" ||
+  { echo "FAIL: service not reachable; start .foundry/local (see its README)"; exit 1; }
+for dir in .foundry/oracle/*/; do
+  [[ -d "$dir/contract" ]] || continue
+  echo "== oracle ${dir#.foundry/oracle/}"
+  node --test --test-concurrency=1 --test-reporter=dot "$dir"contract/*.test.ts
+done
