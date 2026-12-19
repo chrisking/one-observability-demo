@@ -91,8 +91,30 @@ impl Metrics {
         if let Err(e) = TextEncoder::new().encode(&self.registry.gather(), &mut buf) {
             tracing::error!("failed to encode metrics: {e}");
         }
-        buf
+        fix_le_floats(&String::from_utf8_lossy(&buf)).into_bytes()
     }
+}
+
+/// Python's client renders bucket bounds as floats (`le="1.0"`); the Rust
+/// encoder prints integral values without a fractional part (`le="1"`).
+fn fix_le_floats(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 64);
+    let mut rest = text;
+    while let Some(i) = rest.find("le=\"") {
+        let start = i + 4;
+        out.push_str(&rest[..start]);
+        rest = &rest[start..];
+        if let Some(end) = rest.find('"') {
+            let val = &rest[..end];
+            out.push_str(val);
+            if !val.is_empty() && val.bytes().all(|b| b.is_ascii_digit()) {
+                out.push_str(".0");
+            }
+            rest = &rest[end..];
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 #[cfg(test)]
