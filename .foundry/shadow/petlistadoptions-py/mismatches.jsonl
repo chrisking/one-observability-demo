@@ -125,3 +125,4 @@
 {"format_version": 1, "id": "m-0054", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
 {"format_version": 1, "id": "m-0055", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
 {"format_version": 1, "id": "m-0058", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0008", "run": "20261219T220014Z-e6bf05", "status": "open", "diff": "body line 21: 'petlistadoptions_requests_latency_seconds_bucket{endpoint=\"adoptionlist\",error=\"' vs 'petlistadoptions_requests_latency_seconds_bucket{endpoint=\"adoptionlist\",error=\"'", "count": 10}
