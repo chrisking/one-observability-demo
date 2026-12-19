@@ -15,7 +15,10 @@ RUN mkdir src && echo 'fn main() {}' > src/main.rs \
     && rm -rf src target/release/petlistadoptions-rs target/release/deps/petlistadoptions_rs-*
 
 COPY src ./src
-RUN cargo build --release --locked \
+# Source mtimes may predate the placeholder build; force a rebuild of the package.
+RUN rm -rf target/release/.fingerprint/petlistadoptions-rs-* \
+    && touch src/main.rs \
+    && cargo build --release --locked \
     && strip target/release/petlistadoptions-rs
 
 # ---- Runtime stage ----

@@ -30,3 +30,16 @@ The database secret is the Secrets Manager JSON (`host`, `port`, `username`, `pa
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 docker build -t petlistadoptions-rs .
 ```
+
+## Application Signals (explicit decision)
+
+The Python original gets Application Signals metrics (and `aws.local.service` /
+`aws.local.operation` span attributes) from ADOT auto-instrumentation. The Rust port
+does not emit them: it exports plain OTLP spans only and ignores
+`OTEL_AWS_APPLICATION_SIGNALS_*`. Consequently the `PetListAdoptionsHealthStatusSLO`
+(`CUSTOM_ENABLE_SLO`, service `petlistadoptions-api-py`, operation `GET /health/status`)
+will have no data and the service will not appear in the Application Signals map when the
+port is deployed. Prometheus metrics and X-Ray-compatible traces remain available.
+Dropping this is a known gap; restoring it requires an Application Signals metric
+pipeline (OTLP metrics to the CloudWatch agent on :4316) and the CDK SLO to target the new
+service name.
