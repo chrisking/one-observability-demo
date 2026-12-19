@@ -1,0 +1,3 @@
+# Rules for differences the shadow comparison may ignore. Every rule needs a reason;
+# the evidence pack lists them all. See docs/FOUNDRY-FORMAT.md (claudefoundry).
+format_version = 1
