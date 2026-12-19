@@ -4,6 +4,7 @@
 //! container entrypoint), `APP_PET_SEARCH_URL`, `APP_RDS_SECRET_ARN`,
 //! `CONFIG_REFRESH_INTERVAL`, the standard `AWS_*` and `OTEL_*` variables, and `RUST_LOG`.
 
+mod appsignals;
 mod config;
 mod http;
 mod metrics;

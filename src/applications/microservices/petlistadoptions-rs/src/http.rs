@@ -19,6 +19,7 @@ use opentelemetry::trace::{FutureExt as _, SpanKind, Status, TraceContextExt, Tr
 use opentelemetry::{global, KeyValue};
 use serde_json::json;
 
+use crate::appsignals::{self, Outcome};
 use crate::config::ConfigBackend;
 use crate::metrics::{Metrics, CONTENT_TYPE};
 use crate::model::HealthResponse;
@@ -149,6 +150,13 @@ async fn handle<B: ConfigBackend>(State(state): State<Arc<AppState<B>>>, req: Re
         Some(r) => format!("{} {}", method, r.path()),
         None => method.to_string(),
     };
+    let operation = match route {
+        Some(_) => span_name.clone(),
+        None => {
+            let first = path.trim_start_matches('/').split('/').next().unwrap_or("");
+            format!("{method} /{first}")
+        }
+    };
     let parent = global::get_text_map_propagator(|p| p.extract(&HeaderExtractor(&req.headers)));
     let tracer = tracer();
     let mut attrs = vec![
@@ -171,6 +179,10 @@ async fn handle<B: ConfigBackend>(State(state): State<Arc<AppState<B>>>, req: Re
         attrs.push(KeyValue::new("http.user_agent", ua.to_string()));
         attrs.push(KeyValue::new("user_agent.original", ua.to_string()));
     }
+    if appsignals::enabled() {
+        attrs.extend(appsignals::local_attributes(&operation, "LOCAL_ROOT"));
+    }
+    let started = Instant::now();
     let span = tracer
         .span_builder(span_name)
         .with_kind(SpanKind::Server)
@@ -178,8 +190,11 @@ async fn handle<B: ConfigBackend>(State(state): State<Arc<AppState<B>>>, req: Re
         .start_with_context(&tracer, &parent);
     let cx = parent.with_span(span);
 
-    let response = respond(&state, decision, &req)
-        .with_context(cx.clone())
+    let response = appsignals::LOCAL_OPERATION
+        .scope(
+            operation.clone(),
+            respond(&state, decision, &req).with_context(cx.clone()),
+        )
         .await;
 
     let span = cx.span();
@@ -189,6 +204,7 @@ async fn handle<B: ConfigBackend>(State(state): State<Arc<AppState<B>>>, req: Re
         "http.response.status_code",
         i64::from(status),
     ));
+    appsignals::record_root(&operation, started.elapsed(), Outcome::from_status(status));
     if status >= 500 {
         span.set_status(Status::error(format!("HTTP {status}")));
     }

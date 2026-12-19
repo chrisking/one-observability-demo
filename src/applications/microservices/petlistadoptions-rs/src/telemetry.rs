@@ -157,6 +157,8 @@ impl Telemetry {
             std::env::var("OTEL_PROPAGATORS").unwrap_or_else(|_| "tracecontext,baggage".into());
         global::set_text_map_propagator(TextMapCompositePropagator::new(propagators_from(&spec)));
 
+        crate::appsignals::init();
+
         let enabled =
             env_set("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") || env_set("OTEL_EXPORTER_OTLP_ENDPOINT");
         let disabled = std::env::var("OTEL_SDK_DISABLED")
@@ -203,6 +205,7 @@ impl Telemetry {
 
 impl Drop for Telemetry {
     fn drop(&mut self) {
+        crate::appsignals::shutdown();
         if let Some(p) = self.provider.take() {
             if let Err(e) = p.shutdown() {
                 tracing::warn!("tracer provider shutdown: {e}");

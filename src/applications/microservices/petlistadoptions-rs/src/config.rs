@@ -14,6 +14,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{anyhow, Context as _};
 use serde_json::Value;
+
+use crate::appsignals;
 use tokio::sync::Mutex;
 
 pub const PARAM_RDS_SECRET_ARN: &str = "/petstore/rdssecretarn";
@@ -310,6 +312,19 @@ where
     }
 }
 
+/// 4xx responses are errors; anything else that failed is a fault.
+fn sdk_outcome<E>(
+    err: &aws_sdk_ssm::error::SdkError<E, aws_sdk_ssm::config::http::HttpResponse>,
+) -> appsignals::Outcome {
+    match err.raw_response().map(|r| r.status().as_u16()) {
+        Some(code) => match appsignals::Outcome::from_status(code) {
+            appsignals::Outcome::Ok => appsignals::Outcome::Fault,
+            other => other,
+        },
+        None => appsignals::Outcome::Fault,
+    }
+}
+
 /// SSM and Secrets Manager through the AWS SDK. `AWS_ENDPOINT_URL`, region and
 /// credentials come from the standard environment, as with boto3.
 pub struct AwsBackend {
@@ -342,8 +357,8 @@ impl ConfigBackend for AwsBackend {
         for n in names {
             req = req.names(*n);
         }
-        let out = req
-            .send()
+        let remote = appsignals::Remote::new("AWS::SSM", "GetParameters");
+        let out = appsignals::observe("SSM.GetParameters", &remote, req.send(), sdk_outcome)
             .await
             .map_err(|e| sdk_error("GetParameters", e))?;
         Ok(out
@@ -354,11 +369,9 @@ impl ConfigBackend for AwsBackend {
     }
 
     async fn get_secret_string(&self, secret_id: &str) -> anyhow::Result<String> {
-        let out = self
-            .secrets
-            .get_secret_value()
-            .secret_id(secret_id)
-            .send()
+        let remote = appsignals::secrets_manager_remote(secret_id);
+        let call = self.secrets.get_secret_value().secret_id(secret_id).send();
+        let out = appsignals::observe("SecretsManager.GetSecretValue", &remote, call, sdk_outcome)
             .await
             .map_err(|e| sdk_error("GetSecretValue", e))?;
         out.secret_string()

@@ -11,6 +11,7 @@ use opentelemetry::trace::{Span as _, SpanKind, Status, TraceContextExt, Tracer}
 use opentelemetry::{global, Context, KeyValue};
 use serde_json::Value;
 
+use crate::appsignals::{self, Outcome};
 use crate::config::{ConfigBackend, ConfigManager, DbSettings};
 use crate::metrics::Metrics;
 use crate::model::{enrich, python_isoformat, Adoption, AdoptionRow};
@@ -94,23 +95,41 @@ impl<B: ConfigBackend> PetAdoptionsService<B> {
 
     async fn latest_adoptions(&self) -> anyhow::Result<Vec<AdoptionRow>> {
         let settings = self.config.db_settings().await?;
+        let remote = appsignals::postgres_remote(
+            &settings.dbname,
+            &settings.host,
+            settings.port,
+            &settings.username,
+        );
         let tracer = tracer();
+        let mut attrs = appsignals::client_span_attributes(&remote);
+        attrs.extend([
+            KeyValue::new("db.system", "postgresql"),
+            KeyValue::new("db.name", settings.dbname.clone()),
+            KeyValue::new("db.user", settings.username.clone()),
+            KeyValue::new("db.statement", ADOPTIONS_QUERY.trim().to_string()),
+            KeyValue::new("net.peer.name", settings.host.clone()),
+            KeyValue::new("net.peer.port", i64::from(settings.port)),
+        ]);
         let mut span = tracer
             .span_builder("SELECT")
             .with_kind(SpanKind::Client)
-            .with_attributes([
-                KeyValue::new("db.system", "postgresql"),
-                KeyValue::new("db.name", settings.dbname.clone()),
-                KeyValue::new("db.user", settings.username.clone()),
-                KeyValue::new("db.statement", ADOPTIONS_QUERY.trim().to_string()),
-                KeyValue::new("net.peer.name", settings.host.clone()),
-                KeyValue::new("net.peer.port", i64::from(settings.port)),
-            ])
+            .with_attributes(attrs)
             .start(&tracer);
+        let db_start = Instant::now();
         let result = match self.db_permits.acquire().await {
             Ok(_permit) => query_adoptions(&settings).await,
             Err(e) => Err(anyhow!("database permit unavailable: {e}")),
         };
+        appsignals::record_client(
+            &remote,
+            db_start.elapsed(),
+            if result.is_ok() {
+                Outcome::Ok
+            } else {
+                Outcome::Fault
+            },
+        );
         match &result {
             Ok(rows) => span.set_attribute(KeyValue::new(
                 "db.response.returned_rows",
@@ -133,20 +152,33 @@ impl<B: ConfigBackend> PetAdoptionsService<B> {
         let base = self.config.pet_search_url().await;
         let url = pet_search_url(base.as_deref(), pet_id);
         let tracer = tracer();
+        let remote = appsignals::http_remote("GET", &url);
+        let mut attrs = appsignals::client_span_attributes(&remote);
+        attrs.extend([
+            KeyValue::new("http.method", "GET"),
+            KeyValue::new("http.request.method", "GET"),
+            KeyValue::new("http.url", url.clone()),
+            KeyValue::new("url.full", url.clone()),
+        ]);
         let span = tracer
             .span_builder("GET")
             .with_kind(SpanKind::Client)
-            .with_attributes([
-                KeyValue::new("http.method", "GET"),
-                KeyValue::new("http.request.method", "GET"),
-                KeyValue::new("http.url", url.clone()),
-                KeyValue::new("url.full", url.clone()),
-            ])
+            .with_attributes(attrs)
             .start(&tracer);
         let cx = Context::current_with_span(span);
-        let result =
+        let call_start = Instant::now();
+        let (status, result) =
             opentelemetry::context::FutureExt::with_context(self.fetch_json(&url, &cx), cx.clone())
                 .await;
+        appsignals::record_client(
+            &remote,
+            call_start.elapsed(),
+            match (&result, status) {
+                (Ok(_), _) => Outcome::Ok,
+                (Err(_), Some(code)) => Outcome::from_status(code),
+                (Err(_), None) => Outcome::Fault,
+            },
+        );
         let span = cx.span();
         match result {
             Ok(v) => {
@@ -162,13 +194,26 @@ impl<B: ConfigBackend> PetAdoptionsService<B> {
         }
     }
 
-    async fn fetch_json(&self, url: &str, cx: &Context) -> anyhow::Result<Value> {
+    /// The HTTP status (when a response arrived) and the parsed body or the failure.
+    async fn fetch_json(&self, url: &str, cx: &Context) -> (Option<u16>, anyhow::Result<Value>) {
+        let mut status = None;
+        let result = self.fetch_json_inner(url, cx, &mut status).await;
+        (status, result)
+    }
+
+    async fn fetch_json_inner(
+        &self,
+        url: &str,
+        cx: &Context,
+        seen_status: &mut Option<u16>,
+    ) -> anyhow::Result<Value> {
         let mut headers = HeaderMap::new();
         global::get_text_map_propagator(|p| {
             p.inject_context(cx, &mut HeaderInjector(&mut headers))
         });
         let response = self.http.get(url).headers(headers).send().await?;
         let status = response.status();
+        *seen_status = Some(status.as_u16());
         cx.span().set_attribute(KeyValue::new(
             "http.status_code",
             i64::from(status.as_u16()),

@@ -31,15 +31,13 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 docker build -t petlistadoptions-rs .
 ```
 
-## Application Signals (explicit decision)
+## Application Signals
 
-The Python original gets Application Signals metrics (and `aws.local.service` /
-`aws.local.operation` span attributes) from ADOT auto-instrumentation. The Rust port
-does not emit them: it exports plain OTLP spans only and ignores
-`OTEL_AWS_APPLICATION_SIGNALS_*`. Consequently the `PetListAdoptionsHealthStatusSLO`
-(`CUSTOM_ENABLE_SLO`, service `petlistadoptions-api-py`, operation `GET /health/status`)
-will have no data and the service will not appear in the Application Signals map when the
-port is deployed. Prometheus metrics and X-Ray-compatible traces remain available.
-Dropping this is a known gap; restoring it requires an Application Signals metric
-pipeline (OTLP metrics to the CloudWatch agent on :4316) and the CDK SLO to target the new
-service name.
+With `OTEL_AWS_APPLICATION_SIGNALS_ENABLED=true` the service exports Application Signals
+metrics like ADOT does for the original: `Latency` (ms), `Error` and `Fault` delta exponential
+histograms (scope `AwsSpanMetricsProcessor`) over OTLP http/protobuf to
+`OTEL_AWS_APPLICATION_SIGNALS_EXPORTER_ENDPOINT`, one LOCAL_ROOT series per route and one
+CLIENT series per dependency call (petsearch, the Postgres `SELECT`, SSM `GetParameters`,
+Secrets Manager `GetSecretValue`). Spans carry the same `aws.local.*` / `aws.remote.*`
+attributes. The service name comes from `OTEL_SERVICE_NAME` or `OTEL_RESOURCE_ATTRIBUTES`;
+`OTEL_METRIC_EXPORT_INTERVAL` (ms, default 60000) sets the export interval.
