@@ -1,0 +1,8 @@
+# Claude Foundry state for this repository. Spec: https://github.com/chrisking/claudefoundry/blob/main/docs/FOUNDRY-FORMAT.md
+format_version = 1
+created = "2026-12-19T18:15:52Z"
+created_by = "foundry 0.1.0"
+
+[target]
+name = "one-observability-demo"
+repo = "chrisking/one-observability-demo"

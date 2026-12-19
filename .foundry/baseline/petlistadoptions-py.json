@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "service": "petlistadoptions-py",
+  "otel_service": "petlistadoptions-api-py",
+  "commit": "1fb1c57a",
+  "environment": "compose+localstack",
+  "window": {
+    "start": "2026-12-19T18:13:48Z",
+    "end": "2026-12-19T18:18:49Z"
+  },
+  "load": {
+    "tool": "foundry baseline",
+    "request": "GET /api/adoptionlist/",
+    "concurrency": 4,
+    "duration_s": 300.0,
+    "warmup_s": 30.0
+  },
+  "latency_ms": {
+    "source": "otel spanmetrics (server spans)",
+    "p50": 125.5,
+    "p90": 145.9,
+    "p99": 174.9
+  },
+  "requests": 2463,
+  "error_rate": 0.0,
+  "client": {
+    "requests": 2463,
+    "rps": 8.21,
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 481.6,
+      "p90": 506.1,
+      "p99": 665.6,
+      "mean": 487.5
+    }
+  },
+  "sweep": [
+    {
+      "concurrency": 1,
+      "rps": 8.27,
+      "p50_ms": 118.1,
+      "p99_ms": 136.3,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 2,
+      "rps": 8.33,
+      "p50_ms": 239.0,
+      "p99_ms": 265.5,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 4,
+      "rps": 8.4,
+      "p50_ms": 479.3,
+      "p99_ms": 541.1,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 8,
+      "rps": 8.6,
+      "p50_ms": 953.6,
+      "p99_ms": 1053.9,
+      "error_rate": 0.0
+    }
+  ],
+  "resources": {
+    "container": "foundry-target-petlistadoptions-1",
+    "cpu_millicores_avg": 209,
+    "memory_mb_max": 86.7,
+    "image_mb": 538.9
+  },
+  "repo_history": {
+    "path": "src/applications/microservices/petlistadoptions-py",
+    "window_days": 365,
+    "commits": 5,
+    "commits_per_month": 0.42,
+    "last_commit": "2026-12-07T19:47:38-08:00"
+  }
+}
