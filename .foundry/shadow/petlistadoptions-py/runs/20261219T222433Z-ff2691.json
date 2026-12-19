@@ -1,0 +1,54 @@
+{
+ "format_version": 1,
+ "run": "20261219T222433Z-ff2691",
+ "service": "petlistadoptions-py",
+ "original": "55b4f882",
+ "port": "b600894e",
+ "traffic": {
+  "recorded": 20,
+  "generated": 106
+ },
+ "phases": {
+  "steady": 126,
+  "concurrent": 56,
+  "petsearch-down": 6,
+  "petsearch-recovered": 7,
+  "postgres-down": 6,
+  "postgres-recovered": 7
+ },
+ "pairs": 208,
+ "requests": 208,
+ "matched": 208,
+ "mismatched": 0,
+ "normalized_by_rule": {
+  "date-header": 208,
+  "docs-endpoints-dropped": 3,
+  "error-detail-text": 3,
+  "metrics-order": 10,
+  "metrics-own-families": 10,
+  "metrics-values": 10,
+  "server-banner": 208
+ },
+ "rules_sha256": "5fa055a663c4837a965ee0cdcc7c3b4b2f55d2135b0ed5bcc36298456eba4c99",
+ "mismatches": {
+  "added": [],
+  "fixed": [
+   "m-0045",
+   "m-0058"
+  ],
+  "normalized": [
+   "m-0041",
+   "m-0042",
+   "m-0046",
+   "m-0049",
+   "m-0050",
+   "m-0051",
+   "m-0052",
+   "m-0053",
+   "m-0054",
+   "m-0055"
+  ],
+  "still_open": []
+ },
+ "open": []
+}

@@ -129,3 +129,15 @@
 {"format_version": 1, "id": "m-0008", "run": "20261219T220249Z-8e75a6", "status": "open", "diff": "body line 21: '...bucket{endpoint=\"adoptionlist\",error=\"false\",le=\"1.0\"}' vs '...bucket{endpoint=\"adoptionlist\",error=\"false\",le=\"1\"}'", "count": 10}
 {"format_version": 1, "id": "m-0008", "run": "20261219T220908Z-661c87", "status": "normalized", "rule": "date-header, metrics-order, metrics-own-families, metrics-values, server-banner"}
 {"format_version": 1, "id": "m-0008", "run": "correction", "status": "normalized", "note": "Two differences were tracked under this id because all text-body differences on a route shared one key (fixed in claudefoundry#35). Recorded in run 20261219T215309Z-9b3015: runtime metric families (python_* vs process_*), normalized by metrics-own-families, metrics-values and metrics-order. Surfaced in run 20261219T215718Z-ad908b once those rules applied: histogram le=\"1.0\" vs le=\"1\", fixed by the port in 7e11bac2 (port run 20261219T220426Z-deb2e0) and confirmed gone in shadow run 20261219T220908Z-661c87."}
+{"format_version": 1, "id": "m-0041", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0042", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0045", "run": "20261219T222433Z-ff2691", "status": "fixed", "commit": "b600894e"}
+{"format_version": 1, "id": "m-0046", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0049", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0050", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0051", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0052", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0053", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0054", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0055", "run": "20261219T222433Z-ff2691", "status": "normalized", "rule": "date-header, docs-endpoints-dropped, server-banner"}
+{"format_version": 1, "id": "m-0058", "run": "20261219T222433Z-ff2691", "status": "fixed", "commit": "b600894e"}
