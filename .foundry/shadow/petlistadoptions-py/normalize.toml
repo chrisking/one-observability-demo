@@ -47,3 +47,14 @@ path = "$.detail"
 statuses = [500]
 action = "ignore"
 reason = "On a dependency failure both return 500 {detail: <string>}; the text is the database driver's message (psycopg2 vs tokio-postgres). The approved oracle requires only that detail is a string (oracle README, faults). 404 and 405 details are still compared exactly."
+
+[[rule]]
+id = "docs-endpoints-dropped"
+where = "response"
+action = "replace"
+side = "primary"
+paths = '^/(docs|redoc|openapi\.json)$'
+status = 404
+content_type = "application/json"
+body = '{"detail":"Not Found"}'
+reason = "Decided by Chris (chrisking/claudefoundry#33, /approve 2): the port drops FastAPI's default /docs, /redoc and /openapi.json. No caller uses them, and they expose the API's shape. The port must answer them like any unknown path: 404 {\"detail\":\"Not Found\"}."
