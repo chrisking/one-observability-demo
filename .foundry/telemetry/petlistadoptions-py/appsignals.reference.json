@@ -280,5 +280,9 @@
    },
    "attribute_keys_present": []
   }
- ]
+ ],
+ "resource_attributes": {
+  "aws.local.service": "petlistadoptions-api-py",
+  "service.name": "petlistadoptions-api-py"
+ }
 }
