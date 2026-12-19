@@ -149,9 +149,18 @@ pub type Clock = Arc<dyn Fn() -> f64 + Send + Sync>;
 pub struct ConfigManager<B: ConfigBackend> {
     backend: B,
     refresh_interval: i64,
-    params: Mutex<Params>,
-    secret: Mutex<SecretCache>,
+    // Plain data behind short-lived std locks, never held across an await.
+    params: std::sync::Mutex<Params>,
+    secret: std::sync::Mutex<SecretCache>,
+    // Single-flight gates: one task talks to AWS at a time, without blocking readers
+    // of the cached data.
+    params_gate: Mutex<()>,
+    secret_gate: Mutex<()>,
     clock: Clock,
+}
+
+fn lock<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 impl<B: ConfigBackend> ConfigManager<B> {
@@ -169,74 +178,111 @@ impl<B: ConfigBackend> ConfigManager<B> {
         let mgr = Self {
             backend,
             refresh_interval,
-            params: Mutex::new(Params {
+            params: std::sync::Mutex::new(Params {
                 pet_search_url: env_url,
                 rds_secret_arn: env_arn,
                 last_fetch: 0.0,
             }),
-            secret: Mutex::new(SecretCache::default()),
+            secret: std::sync::Mutex::new(SecretCache::default()),
+            params_gate: Mutex::new(()),
+            secret_gate: Mutex::new(()),
             clock,
         };
         if need_ssm {
-            let mut p = mgr.params.lock().await;
-            mgr.fetch_parameters(&mut p).await;
+            mgr.fetch_parameters().await;
         }
         mgr
     }
 
-    async fn fetch_parameters(&self, p: &mut Params) {
+    /// Fetch from SSM without holding any data lock across the network call.
+    async fn fetch_parameters(&self) {
         match self
             .backend
             .get_parameters(&[PARAM_RDS_SECRET_ARN, PARAM_SEARCH_API_URL])
             .await
         {
             Ok(values) => {
-                for (name, value) in values {
-                    match name.as_str() {
-                        PARAM_RDS_SECRET_ARN => p.rds_secret_arn = Some(value),
-                        PARAM_SEARCH_API_URL => p.pet_search_url = Some(value),
-                        _ => {}
+                {
+                    let mut p = lock(&self.params);
+                    for (name, value) in values {
+                        match name.as_str() {
+                            PARAM_RDS_SECRET_ARN => p.rds_secret_arn = Some(value),
+                            PARAM_SEARCH_API_URL => p.pet_search_url = Some(value),
+                            _ => {}
+                        }
                     }
+                    p.last_fetch = (self.clock)();
                 }
-                p.last_fetch = (self.clock)();
                 tracing::info!("Parameter Store values refreshed");
             }
             Err(e) => tracing::error!("Failed to fetch from Parameter Store: {e:#}"),
         }
     }
 
-    /// The petsearch base URL, refreshing the SSM parameters first when due.
-    pub async fn pet_search_url(&self) -> Option<String> {
-        let mut p = self.params.lock().await;
-        if refresh_due(self.refresh_interval, (self.clock)(), p.last_fetch) {
-            self.fetch_parameters(&mut p).await;
-        }
-        p.pet_search_url.clone()
+    fn params_due(&self) -> bool {
+        let last = lock(&self.params).last_fetch;
+        refresh_due(self.refresh_interval, (self.clock)(), last)
     }
 
-    async fn fetch_secret(&self, cache: &mut SecretCache) -> anyhow::Result<()> {
-        let secret_id = self.params.lock().await.rds_secret_arn.clone();
+    /// The petsearch base URL, refreshing the SSM parameters first when due. While another
+    /// task is already refreshing, the current value is used instead of waiting.
+    pub async fn pet_search_url(&self) -> Option<String> {
+        if self.params_due() {
+            if let Ok(_gate) = self.params_gate.try_lock() {
+                if self.params_due() {
+                    self.fetch_parameters().await;
+                }
+            }
+        }
+        lock(&self.params).pet_search_url.clone()
+    }
+
+    async fn fetch_secret(&self) -> anyhow::Result<()> {
+        let secret_id = lock(&self.params).rds_secret_arn.clone();
         let raw = match secret_id.as_deref() {
             Some(LOCAL_SECRET_ID) => self.backend.read_local_secret().await?,
             Some(id) => self.backend.get_secret_string(id).await?,
             None => return Err(anyhow!("database secret id is not configured")),
         };
-        cache.data = Some(serde_json::from_str(&raw).context("database secret is not valid JSON")?);
-        cache.last_fetch = (self.clock)();
+        let data = serde_json::from_str(&raw).context("database secret is not valid JSON")?;
+        {
+            let mut cache = lock(&self.secret);
+            cache.data = Some(data);
+            cache.last_fetch = (self.clock)();
+        }
         tracing::info!("Database secret refreshed");
         Ok(())
+    }
+
+    /// (empty, due)
+    fn secret_state(&self) -> (bool, bool) {
+        let c = lock(&self.secret);
+        (
+            c.is_empty(),
+            refresh_due(self.refresh_interval, (self.clock)(), c.last_fetch),
+        )
     }
 
     /// Database settings from the (cached, refreshed when due) secret.
     pub async fn db_settings(&self) -> anyhow::Result<DbSettings> {
         let result = async {
-            let mut cache = self.secret.lock().await;
-            if cache.is_empty()
-                || refresh_due(self.refresh_interval, (self.clock)(), cache.last_fetch)
-            {
-                self.fetch_secret(&mut cache).await?;
+            let (empty, due) = self.secret_state();
+            if empty {
+                // Nothing cached to fall back on: wait our turn (the fetch is time-bounded).
+                let _gate = self.secret_gate.lock().await;
+                let (empty, due) = self.secret_state();
+                if empty || due {
+                    self.fetch_secret().await?;
+                }
+            } else if due {
+                // Keep serving the cached secret while one task refreshes it.
+                if let Ok(_gate) = self.secret_gate.try_lock() {
+                    if self.secret_state().1 {
+                        self.fetch_secret().await?;
+                    }
+                }
             }
-            DbSettings::from_secret(cache.data.as_ref().unwrap_or(&Value::Null))
+            DbSettings::from_secret(lock(&self.secret).data.as_ref().unwrap_or(&Value::Null))
         }
         .await;
         match &result {
@@ -273,7 +319,16 @@ pub struct AwsBackend {
 
 impl AwsBackend {
     pub async fn from_env() -> Self {
-        let conf = aws_config::load_from_env().await;
+        // Bound every call so a black-holed endpoint can't wedge callers.
+        let timeouts = aws_config::timeout::TimeoutConfig::builder()
+            .connect_timeout(std::time::Duration::from_secs(10))
+            .operation_attempt_timeout(std::time::Duration::from_secs(30))
+            .operation_timeout(std::time::Duration::from_secs(60))
+            .build();
+        let conf = aws_config::defaults(aws_config::BehaviorVersion::latest())
+            .timeout_config(timeouts)
+            .load()
+            .await;
         Self {
             ssm: aws_sdk_ssm::Client::new(&conf),
             secrets: aws_sdk_secretsmanager::Client::new(&conf),

@@ -37,10 +37,13 @@ pub const ADOPTIONS_QUERY: &str = "
 /// `requests.get(url, timeout=30)`
 const PET_SEARCH_TIMEOUT: Duration = Duration::from_secs(30);
 const DB_CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
+/// Upper bound on simultaneous Postgres connections (the original held at most one).
+const MAX_DB_CONNECTIONS: usize = 10;
 
 pub struct PetAdoptionsService<B: ConfigBackend> {
     config: ConfigManager<B>,
     http: reqwest::Client,
+    db_permits: tokio::sync::Semaphore,
     pub metrics: Arc<Metrics>,
 }
 
@@ -58,6 +61,7 @@ impl<B: ConfigBackend> PetAdoptionsService<B> {
         Ok(Self {
             config,
             http,
+            db_permits: tokio::sync::Semaphore::new(MAX_DB_CONNECTIONS),
             metrics,
         })
     }
@@ -103,7 +107,10 @@ impl<B: ConfigBackend> PetAdoptionsService<B> {
                 KeyValue::new("net.peer.port", i64::from(settings.port)),
             ])
             .start(&tracer);
-        let result = query_adoptions(&settings).await;
+        let result = match self.db_permits.acquire().await {
+            Ok(_permit) => query_adoptions(&settings).await,
+            Err(e) => Err(anyhow!("database permit unavailable: {e}")),
+        };
         match &result {
             Ok(rows) => span.set_attribute(KeyValue::new(
                 "db.response.returned_rows",
