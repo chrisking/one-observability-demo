@@ -1,0 +1,284 @@
+{
+ "format_version": 1,
+ "about": "Application Signals metrics the original (petlistadoptions-py under ADOT Python 0.12.2, OTEL_AWS_APPLICATION_SIGNALS_ENABLED=true) sent to the CloudWatch agent endpoint, captured on the local stack on 2026-12-19 by a sink collector on :4316. Every series here must also come from the port. Values of attribute_keys_present vary per environment, so only their presence is checked. Operations for unrouted paths are omitted because they depend on the request path.",
+ "endpoint_env": {
+  "metrics": "OTEL_AWS_APPLICATION_SIGNALS_EXPORTER_ENDPOINT",
+  "traces": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+ },
+ "scope": "AwsSpanMetricsProcessor",
+ "series": [
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SSM",
+    "aws.remote.operation": "GetParameters",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SSM",
+    "aws.remote.operation": "GetParameters",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SSM",
+    "aws.remote.operation": "GetParameters",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SecretsManager",
+    "aws.remote.operation": "GetSecretValue",
+    "aws.remote.resource.type": "AWS::SecretsManager::Secret",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.id",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier",
+    "aws.remote.resource.region"
+   ]
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SecretsManager",
+    "aws.remote.operation": "GetSecretValue",
+    "aws.remote.resource.type": "AWS::SecretsManager::Secret",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.id",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier",
+    "aws.remote.resource.region"
+   ]
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "AWS::SecretsManager",
+    "aws.remote.operation": "GetSecretValue",
+    "aws.remote.resource.type": "AWS::SecretsManager::Secret",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.id",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier",
+    "aws.remote.resource.region"
+   ]
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "petsearch:8080",
+    "aws.remote.operation": "GET /api",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "petsearch:8080",
+    "aws.remote.operation": "GET /api",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "petsearch:8080",
+    "aws.remote.operation": "GET /api",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "postgresql",
+    "aws.remote.operation": "SELECT",
+    "aws.remote.resource.type": "DB::Connection",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.db.user",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "postgresql",
+    "aws.remote.operation": "SELECT",
+    "aws.remote.resource.type": "DB::Connection",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.db.user",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.remote.service": "postgresql",
+    "aws.remote.operation": "SELECT",
+    "aws.remote.resource.type": "DB::Connection",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.db.user",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petlistadoptions-api-py",
+    "aws.local.operation": "GET /api/adoptionlist/",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  }
+ ]
+}
