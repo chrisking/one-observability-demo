@@ -41,3 +41,7 @@ CLIENT series per dependency call (petsearch, the Postgres `SELECT`, SSM `GetPar
 Secrets Manager `GetSecretValue`). Spans carry the same `aws.local.*` / `aws.remote.*`
 attributes. The service name comes from `OTEL_SERVICE_NAME` or `OTEL_RESOURCE_ATTRIBUTES`;
 `OTEL_METRIC_EXPORT_INTERVAL` (ms, default 60000) sets the export interval.
+
+## Image size
+
+The runtime image ships the original's `dbload-simulation-scripts/` (at `/app/dbload-simulation-scripts`) plus `postgresql-client`, `jq` and the AWS CLI (pip-installed, as in the original). This makes the image considerably larger than a bare Rust runtime image (python3 and the AWS CLI dominate).

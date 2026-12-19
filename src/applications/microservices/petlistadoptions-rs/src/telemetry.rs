@@ -15,7 +15,6 @@ use opentelemetry::trace::{SpanContext, SpanId, TraceContextExt, TraceFlags, Tra
 use opentelemetry::{global, Context};
 use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
 use opentelemetry_sdk::trace::SdkTracerProvider;
-use opentelemetry_sdk::Resource;
 
 pub const TRACER_NAME: &str = "petlistadoptions-rs";
 
@@ -187,7 +186,7 @@ impl Telemetry {
             Ok(exporter) => {
                 let provider = SdkTracerProvider::builder()
                     .with_batch_exporter(exporter)
-                    .with_resource(Resource::builder().build())
+                    .with_resource(crate::appsignals::telemetry_resource())
                     .build();
                 global::set_tracer_provider(provider.clone());
                 tracing::info!("exporting traces over OTLP");

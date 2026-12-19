@@ -25,12 +25,17 @@ RUN rm -rf target/release/.fingerprint/petlistadoptions-rs-* \
 FROM public.ecr.aws/docker/library/debian:bookworm-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && apt-get install -y --no-install-recommends ca-certificates curl jq postgresql-client python3 python3-pip \
+    && pip3 install --no-cache-dir --break-system-packages awscli \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 1000 appuser
 
 WORKDIR /app
 COPY --from=builder /build/target/release/petlistadoptions-rs /usr/local/bin/petlistadoptions-rs
+
+COPY dbload-simulation-scripts ./dbload-simulation-scripts
+RUN chmod +x ./dbload-simulation-scripts/*.sh \
+    && chown -R appuser:appuser /app
 
 ENV PORT=8080 \
     HOST=0.0.0.0

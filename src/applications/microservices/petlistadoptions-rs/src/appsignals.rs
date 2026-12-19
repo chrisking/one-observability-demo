@@ -93,6 +93,16 @@ fn env_flag(name: &str) -> bool {
 }
 
 /// `service.name` from `OTEL_SERVICE_NAME` or `OTEL_RESOURCE_ATTRIBUTES`.
+/// Resource shared by the meter and trace providers: `service.name` plus the
+/// `aws.local.service` attribute that ADOT sets.
+pub fn telemetry_resource() -> Resource {
+    let name = service_name();
+    Resource::builder()
+        .with_attribute(opentelemetry::KeyValue::new("service.name", name.clone()))
+        .with_attribute(opentelemetry::KeyValue::new("aws.local.service", name))
+        .build()
+}
+
 pub fn service_name() -> String {
     if let Ok(n) = std::env::var("OTEL_SERVICE_NAME") {
         if !n.trim().is_empty() {
@@ -160,7 +170,7 @@ pub fn init() {
     let provider = SdkMeterProvider::builder()
         .with_reader(reader)
         .with_view(view)
-        .with_resource(Resource::builder().build())
+        .with_resource(crate::appsignals::telemetry_resource())
         .build();
     let meter = provider.meter(SCOPE);
     let signals = Signals {
