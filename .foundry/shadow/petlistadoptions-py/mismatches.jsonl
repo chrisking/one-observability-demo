@@ -113,3 +113,15 @@
 {"format_version": 1, "id": "m-0062", "run": "20261219T215718Z-ad908b", "status": "normalized", "rule": "date-header, server-banner"}
 {"format_version": 1, "id": "m-0063", "run": "20261219T215718Z-ad908b", "status": "normalized", "rule": "date-header, server-banner"}
 {"format_version": 1, "id": "m-0064", "run": "20261219T215718Z-ad908b", "status": "normalized", "rule": "date-header, error-detail-text, server-banner"}
+{"format_version": 1, "id": "m-0041", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0042", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0045", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0046", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0049", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0050", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0051", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0052", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0053", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0054", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0055", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
+{"format_version": 1, "id": "m-0058", "run": "hold", "status": "open", "hold": "chrisking/claudefoundry#33"}
