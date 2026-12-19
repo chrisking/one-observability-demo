@@ -166,7 +166,22 @@ impl Telemetry {
             tracing::info!("OTLP endpoint not set; traces are not exported");
             return Self { provider: None };
         }
-        match opentelemetry_otlp::SpanExporter::builder().build() {
+        let protocol = std::env::var("OTEL_EXPORTER_OTLP_TRACES_PROTOCOL")
+            .or_else(|_| std::env::var("OTEL_EXPORTER_OTLP_PROTOCOL"))
+            .unwrap_or_else(|_| "http/protobuf".into());
+        let built = match protocol.trim() {
+            "grpc" => opentelemetry_otlp::SpanExporter::builder()
+                .with_tonic()
+                .build(),
+            "http/protobuf" => opentelemetry_otlp::SpanExporter::builder()
+                .with_http()
+                .build(),
+            other => {
+                tracing::error!("unsupported OTLP protocol {other:?}; traces are not exported");
+                return Self { provider: None };
+            }
+        };
+        match built {
             Ok(exporter) => {
                 let provider = SdkTracerProvider::builder()
                     .with_batch_exporter(exporter)
