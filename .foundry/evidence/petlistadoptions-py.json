@@ -1,0 +1,308 @@
+{
+ "format_version": 1,
+ "service": "petlistadoptions-py",
+ "port_path": "src/applications/microservices/petlistadoptions-rs",
+ "generated": "2026-12-20T14:21:16Z",
+ "port_commit": "15a237b2",
+ "base": "07d01583",
+ "oracle": {
+  "manifest_sha256": "f9aef855576e7e4579ec4b8688a893bdd2813d4859bce08217c9706ebd0a1878",
+  "manifest_files": 11,
+  "manifest_ok": true,
+  "manifest_mismatches": [],
+  "freeze_commit": "07d01583",
+  "changed_since_freeze": [],
+  "weakened": 0,
+  "results": {
+   "contract": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+   },
+   "faults": {
+    "tests": 6,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 2,
+    "todo": 0,
+    "cancelled": 0
+   }
+  },
+  "tests": 17,
+  "passed": 17
+ },
+ "unit_tests": {
+  "run": "20261219T220426Z-deb2e0",
+  "step": "r1.check",
+  "passed": 27,
+  "failed": 0
+ },
+ "shadow": {
+  "runs": 6,
+  "first_run": {
+   "run": "20261219T215309Z-9b3015",
+   "requests": 186,
+   "mismatched": 186
+  },
+  "last_run": {
+   "run": "20261219T222433Z-ff2691",
+   "port": "b600894e",
+   "traffic": {
+    "recorded": 20,
+    "generated": 106
+   },
+   "phases": {
+    "steady": 126,
+    "concurrent": 56,
+    "petsearch-down": 6,
+    "petsearch-recovered": 7,
+    "postgres-down": 6,
+    "postgres-recovered": 7
+   },
+   "requests": 208,
+   "matched": 208,
+   "mismatched": 0,
+   "normalized_by_rule": {
+    "date-header": 208,
+    "docs-endpoints-dropped": 3,
+    "error-detail-text": 3,
+    "metrics-order": 10,
+    "metrics-own-families": 10,
+    "metrics-values": 10,
+    "server-banner": 208
+   }
+  },
+  "open_mismatches": 0,
+  "mismatches": {
+   "normalized": 64
+  },
+  "fixed": [
+   "m-0008"
+  ],
+  "recorded_traffic": {
+   "petsite-local": 20
+  },
+  "rules": [
+   {
+    "id": "server-banner",
+    "reason": "uvicorn adds `server: uvicorn`; the port sends no banner. No caller reads it (petsite and the agents only parse the JSON body), and omitting a framework banner is the safer default.",
+    "action": "ignore"
+   },
+   {
+    "id": "date-header",
+    "reason": "The HTTP Date header comes from each server's clock at response time; the two responses can straddle a second boundary.",
+    "action": "ignore"
+   },
+   {
+    "id": "metrics-own-families",
+    "reason": "Runtime families differ by language (python_gc_*, python_info, process_* vs the Rust process collector). The oracle README already excludes them; only the service's own petlistadoptions_* families are compared.",
+    "action": "keep_lines"
+   },
+   {
+    "id": "metrics-values",
+    "reason": "Counter and histogram values depend on how much traffic each process has seen since it started (the original also takes container health checks), so names and label sets are compared, not values. The oracle checks the counting behavior itself.",
+    "action": "regex"
+   },
+   {
+    "id": "metrics-order",
+    "reason": "Exposition order of series within the text format carries no meaning.",
+    "action": "sort_lines"
+   },
+   {
+    "id": "error-detail-text",
+    "reason": "On a dependency failure both return 500 {detail: <string>}; the text is the database driver's message (psycopg2 vs tokio-postgres). The approved oracle requires only that detail is a string (oracle README, faults). 404 and 405 details are still compared exactly.",
+    "action": "ignore"
+   },
+   {
+    "id": "docs-endpoints-dropped",
+    "reason": "Decided by Chris (chrisking/claudefoundry#33, /approve 2): the port drops FastAPI's default /docs, /redoc and /openapi.json. No caller uses them, and they expose the API's shape. The port must answer them like any unknown path: 404 {\"detail\":\"Not Found\"}.",
+    "action": "replace"
+   }
+  ]
+ },
+ "unsafe_blocks": 0,
+ "unsafe_missing_safety": [],
+ "reviews": {
+  "total": 13,
+  "by_status": {
+   "fixed": 8,
+   "open": 3,
+   "wontfix": 2
+  },
+  "open": [
+   {
+    "id": "r-0003",
+    "severity": "nit",
+    "file": "src/applications/microservices/petlistadoptions-rs/src/service.rs",
+    "summary": "Postgres is always plaintext (NoTls), while psycopg2 defaults to sslmode=prefer and encrypts when the server supports it. Credentials and results cross the network unencrypted, and the port cannot connect at all if rds.force_ssl=1. No TLS connector for tokio-postgres is in the allowed crates; needs a decision."
+   },
+   {
+    "id": "r-0004",
+    "severity": "nit",
+    "file": "src/applications/microservices/petlistadoptions-rs/src/service.rs",
+    "summary": "adoption_date is always converted to UTC and printed with +00:00, while the original prints it in the DB session's time zone, so output differs if the DB time zone is not UTC. The port also returns a 500 on a TIMESTAMP WITHOUT TIME ZONE column, which Python formats without an offset. Current seeders use TIMESTAMPTZ, so the oracle does not catch either case."
+   },
+   {
+    "id": "r-0007",
+    "severity": "nit",
+    "file": "src/applications/microservices/petlistadoptions-rs/src/service.rs",
+    "summary": "No deadline on waiting for one of the 10 DB connection slots (db_permits.acquire()) or on client.query (connect_timeout covers only the connect). After a DB failover leaves 10 connections half-open, they hang until TCP keepalive drops them (~2h by default), and every later /api/adoptionlist/ request queues behind them while /health/status still returns 200, so the orchestrator never restarts the task. The original also hangs, but because it blocks its event loop, its health check fails and the container gets replaced. Wrap the slot wait and the query in tokio::time::timeout, or set statement_timeout."
+   }
+  ],
+  "decided": [
+   {
+    "id": "r-0009",
+    "decided_in": "chrisking/claudefoundry#20",
+    "decision": "Option 1: the Rust port emits Application Signals data the way ADOT does for the original. With OTEL_AWS_APPLICATION_SIGNALS_ENABLED=true, export Latency (ms), Error and Fault as delta exponential histograms (scope AwsSpanMetricsProcessor) over OTLP http/protobuf to OTEL_AWS_APPLICATION_SIGNALS_EXPORTER_ENDPOINT, with one LOCAL_ROOT series per route and one CLIENT series per dependency call (petsearch, the Postgres SELECT, SSM GetParameters, Secrets Manager GetSecretValue), and set the same aws.* attributes on spans sent to OTEL_EXPORTER_OTLP_TRACES_ENDPOINT. The exact series and attributes required are in /work/.foundry/telemetry/petlistadoptions-py/appsignals.reference.json, and the integration step checks them (image-telemetry). Remove the README section that records dropping Application Signals.",
+    "status": "fixed"
+   },
+   {
+    "id": "r-0012",
+    "decided_in": "chrisking/claudefoundry#25",
+    "decision": "Option 1: keep parity. The Rust image ships the original's dbload-simulation-scripts/ (copy them from ../petlistadoptions-py/dbload-simulation-scripts into the port directory so the build context has them, made executable, at the same path relative to the working directory as in the original image) and installs the same tools in the runtime stage: postgresql-client, jq, and the AWS CLI (the original pip-installs awscli). Keep the service binary and its behavior unchanged. Note the image-size cost in the port README.",
+    "status": "fixed"
+   }
+  ]
+ },
+ "spend": {
+  "usd": 9.67,
+  "estimate_usd": null,
+  "tasks": 30,
+  "runs": 7,
+  "by_role": {
+   "fixer (claude-sonnet-5-5)": 1.22,
+   "implementer (claude-opus-5-5)": 2.23,
+   "reviewer (claude-opus-5-5)": 6.22
+  },
+  "by_run": {
+   "20261219T191725Z-3bd0d0": 0.0,
+   "20261219T191911Z-8352d5": 3.5,
+   "20261219T194240Z-eef0b5": 2.65,
+   "20261219T200438Z-4bb49a": 0.68,
+   "20261219T203019Z-2110e8": 1.64,
+   "20261219T204715Z-fa672a": 0.73,
+   "20261219T220426Z-deb2e0": 0.47
+  },
+  "tokens_in": 12829651,
+  "tokens_out": 164982
+ },
+ "code": {
+  "original_loc": 308,
+  "port_loc": 2153,
+  "port_diffstat": "26 files changed, 7560 insertions(+)",
+  "branch_commits": 49
+ },
+ "before": "baseline/petlistadoptions-py.json",
+ "before_perf": {
+  "p50": 125.5,
+  "p90": 145.9,
+  "p99": 174.9,
+  "client_p50": 481.6,
+  "client_p99": 665.6,
+  "requests": 2463,
+  "error_rate": 0.0,
+  "cpu_millicores_avg": 209,
+  "memory_mb_max": 86.7,
+  "image_mb": 538.9,
+  "sweep_rps": {
+   "1": 8.27,
+   "2": 8.33,
+   "4": 8.4,
+   "8": 8.6
+  },
+  "sweep_p99": {
+   "1": 136.3,
+   "2": 265.5,
+   "4": 541.1,
+   "8": 1053.9
+  },
+  "commit": "1fb1c57a",
+  "window": {
+   "start": "2026-12-19T18:13:48Z",
+   "end": "2026-12-19T18:18:49Z"
+  }
+ },
+ "control_perf": {
+  "p50": 125.1,
+  "p90": 145.1,
+  "p99": 149.6,
+  "client_p50": 481.7,
+  "client_p99": 537.6,
+  "requests": 2469,
+  "error_rate": 0.0,
+  "cpu_millicores_avg": 207,
+  "memory_mb_max": 81.6,
+  "image_mb": 538.9,
+  "sweep_rps": {
+   "1": 8.47,
+   "2": 8.53,
+   "4": 8.67,
+   "8": 8.87,
+   "16": 9.33,
+   "32": 10.33
+  },
+  "sweep_p99": {
+   "1": 133.2,
+   "2": 254.0,
+   "4": 563.9,
+   "8": 1026.5,
+   "16": 2041.9,
+   "32": 4260.4
+  },
+  "commit": "9f50c820",
+  "window": {
+   "start": "2026-12-20T14:11:32Z",
+   "end": "2026-12-20T14:16:33Z"
+  }
+ },
+ "after_file": "baseline/petlistadoptions-rs.json",
+ "after": {
+  "latency_ms": {
+   "p50": 400.2,
+   "p90": 481.1,
+   "p99": 499.3
+  },
+  "error_rate": 0.0,
+  "resources": {
+   "cpu_millicores_avg": 34,
+   "memory_mb_max": 11.9,
+   "image_mb": 501.4
+  }
+ },
+ "after_perf": {
+  "p50": 400.2,
+  "p90": 481.1,
+  "p99": 499.3,
+  "client_p50": 332.1,
+  "client_p99": 380.3,
+  "requests": 3575,
+  "error_rate": 0.0,
+  "cpu_millicores_avg": 34,
+  "memory_mb_max": 11.9,
+  "image_mb": 501.4,
+  "sweep_rps": {
+   "1": 10.07,
+   "2": 11.6,
+   "4": 12.27,
+   "8": 11.73,
+   "16": 12.6,
+   "32": 12.93
+  },
+  "sweep_p99": {
+   "1": 110.4,
+   "2": 184.1,
+   "4": 355.9,
+   "8": 1181.2,
+   "16": 1484.8,
+   "32": 3402.2
+  },
+  "commit": "9f50c820",
+  "window": {
+   "start": "2026-12-20T14:03:58Z",
+   "end": "2026-12-20T14:08:58Z"
+  }
+ }
+}

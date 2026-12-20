@@ -1,0 +1,60 @@
+# Rules for differences the shadow comparison may ignore. Every rule needs a reason;
+# the evidence pack lists them all. See docs/FOUNDRY-FORMAT.md (claudefoundry).
+format_version = 1
+
+[[rule]]
+id = "server-banner"
+where = "header"
+header = "server"
+action = "ignore"
+reason = "uvicorn adds `server: uvicorn`; the port sends no banner. No caller reads it (petsite and the agents only parse the JSON body), and omitting a framework banner is the safer default."
+
+[[rule]]
+id = "date-header"
+where = "header"
+header = "date"
+action = "ignore"
+reason = "The HTTP Date header comes from each server's clock at response time; the two responses can straddle a second boundary."
+
+[[rule]]
+id = "metrics-own-families"
+where = "body"
+paths = "^/metrics"
+action = "keep_lines"
+pattern = '^(# (HELP|TYPE) )?petlistadoptions_'
+reason = "Runtime families differ by language (python_gc_*, python_info, process_* vs the Rust process collector). The oracle README already excludes them; only the service's own petlistadoptions_* families are compared."
+
+[[rule]]
+id = "metrics-values"
+where = "body"
+paths = "^/metrics"
+action = "regex"
+pattern = '^(petlistadoptions_[A-Za-z0-9_]+(\{[^}]*\})?) .*$'
+replace = '\1'
+reason = "Counter and histogram values depend on how much traffic each process has seen since it started (the original also takes container health checks), so names and label sets are compared, not values. The oracle checks the counting behavior itself."
+
+[[rule]]
+id = "metrics-order"
+where = "body"
+paths = "^/metrics"
+action = "sort_lines"
+reason = "Exposition order of series within the text format carries no meaning."
+
+[[rule]]
+id = "error-detail-text"
+where = "body"
+path = "$.detail"
+statuses = [500]
+action = "ignore"
+reason = "On a dependency failure both return 500 {detail: <string>}; the text is the database driver's message (psycopg2 vs tokio-postgres). The approved oracle requires only that detail is a string (oracle README, faults). 404 and 405 details are still compared exactly."
+
+[[rule]]
+id = "docs-endpoints-dropped"
+where = "response"
+action = "replace"
+side = "primary"
+paths = '^/(docs|redoc|openapi\.json)$'
+status = 404
+content_type = "application/json"
+body = '{"detail":"Not Found"}'
+reason = "Decided by Chris (chrisking/claudefoundry#33, /approve 2): the port drops FastAPI's default /docs, /redoc and /openapi.json. No caller uses them, and they expose the API's shape. The port must answer them like any unknown path: 404 {\"detail\":\"Not Found\"}."
