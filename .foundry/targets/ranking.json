@@ -1,0 +1,284 @@
+{
+ "format_version": 1,
+ "generated": "2026-12-20T15:48:07Z",
+ "commit": "1fb1c57a",
+ "weights": {
+  "risk": 0.3,
+  "payoff": 0.3,
+  "verifiability": 0.4
+ },
+ "estimate_model": {
+  "structural_size": "loc x language effort (java, csharp 1.3; else 1.0) + 150 per dependency + 60 per endpoint",
+  "usd_per_size_unit": 0.00889,
+  "calibration": {
+   "service": "petlistadoptions-py",
+   "usd": 9.67,
+   "tokens": 12994633,
+   "source": "fork .foundry/tasks/petlistadoptions-py.jsonl, 7 runs, 2026-12-19"
+  }
+ },
+ "ranking": [
+  {
+   "rank": 1,
+   "service": "petsearch-java",
+   "kind": "http-service",
+   "scores": {
+    "risk": 0.65,
+    "payoff": 0.9,
+    "verifiability": 0.9,
+    "total": 0.83
+   },
+   "estimate": {
+    "tokens": 18934268,
+    "usd": 14.09
+   },
+   "rationale": "781 lines of java; read-only; 2 HTTP endpoints; depends on dynamodb, s3, ssm."
+  },
+  {
+   "rank": 2,
+   "service": "petlistadoptions-py",
+   "kind": "http-service",
+   "scores": {
+    "risk": 0.72,
+    "payoff": 0.7,
+    "verifiability": 0.9,
+    "total": 0.79
+   },
+   "estimate": {
+    "tokens": 12994633,
+    "usd": 9.67
+   },
+   "rationale": "308 lines of python; read-only; 3 HTTP endpoints; depends on postgres, secretsmanager, ssm, petsearch-java."
+  },
+  {
+   "rank": 3,
+   "service": "petstatusupdater-node",
+   "kind": "lambda",
+   "scores": {
+    "risk": 0.69,
+    "payoff": 0.36,
+    "verifiability": 0.55,
+    "total": 0.54
+   },
+   "estimate": {
+    "tokens": 3010132,
+    "usd": 2.24
+   },
+   "rationale": "42 lines of javascript; writes state; event handler; depends on dynamodb."
+  },
+  {
+   "rank": 4,
+   "service": "payforadoption-go",
+   "kind": "http-service",
+   "scores": {
+    "risk": 0.2,
+    "payoff": 0.3,
+    "verifiability": 0.85,
+    "total": 0.49
+   },
+   "estimate": {
+    "tokens": 40045508,
+    "usd": 29.8
+   },
+   "rationale": "2,303 lines of go; writes state; 5 HTTP endpoints; depends on postgres, secretsmanager, sqs, ssm, petsearch-java."
+  },
+  {
+   "rank": 5,
+   "service": "petfood-cleanup-processor-node",
+   "kind": "lambda",
+   "scores": {
+    "risk": 0.53,
+    "payoff": 0.36,
+    "verifiability": 0.55,
+    "total": 0.49
+   },
+   "estimate": {
+    "tokens": 9231967,
+    "usd": 6.87
+   },
+   "rationale": "263 lines of javascript; writes state; event handler; depends on dynamodb, s3, eventbridge."
+  },
+  {
+   "rank": 6,
+   "service": "petfood-image-generator-python",
+   "kind": "lambda",
+   "scores": {
+    "risk": 0.48,
+    "payoff": 0.42,
+    "verifiability": 0.55,
+    "total": 0.49
+   },
+   "estimate": {
+    "tokens": 11287995,
+    "usd": 8.4
+   },
+   "rationale": "285 lines of python; writes state; event handler; depends on dynamodb, s3, bedrock, eventbridge."
+  },
+  {
+   "rank": 7,
+   "service": "petfood-stock-processor-node",
+   "kind": "lambda",
+   "scores": {
+    "risk": 0.58,
+    "payoff": 0.36,
+    "verifiability": 0.5,
+    "total": 0.48
+   },
+   "estimate": {
+    "tokens": 7673149,
+    "usd": 5.71
+   },
+   "rationale": "283 lines of javascript; writes state; event handler; depends on dynamodb, eventbridge."
+  },
+  {
+   "rank": 8,
+   "service": "user-creator-python",
+   "kind": "lambda",
+   "scores": {
+    "risk": 0.52,
+    "payoff": 0.42,
+    "verifiability": 0.5,
+    "total": 0.48
+   },
+   "estimate": {
+    "tokens": 10118881,
+    "usd": 7.53
+   },
+   "rationale": "337 lines of python; writes state; event handler; depends on postgres, secretsmanager, ssm."
+  },
+  {
+   "rank": 9,
+   "service": "petsite-canary",
+   "kind": "canary",
+   "scores": {
+    "risk": 0.94,
+    "payoff": 0.12,
+    "verifiability": 0.3,
+    "total": 0.44
+   },
+   "estimate": {
+    "tokens": 3198265,
+    "usd": 2.38
+   },
+   "rationale": "58 lines of javascript; read-only; event handler; depends on ssm."
+  },
+  {
+   "rank": 10,
+   "service": "pipeline-retry-python",
+   "kind": "tooling",
+   "scores": {
+    "risk": 0.98,
+    "payoff": 0.07,
+    "verifiability": 0.3,
+    "total": 0.43
+   },
+   "estimate": {
+    "tokens": 1733513,
+    "usd": 1.29
+   },
+   "rationale": "85 lines of python; read-only; event handler; no dependencies found."
+  },
+  {
+   "rank": 11,
+   "service": "housekeeping",
+   "kind": "canary",
+   "scores": {
+    "risk": 0.89,
+    "payoff": 0.12,
+    "verifiability": 0.3,
+    "total": 0.42
+   },
+   "estimate": {
+    "tokens": 5012407,
+    "usd": 3.73
+   },
+   "rationale": "60 lines of javascript; read-only; event handler; depends on ssm, petsite-net."
+  },
+  {
+   "rank": 12,
+   "service": "traffic-generator-node",
+   "kind": "tooling",
+   "scores": {
+    "risk": 0.81,
+    "payoff": 0.06,
+    "verifiability": 0.35,
+    "total": 0.4
+   },
+   "estimate": {
+    "tokens": 8734758,
+    "usd": 6.5
+   },
+   "rationale": "371 lines of javascript; read-only; event handler; depends on ssm, petsite-net."
+  },
+  {
+   "rank": 13,
+   "service": "rds-seeder-python",
+   "kind": "tooling",
+   "scores": {
+    "risk": 0.8,
+    "payoff": 0.07,
+    "verifiability": 0.3,
+    "total": 0.38
+   },
+   "estimate": {
+    "tokens": 8250987,
+    "usd": 6.14
+   },
+   "rationale": "181 lines of python; read-only; event handler; depends on postgres, secretsmanager, ssm."
+  },
+  {
+   "rank": 14,
+   "service": "petsite-net",
+   "kind": "frontend",
+   "scores": {
+    "risk": 0.0,
+    "payoff": 0.8,
+    "verifiability": 0.3,
+    "total": 0.36
+   },
+   "estimate": {
+    "tokens": 84041814,
+    "usd": 62.54
+   },
+   "rationale": "3,936 lines of csharp; writes state; 17 HTTP endpoints; depends on bedrock, sqs, ssm, petfood-rs, petlistadoptions-py, petsearch-java."
+  },
+  {
+   "rank": 15,
+   "service": "dynamo-capacity-test-python",
+   "kind": "tooling",
+   "scores": {
+    "risk": 0.63,
+    "payoff": 0.07,
+    "verifiability": 0.2,
+    "total": 0.29
+   },
+   "estimate": {
+    "tokens": 5966511,
+    "usd": 4.44
+   },
+   "rationale": "290 lines of python; writes state; event handler; depends on dynamodb."
+  },
+  {
+   "rank": 16,
+   "service": "waggle_ai_agents",
+   "kind": "agent",
+   "scores": {
+    "risk": 0.1,
+    "payoff": 0.35,
+    "verifiability": 0.1,
+    "total": 0.17
+   },
+   "estimate": {
+    "tokens": 27010560,
+    "usd": 20.1
+   },
+   "rationale": "1,212 lines of python; read-only; 0 HTTP endpoints; depends on s3, bedrock, ssm, payforadoption-go, petfood-rs, petlistadoptions-py, petsearch-java."
+  }
+ ],
+ "excluded": [
+  {
+   "service": "petfood-rs",
+   "reason": "Already Rust."
+  }
+ ]
+}
