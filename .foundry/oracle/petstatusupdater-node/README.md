@@ -67,11 +67,12 @@ that updates a seed row (bunny `023`) puts the row back.
   adoption in search results.
 
 ## Deliberately not in the contract
-- **Telemetry.** Production adds the Lambda Insights and ADOT Node layers. They come from AWS
-  accounts that this VM can't reach without credentials, so the local original runs without
-  them. Telemetry parity is checked at port time against a recorded reference, as for the
-  other ports. That reference may have to be written from the CDK settings and the ADOT
-  documentation rather than recorded, which will be a decision for Chris.
+- **Telemetry.** Production adds the Lambda Insights and ADOT Node layers, and the local
+  original runs without them. The ADOT Node layer is also published on GitHub
+  (aws-observability/aws-otel-js-instrumentation releases), so its spans were recorded from the
+  original running with it, into `.foundry/telemetry/petstatusupdater-node/`. Parity is
+  checked at port time against that reference (chrisking/claudefoundry#61). Lambda Insights
+  needs a real Lambda and is not checked.
 - **Timing, cold start and memory.** These belong to the baseline and the evidence pack.
 - **Logs.** The original logs the update and the SDK response to stdout; nothing reads them.
 - **Event shapes other than API Gateway REST proxy.** Nothing else invokes the function.
