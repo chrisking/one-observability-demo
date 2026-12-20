@@ -22,9 +22,9 @@ the OTel collector):
 foundry/bin/with-secrets docker compose -f ../one-observability-demo/.foundry/local/compose.yaml up -d --build
 ```
 Published on `${FOUNDRY_BIND}`: petlistadoptions on 18080 (`/api/adoptionlist/`), its Rust
-port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), petstatusupdater's Lambda
-Invoke API on 18084 (`POST /2015-03-31/functions/function/invocations`), and LocalStack on
-14566.
+port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), its Rust port on 18083,
+petstatusupdater's Lambda Invoke API on 18084 (`POST /2015-03-31/functions/function/invocations`),
+and LocalStack on 14566.
 
 ## Differences from production
 Each one is also commented in `compose.yaml`.
