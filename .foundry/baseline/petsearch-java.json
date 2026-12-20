@@ -1,0 +1,94 @@
+{
+  "format_version": 1,
+  "service": "petsearch-java",
+  "otel_service": "petsearch-api-java",
+  "commit": "0fa95836",
+  "environment": "compose+localstack",
+  "window": {
+    "start": "2026-12-20T16:06:21Z",
+    "end": "2026-12-20T16:11:21Z"
+  },
+  "load": {
+    "tool": "foundry baseline",
+    "request": "GET /api/search",
+    "concurrency": 4,
+    "duration_s": 300.0,
+    "warmup_s": 30.0
+  },
+  "latency_ms": {
+    "source": "otel spanmetrics (server spans)",
+    "p50": 15.6,
+    "p90": 20.5,
+    "p99": 29.1
+  },
+  "requests": 71293,
+  "error_rate": 0.0,
+  "client": {
+    "requests": 71293,
+    "rps": 237.64,
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 16.4,
+      "p90": 20.3,
+      "p99": 24.7,
+      "mean": 16.8
+    }
+  },
+  "sweep": [
+    {
+      "concurrency": 1,
+      "rps": 199.53,
+      "p50_ms": 4.9,
+      "p99_ms": 6.7,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 2,
+      "rps": 223.6,
+      "p50_ms": 8.8,
+      "p99_ms": 11.7,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 4,
+      "rps": 234.47,
+      "p50_ms": 16.3,
+      "p99_ms": 24.8,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 8,
+      "rps": 245.67,
+      "p50_ms": 32.0,
+      "p99_ms": 52.6,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 16,
+      "rps": 239.73,
+      "p50_ms": 65.5,
+      "p99_ms": 107.8,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 32,
+      "rps": 234.27,
+      "p50_ms": 136.4,
+      "p99_ms": 232.9,
+      "error_rate": 0.0
+    }
+  ],
+  "resources": {
+    "container": "foundry-target-petsearch-1",
+    "cpu_millicores_avg": 272,
+    "memory_mb_max": 550.8,
+    "image_mb": 1202.9
+  },
+  "repo_history": {
+    "path": "src/applications/microservices/petsearch-java",
+    "window_days": 365,
+    "commits": 1,
+    "commits_per_month": 0.08,
+    "last_commit": "2026-03-03T09:33:44-05:00"
+  }
+}

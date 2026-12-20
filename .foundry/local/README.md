@@ -1,14 +1,15 @@
 # Local stack (Claude Foundry)
 
-Runs petlistadoptions-py and what it depends on, on one machine, with LocalStack standing in
-for AWS. Claude Foundry uses it to baseline the service, and later to run the Rust port
-beside it. Format spec: `docs/FOUNDRY-FORMAT.md` in chrisking/claudefoundry.
+Runs the services Claude Foundry is porting (petlistadoptions-py, petsearch-java) and what
+they depend on, on one machine, with LocalStack standing in for AWS. Claude Foundry uses it to
+baseline each service, run its oracle, and run the Rust port beside it. Format spec: `docs/FOUNDRY-FORMAT.md` in chrisking/claudefoundry.
 
 | Service | What it is | Source |
 |---|---|---|
 | `localstack` | DynamoDB, S3, SSM, Secrets Manager | `localstack/ready.d/10-petstore.py` seeds them |
 | `postgres` | Postgres 16 (production: Aurora PostgreSQL 16.8) | `postgres/10-schema.sql` + `20-seed.sql` |
-| `petsearch` | petsearch-java, unchanged | its own Dockerfile |
+| `petsearch` | petsearch-java, unchanged, with the ADOT Java agent | its own Dockerfile |
+| `adot-java-init` | The ADOT Java init container ECS uses | CDK `ecs-service.ts` |
 | `adot-python-init` | The ADOT Python init container ECS uses | CDK `ecs-service.ts` |
 | `petlistadoptions` | petlistadoptions-py, unchanged, auto-instrumented | its own Dockerfile |
 
@@ -18,7 +19,8 @@ the OTel collector):
 ```sh
 foundry/bin/with-secrets docker compose -f ../one-observability-demo/.foundry/local/compose.yaml up -d --build
 ```
-The service is then on `${FOUNDRY_BIND}:18080`, for example `/api/adoptionlist/`.
+Published on `${FOUNDRY_BIND}`: petlistadoptions on 18080 (`/api/adoptionlist/`), its Rust
+port on 18081, and petsearch on 18082 (`/api/search?pettype=puppy`).
 
 ## Differences from production
 Each one is also commented in `compose.yaml`.
