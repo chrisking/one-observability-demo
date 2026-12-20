@@ -1,0 +1,739 @@
+{
+ "format_version": 1,
+ "generated": "2026-12-20T15:48:07Z",
+ "commit": "1fb1c57a",
+ "services": [
+  {
+   "name": "payforadoption-go",
+   "path": "src/applications/microservices/payforadoption-go",
+   "kind": "http-service",
+   "languages": {
+    "go": 2303
+   },
+   "loc": 2303,
+   "complexity": {
+    "files": 15,
+    "max_function_loc": 177
+   },
+   "tests": {
+    "files": 5,
+    "functions": 19
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/health/status"
+    },
+    {
+     "method": "POST",
+     "path": "/api/completeadoption"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/cleanupadoptions/{userId}"
+    },
+    {
+     "method": "POST",
+     "path": "/api/triggerseeding"
+    },
+    {
+     "method": "GET",
+     "path": "/metrics"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "postgres"
+    ],
+    "aws": [
+     "secretsmanager",
+     "sqs",
+     "ssm"
+    ],
+    "services": [
+     "petsearch-java"
+    ]
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petfood-rs",
+   "path": "src/applications/microservices/petfood-rs",
+   "kind": "http-service",
+   "languages": {
+    "rust": 9996
+   },
+   "loc": 9996,
+   "complexity": {
+    "files": 30,
+    "max_function_loc": 159
+   },
+   "tests": {
+    "files": 6,
+    "functions": 149
+   },
+   "endpoints": [
+    {
+     "method": "POST",
+     "path": "/api/admin/setup-tables"
+    },
+    {
+     "method": "POST",
+     "path": "/api/admin/seed"
+    },
+    {
+     "method": "POST",
+     "path": "/api/admin/cleanup"
+    },
+    {
+     "method": "POST",
+     "path": "/api/admin/foods"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/admin/foods/:food_id"
+    },
+    {
+     "method": "GET",
+     "path": "/api/foods"
+    },
+    {
+     "method": "GET",
+     "path": "/api/foods/:food_id"
+    },
+    {
+     "method": "GET",
+     "path": "/api/cart/:user_id"
+    },
+    {
+     "method": "POST",
+     "path": "/api/cart/:user_id/items"
+    },
+    {
+     "method": "PUT",
+     "path": "/api/cart/:user_id/items/:food_id"
+    },
+    {
+     "method": "POST",
+     "path": "/api/cart/:user_id/clear"
+    },
+    {
+     "method": "POST",
+     "path": "/api/cart/:user_id/checkout"
+    },
+    {
+     "method": "GET",
+     "path": "/health/status"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb",
+     "s3"
+    ],
+    "aws": [
+     "eventbridge",
+     "ssm"
+    ],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petlistadoptions-py",
+   "path": "src/applications/microservices/petlistadoptions-py",
+   "kind": "http-service",
+   "languages": {
+    "python": 308
+   },
+   "loc": 308,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 50
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/health/status"
+    },
+    {
+     "method": "GET",
+     "path": "/api/adoptionlist/"
+    },
+    {
+     "method": "GET",
+     "path": "/metrics"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "postgres"
+    ],
+    "aws": [
+     "secretsmanager",
+     "ssm"
+    ],
+    "services": [
+     "petsearch-java"
+    ]
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "petsearch-java",
+   "path": "src/applications/microservices/petsearch-java",
+   "kind": "http-service",
+   "languages": {
+    "java": 781
+   },
+   "loc": 781,
+   "complexity": {
+    "files": 12,
+    "max_function_loc": 92
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/health/status"
+    },
+    {
+     "method": "GET",
+     "path": "/api/search"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb",
+     "s3"
+    ],
+    "aws": [
+     "ssm"
+    ],
+    "services": []
+   },
+   "writes": false,
+   "variants": [
+    "manual-instrumentation-complete"
+   ]
+  },
+  {
+   "name": "petsite-net",
+   "path": "src/applications/microservices/petsite-net",
+   "kind": "frontend",
+   "languages": {
+    "csharp": 1738,
+    "razor": 1578,
+    "javascript": 620
+   },
+   "loc": 3936,
+   "complexity": {
+    "files": 46,
+    "max_function_loc": 191
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/Adoption"
+    },
+    {
+     "method": "POST",
+     "path": "/Adoption"
+    },
+    {
+     "method": "GET",
+     "path": "/Checkout"
+    },
+    {
+     "method": "POST",
+     "path": "/Checkout"
+    },
+    {
+     "method": "GET",
+     "path": "/FoodService"
+    },
+    {
+     "method": "POST",
+     "path": "/FoodService"
+    },
+    {
+     "method": "GET",
+     "path": "/health/status"
+    },
+    {
+     "method": "GET",
+     "path": "housekeeping"
+    },
+    {
+     "method": "GET",
+     "path": "debug-config"
+    },
+    {
+     "method": "GET",
+     "path": "/Home"
+    },
+    {
+     "method": "GET",
+     "path": "/Payment"
+    },
+    {
+     "method": "POST",
+     "path": "/Payment"
+    },
+    {
+     "method": "GET",
+     "path": "/petfood"
+    },
+    {
+     "method": "GET",
+     "path": "/petfood-metric/{entityId}/{value}"
+    },
+    {
+     "method": "GET",
+     "path": "/PetHistory"
+    },
+    {
+     "method": "DELETE",
+     "path": "/PetHistory"
+    },
+    {
+     "method": "POST",
+     "path": "/Waggle"
+    }
+   ],
+   "dependencies": {
+    "datastores": [],
+    "aws": [
+     "bedrock",
+     "sqs",
+     "ssm"
+    ],
+    "services": [
+     "petfood-rs",
+     "petlistadoptions-py",
+     "petsearch-java"
+    ]
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "waggle_ai_agents",
+   "path": "src/applications/microservices/waggle_ai_agents",
+   "kind": "agent",
+   "languages": {
+    "python": 1212
+   },
+   "loc": 1212,
+   "complexity": {
+    "files": 27,
+    "max_function_loc": 55
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [],
+   "dependencies": {
+    "datastores": [
+     "s3"
+    ],
+    "aws": [
+     "bedrock",
+     "ssm"
+    ],
+    "services": [
+     "payforadoption-go",
+     "petfood-rs",
+     "petlistadoptions-py",
+     "petsearch-java"
+    ]
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "dynamo-capacity-test-python",
+   "path": "src/applications/lambda/dynamo-capacity-test-python",
+   "kind": "tooling",
+   "languages": {
+    "python": 290
+   },
+   "loc": 290,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 279
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb"
+    ],
+    "aws": [],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petfood-cleanup-processor-node",
+   "path": "src/applications/lambda/petfood-cleanup-processor-node",
+   "kind": "lambda",
+   "languages": {
+    "javascript": 263
+   },
+   "loc": 263,
+   "complexity": {
+    "files": 3,
+    "max_function_loc": 71
+   },
+   "tests": {
+    "files": 2,
+    "functions": 10
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb",
+     "s3"
+    ],
+    "aws": [
+     "eventbridge"
+    ],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petfood-image-generator-python",
+   "path": "src/applications/lambda/petfood-image-generator-python",
+   "kind": "lambda",
+   "languages": {
+    "python": 285
+   },
+   "loc": 285,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 98
+   },
+   "tests": {
+    "files": 1,
+    "functions": 4
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb",
+     "s3"
+    ],
+    "aws": [
+     "bedrock",
+     "eventbridge"
+    ],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petfood-stock-processor-node",
+   "path": "src/applications/lambda/petfood-stock-processor-node",
+   "kind": "lambda",
+   "languages": {
+    "javascript": 283
+   },
+   "loc": 283,
+   "complexity": {
+    "files": 2,
+    "max_function_loc": 69
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb"
+    ],
+    "aws": [
+     "eventbridge"
+    ],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "petstatusupdater-node",
+   "path": "src/applications/lambda/petstatusupdater-node",
+   "kind": "lambda",
+   "languages": {
+    "javascript": 42
+   },
+   "loc": 42,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 10
+   },
+   "tests": {
+    "files": 1,
+    "functions": 3
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "dynamodb"
+    ],
+    "aws": [],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "pipeline-retry-python",
+   "path": "src/applications/lambda/pipeline-retry-python",
+   "kind": "tooling",
+   "languages": {
+    "python": 85
+   },
+   "loc": 85,
+   "complexity": {
+    "files": 2,
+    "max_function_loc": 74
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [],
+    "aws": [],
+    "services": []
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "rds-seeder-python",
+   "path": "src/applications/lambda/rds-seeder-python",
+   "kind": "tooling",
+   "languages": {
+    "python": 181
+   },
+   "loc": 181,
+   "complexity": {
+    "files": 2,
+    "max_function_loc": 38
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "postgres"
+    ],
+    "aws": [
+     "secretsmanager",
+     "ssm"
+    ],
+    "services": []
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "traffic-generator-node",
+   "path": "src/applications/lambda/traffic-generator-node",
+   "kind": "tooling",
+   "languages": {
+    "javascript": 371
+   },
+   "loc": 371,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 180
+   },
+   "tests": {
+    "files": 1,
+    "functions": 6
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [],
+    "aws": [
+     "ssm"
+    ],
+    "services": [
+     "petsite-net"
+    ]
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "user-creator-python",
+   "path": "src/applications/lambda/user-creator-python",
+   "kind": "lambda",
+   "languages": {
+    "python": 337
+   },
+   "loc": 337,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 95
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [
+     "postgres"
+    ],
+    "aws": [
+     "secretsmanager",
+     "ssm"
+    ],
+    "services": []
+   },
+   "writes": true,
+   "variants": []
+  },
+  {
+   "name": "housekeeping",
+   "path": "src/applications/canaries/housekeeping",
+   "kind": "canary",
+   "languages": {
+    "javascript": 60
+   },
+   "loc": 60,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 51
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [],
+    "aws": [
+     "ssm"
+    ],
+    "services": [
+     "petsite-net"
+    ]
+   },
+   "writes": false,
+   "variants": []
+  },
+  {
+   "name": "petsite-canary",
+   "path": "src/applications/canaries/petsite-canary",
+   "kind": "canary",
+   "languages": {
+    "javascript": 58
+   },
+   "loc": 58,
+   "complexity": {
+    "files": 1,
+    "max_function_loc": 49
+   },
+   "tests": {
+    "files": 0,
+    "functions": 0
+   },
+   "endpoints": [
+    {
+     "method": "EVENT",
+     "path": "handler"
+    }
+   ],
+   "dependencies": {
+    "datastores": [],
+    "aws": [
+     "ssm"
+    ],
+    "services": []
+   },
+   "writes": false,
+   "variants": []
+  }
+ ]
+}
