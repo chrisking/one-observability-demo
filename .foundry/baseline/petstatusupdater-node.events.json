@@ -1,0 +1,354 @@
+[
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"001\",\"pettype\":\"puppy\",\"userid\":\"user042\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"001\",\"pettype\":\"puppy\",\"userid\":\"user042\",\"petavailability\":\"yes\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"016\",\"pettype\":\"kitten\",\"userid\":\"user042\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"016\",\"pettype\":\"kitten\",\"userid\":\"user042\",\"petavailability\":\"yes\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"023\",\"pettype\":\"bunny\",\"userid\":\"user042\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"023\",\"pettype\":\"bunny\",\"userid\":\"user042\",\"petavailability\":\"yes\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"002\",\"pettype\":\"puppy\",\"userid\":\"user042\"}",
+  "isBase64Encoded": false
+ },
+ {
+  "resource": "/",
+  "path": "/",
+  "httpMethod": "PUT",
+  "headers": {
+   "Content-Type": "application/json",
+   "Host": "example.execute-api.us-east-1.amazonaws.com",
+   "User-Agent": "Go-http-client/1.1"
+  },
+  "multiValueHeaders": {
+   "Content-Type": [
+    "application/json"
+   ],
+   "Host": [
+    "example.execute-api.us-east-1.amazonaws.com"
+   ],
+   "User-Agent": [
+    "Go-http-client/1.1"
+   ]
+  },
+  "queryStringParameters": null,
+  "multiValueQueryStringParameters": null,
+  "pathParameters": null,
+  "stageVariables": null,
+  "requestContext": {
+   "resourceId": "abc123",
+   "resourcePath": "/",
+   "httpMethod": "PUT",
+   "requestId": "baseline",
+   "path": "/prod/",
+   "accountId": "000000000000",
+   "protocol": "HTTP/1.1",
+   "stage": "prod",
+   "domainPrefix": "example",
+   "identity": {
+    "sourceIp": "10.0.0.1",
+    "userAgent": "Go-http-client/1.1"
+   },
+   "domainName": "example.execute-api.us-east-1.amazonaws.com",
+   "apiId": "example"
+  },
+  "body": "{\"petid\":\"002\",\"pettype\":\"puppy\",\"userid\":\"user042\",\"petavailability\":\"yes\"}",
+  "isBase64Encoded": false
+ }
+]
