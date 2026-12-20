@@ -8,7 +8,12 @@ cd "$(git rev-parse --show-toplevel)"
 cfg="$HOME/.config/foundry/runtime.env"   # non-secret settings only (FOUNDRY_BIND)
 [[ -f "$cfg" ]] && { set -a; source "$cfg"; set +a; }
 host="${FOUNDRY_BIND:-127.0.0.1}"
-declare -A PORT=( [petlistadoptions-py]=18080 [petsearch-java]=18082 )
+declare -A PORT=( [petlistadoptions-py]=18080 [petsearch-java]=18082 [petstatusupdater-node]=18084 )
+# Reachability probe per oracle: an HTTP path that answers 2xx, or "tcp" for a service with no
+# such path (a Lambda under the Runtime Interface Emulator only serves its Invoke API).
+declare -A PROBE=( [petstatusupdater-node]=tcp )
+# DynamoDB endpoint for oracles that read what the service wrote (LocalStack, published).
+export ORACLE_DDB_URL="${ORACLE_DDB_URL:-http://$host:14566}"
 command -v node >/dev/null || { echo "FAIL: node not installed (oracles need Node 24+)"; exit 1; }
 for dir in .foundry/oracle/*/; do
   [[ -d "$dir/contract" ]] || continue
@@ -16,7 +21,10 @@ for dir in .foundry/oracle/*/; do
   var="ORACLE_URL_$(tr 'a-z-' 'A-Z_' <<<"$svc")"
   [[ -n "${!var:-}" || -n "${PORT[$svc]:-}" ]] || { echo "FAIL: no URL for oracle $svc"; exit 1; }
   export ORACLE_BASE_URL="${!var:-http://$host:${PORT[$svc]}}"
-  curl -fsS -o /dev/null --max-time 5 "$ORACLE_BASE_URL/health/status" ||
+  probe="${PROBE[$svc]:-/health/status}"
+  if [[ "$probe" == tcp ]]; then check=(curl -sS -o /dev/null --max-time 5 "$ORACLE_BASE_URL/")
+  else check=(curl -fsS -o /dev/null --max-time 5 "$ORACLE_BASE_URL$probe"); fi
+  "${check[@]}" ||
     { echo "FAIL: $svc not reachable at its URL; start .foundry/local (see its README)"; exit 1; }
   echo "== oracle $svc"
   node --test --test-concurrency=1 --test-reporter=dot "$dir"contract/*.test.ts
