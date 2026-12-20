@@ -46,9 +46,8 @@ impl From<HandlerError> for Diagnostic {
             HandlerError::InvalidRequest(
                 InvalidRequest::MissingBody | InvalidRequest::NotJson(_),
             ) => "SyntaxError".to_string(),
-            HandlerError::InvalidRequest(_) | HandlerError::MissingTableName => {
-                "ValidationException".to_string()
-            }
+            HandlerError::InvalidRequest(InvalidRequest::NullPayload) => "TypeError".to_string(),
+            HandlerError::MissingTableName => "ValidationException".to_string(),
             HandlerError::DynamoDb { code, .. } => {
                 code.clone().unwrap_or_else(|| "DynamoDbError".to_string())
             }
@@ -192,8 +191,8 @@ impl App {
             .await?;
         tracing::info!(
             "Updated petid: {}, pettype: {}, to availability: {}",
-            update.petid,
-            update.pettype,
+            show(&update.petid),
+            show(&update.pettype),
             update.availability
         );
         Ok(success())
@@ -220,8 +219,12 @@ impl App {
             .dynamodb
             .update_item()
             .table_name(table)
-            .key("pettype", AttributeValue::S(update.pettype.clone()))
-            .key("petid", AttributeValue::S(update.petid.clone()))
+            .set_key(Some(
+                [("pettype", &update.pettype), ("petid", &update.petid)]
+                    .into_iter()
+                    .filter_map(|(k, v)| v.clone().map(|v| (k.to_string(), v)))
+                    .collect(),
+            ))
             .update_expression("set availability = :r")
             .expression_attribute_values(":r", AttributeValue::S(update.availability.to_string()))
             .return_values(ReturnValue::UpdatedNew)
@@ -266,6 +269,19 @@ impl App {
         };
         span.end();
         outcome
+    }
+}
+
+/// JS-style rendering of a key for the log line (`undefined` when absent).
+fn show(v: &Option<AttributeValue>) -> String {
+    match v {
+        None => "undefined".to_string(),
+        Some(AttributeValue::S(s)) => s.clone(),
+        Some(AttributeValue::N(n)) => n.clone(),
+        Some(AttributeValue::Bool(b)) => b.to_string(),
+        Some(AttributeValue::Null(_)) => "null".to_string(),
+        Some(AttributeValue::L(_)) => "[object]".to_string(),
+        Some(_) => "[object Object]".to_string(),
     }
 }
 
@@ -333,8 +349,8 @@ mod tests {
     fn errors_become_diagnostics() {
         let d: Diagnostic = HandlerError::from(InvalidRequest::MissingBody).into();
         assert_eq!(d.error_type, "SyntaxError");
-        let d: Diagnostic = HandlerError::from(InvalidRequest::EmptyKey("petid")).into();
-        assert_eq!(d.error_type, "ValidationException");
+        let d: Diagnostic = HandlerError::from(InvalidRequest::NullPayload).into();
+        assert_eq!(d.error_type, "TypeError");
         let d: Diagnostic = HandlerError::DynamoDb {
             code: Some("ResourceNotFoundException".into()),
             message: "no table".into(),
