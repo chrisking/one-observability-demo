@@ -52,6 +52,31 @@ pub enum Dispatch {
     Options(Route),
     MethodNotAllowed(Route),
     NotFound,
+    BadRequest,
+}
+
+/// Whether the request path is one Tomcat rejects before routing: an encoded slash, backslash or
+/// NUL anywhere in it, or dot segments (also percent-encoded) that climb above the root.
+/// The path is as received, not decoded.
+pub fn is_malformed_target(raw_path: &str) -> bool {
+    let lower = raw_path.to_ascii_lowercase();
+    if ["%2f", "%5c", "%00"].iter().any(|e| lower.contains(e)) {
+        return true;
+    }
+    let mut depth: i64 = 0;
+    for seg in lower.split('/').filter(|s| !s.is_empty()) {
+        match seg.replace("%2e", ".").as_str() {
+            "." => {}
+            ".." => {
+                depth -= 1;
+                if depth < 0 {
+                    return true;
+                }
+            }
+            _ => depth += 1,
+        }
+    }
+    false
 }
 
 pub fn dispatch(method: &Method, decoded_path: &str) -> Dispatch {
@@ -134,10 +159,14 @@ async fn handle<B: Backend>(State(state): State<Arc<AppState<B>>>, req: Request)
     let (parts, _body) = req.into_parts();
     let method = parts.method.clone();
     let raw_path = parts.uri.path().to_string();
-    let decision = dispatch(&method, &percent_decode(&raw_path, false));
+    let decision = if is_malformed_target(&raw_path) {
+        Dispatch::BadRequest
+    } else {
+        dispatch(&method, &percent_decode(&raw_path, false))
+    };
     let route = match decision {
         Dispatch::Handle(r) | Dispatch::Options(r) | Dispatch::MethodNotAllowed(r) => Some(r),
-        Dispatch::NotFound => None,
+        Dispatch::NotFound | Dispatch::BadRequest => None,
     };
     let route_pattern = route_pattern(route);
     let operation = format!("{method} {route_pattern}");
@@ -266,6 +295,7 @@ async fn respond<B: Backend>(
             (res, false)
         }
         Dispatch::NotFound => (spring_error(StatusCode::NOT_FOUND, raw_path), false),
+        Dispatch::BadRequest => (spring_error(StatusCode::BAD_REQUEST, raw_path), false),
     }
 }
 
@@ -319,6 +349,33 @@ mod tests {
             "/api/search//",
         ] {
             assert_eq!(dispatch(&Method::GET, p), Dispatch::NotFound, "{p}");
+        }
+    }
+
+    #[test]
+    fn malformed_targets() {
+        for p in [
+            "/api%2Fsearch",
+            "/api%2fsearch",
+            "/a%5Cb",
+            "/a%5cb",
+            "/a%00",
+            "/api/search/..%2f",
+            "/%2e%2e/etc/passwd",
+            "/../api/search",
+            "/api/../../x",
+            "/%2E%2E/x",
+        ] {
+            assert!(is_malformed_target(p), "{p}");
+        }
+        for p in [
+            "/api/search",
+            "/api/%2e/search",
+            "/api/search/..",
+            "/api/search/",
+            "/",
+        ] {
+            assert!(!is_malformed_target(p), "{p}");
         }
     }
 
