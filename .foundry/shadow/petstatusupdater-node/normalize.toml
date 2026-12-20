@@ -1,0 +1,22 @@
+# Rules for differences the shadow comparison may ignore. Every rule needs a reason;
+# the evidence pack lists them all. See docs/FOUNDRY-FORMAT.md (claudefoundry).
+# Lambda shadow: INVOKE pairs are invocation results, TABLE pairs the table after each event.
+format_version = 1
+
+[[rule]]
+id = "function-error-type"
+where = "body"
+path = "$.errorType"
+statuses = ["function-error"]
+methods = ["INVOKE"]
+action = "ignore"
+reason = "A failed invocation reports an error type named after the runtime's internals (Node's SyntaxError or the SDK's ValidationException vs Rust type names). The approved oracle checks errors by outcome, not text (oracle README), and API Gateway turns every function error into 502 {\"message\": \"Internal server error\"}, so no caller sees it. That it failed is still compared (status function-error), and so is the table."
+
+[[rule]]
+id = "function-error-message"
+where = "body"
+path = "$.errorMessage"
+statuses = ["function-error"]
+methods = ["INVOKE"]
+action = "ignore"
+reason = "Same as function-error-type: the message text comes from the JSON parser or the SDK of each language, the oracle does not fix it, and API Gateway replaces it with 502 Internal server error."
