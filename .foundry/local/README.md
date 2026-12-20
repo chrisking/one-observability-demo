@@ -23,8 +23,8 @@ foundry/bin/with-secrets docker compose -f ../one-observability-demo/.foundry/lo
 ```
 Published on `${FOUNDRY_BIND}`: petlistadoptions on 18080 (`/api/adoptionlist/`), its Rust
 port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), petstatusupdater's Lambda
-Invoke API on 18084 (`POST /2015-03-31/functions/function/invocations`), and LocalStack on
-14566.
+Invoke API on 18084 (`POST /2015-03-31/functions/function/invocations`), its Rust port's on
+18085, and LocalStack on 14566.
 
 ## Differences from production
 Each one is also commented in `compose.yaml`.

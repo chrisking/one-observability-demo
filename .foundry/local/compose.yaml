@@ -182,6 +182,25 @@ services:
       localstack:
         condition: service_healthy
 
+  # The Rust port beside the original, under the same emulator (the image's own Dockerfile
+  # puts the binary at /var/runtime/bootstrap in provided:al2023). Same table, so the oracle
+  # and the before-and-after see the same data.
+  petstatusupdater-rs:
+    build: ../../src/applications/lambda/petstatusupdater-rs
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://localstack:4566
+      TABLE_NAME: petadoptions
+      AWS_LAMBDA_FUNCTION_NAME: petupdater-rs
+      AWS_LAMBDA_FUNCTION_TIMEOUT: "30"
+      AWS_LAMBDA_FUNCTION_MEMORY_SIZE: "128"
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18085:8080"
+    networks: [default, foundry]
+    depends_on:
+      localstack:
+        condition: service_healthy
+
 volumes:
   adot-python: {}
   adot-java: {}
