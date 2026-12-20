@@ -1,10 +1,10 @@
 # Survey: services
 
-Code pass over commit `1fb1c57a`, generated 2026-12-20T15:48:07Z. Lines are non-blank source lines, tests excluded.
+Code pass over commit `1fb1c57a`, generated 2026-12-20T22:42:53Z. Lines are non-blank source lines, tests excluded.
 
 | Service | Kind | Languages | Lines | Files | Longest fn | Tests | Endpoints | Datastores | AWS | Calls | Writes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| payforadoption-go | http-service | go 2,303 | 2,303 | 15 | 177 | 19 | 5 | postgres | secretsmanager, sqs, ssm | petsearch-java | yes |
+| payforadoption-go | http-service | go 2,303 | 2,303 | 15 | 177 | 19 | 5 | dynamodb, postgres | secretsmanager, sqs, ssm | petsearch-java | yes |
 | petfood-rs | http-service | rust 9,996 | 9,996 | 30 | 159 | 149 | 13 | dynamodb, s3 | eventbridge, ssm | - | yes |
 | petlistadoptions-py | http-service | python 308 | 308 | 1 | 50 | 0 | 3 | postgres | secretsmanager, ssm | petsearch-java | no |
 | petsearch-java | http-service | java 781 | 781 | 12 | 92 | 0 | 2 | dynamodb, s3 | ssm | - | no |
