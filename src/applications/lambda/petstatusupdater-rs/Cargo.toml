@@ -1,0 +1,29 @@
+[package]
+name = "petstatusupdater-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Updates pet availability (Rust port of petstatusupdater-node)"
+license = "Apache-2.0"
+
+[[bin]]
+name = "petstatusupdater-rs"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-dynamodb = "1"
+opentelemetry = "0.33"
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.33", features = ["grpc-tonic"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "1"
+lambda_runtime = "1.5.1"
+aws_lambda_events = { version = "1.2.2", default-features = false, features = ["apigw"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
