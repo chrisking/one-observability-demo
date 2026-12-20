@@ -1,15 +1,15 @@
 # Target ranking
 
-Commit `1fb1c57a`, generated 2026-12-20T15:48:07Z. Scores run 0 to 1, higher is better (`risk` 0.9 means low risk). Total = 0.3 x risk + 0.3 x payoff + 0.4 x verifiability.
+Commit `1fb1c57a`, generated 2026-12-20T22:42:53Z. Scores run 0 to 1, higher is better (`risk` 0.9 means low risk). Total = 0.3 x risk + 0.3 x payoff + 0.4 x verifiability.
 
 | Rank | Service | Kind | Risk | Payoff | Verifiability | Total | Estimate | Why |
 |---|---|---|---|---|---|---|---|---|
 | 1 | petsearch-java | http-service | 0.65 | 0.9 | 0.9 | **0.83** | $14.09 | 781 lines of java; read-only; 2 HTTP endpoints; depends on dynamodb, s3, ssm. |
 | 2 | petlistadoptions-py | http-service | 0.72 | 0.7 | 0.9 | **0.79** | $9.67 | 308 lines of python; read-only; 3 HTTP endpoints; depends on postgres, secretsmanager, ssm, petsearch-java. |
 | 3 | petstatusupdater-node | lambda | 0.69 | 0.36 | 0.55 | **0.54** | $2.24 | 42 lines of javascript; writes state; event handler; depends on dynamodb. |
-| 4 | payforadoption-go | http-service | 0.2 | 0.3 | 0.85 | **0.49** | $29.80 | 2,303 lines of go; writes state; 5 HTTP endpoints; depends on postgres, secretsmanager, sqs, ssm, petsearch-java. |
-| 5 | petfood-cleanup-processor-node | lambda | 0.53 | 0.36 | 0.55 | **0.49** | $6.87 | 263 lines of javascript; writes state; event handler; depends on dynamodb, s3, eventbridge. |
-| 6 | petfood-image-generator-python | lambda | 0.48 | 0.42 | 0.55 | **0.49** | $8.40 | 285 lines of python; writes state; event handler; depends on dynamodb, s3, bedrock, eventbridge. |
+| 4 | petfood-cleanup-processor-node | lambda | 0.53 | 0.36 | 0.55 | **0.49** | $6.87 | 263 lines of javascript; writes state; event handler; depends on dynamodb, s3, eventbridge. |
+| 5 | petfood-image-generator-python | lambda | 0.48 | 0.42 | 0.55 | **0.49** | $8.40 | 285 lines of python; writes state; event handler; depends on dynamodb, s3, bedrock, eventbridge. |
+| 6 | payforadoption-go | http-service | 0.15 | 0.3 | 0.85 | **0.48** | $31.13 | 2,303 lines of go; writes state; 5 HTTP endpoints; depends on dynamodb, postgres, secretsmanager, sqs, ssm, petsearch-java. |
 | 7 | petfood-stock-processor-node | lambda | 0.58 | 0.36 | 0.5 | **0.48** | $5.71 | 283 lines of javascript; writes state; event handler; depends on dynamodb, eventbridge. |
 | 8 | user-creator-python | lambda | 0.52 | 0.42 | 0.5 | **0.48** | $7.53 | 337 lines of python; writes state; event handler; depends on postgres, secretsmanager, ssm. |
 | 9 | petsite-canary | canary | 0.94 | 0.12 | 0.3 | **0.44** | $2.38 | 58 lines of javascript; read-only; event handler; depends on ssm. |

@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated": "2026-12-20T15:48:07Z",
+ "generated": "2026-12-20T22:42:53Z",
  "commit": "1fb1c57a",
  "services": [
   {
@@ -43,6 +43,7 @@
    ],
    "dependencies": {
     "datastores": [
+     "dynamodb",
      "postgres"
     ],
     "aws": [
