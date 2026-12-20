@@ -62,7 +62,15 @@ pub struct AwsBackend {
 
 impl AwsBackend {
     pub async fn from_env() -> Self {
-        let config = aws_config::load_from_env().await;
+        // The Java SDK v1 clients stop a stalled read after 50 s; bound stalls the same way.
+        let timeouts = aws_config::timeout::TimeoutConfig::builder()
+            .connect_timeout(std::time::Duration::from_millis(3100))
+            .read_timeout(std::time::Duration::from_secs(50))
+            .build();
+        let config = aws_config::defaults(aws_config::BehaviorVersion::latest())
+            .timeout_config(timeouts)
+            .load()
+            .await;
         Self {
             ssm: aws_sdk_ssm::Client::new(&config),
             dynamodb: aws_sdk_dynamodb::Client::new(&config),
