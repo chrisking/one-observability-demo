@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
-# Per-target checks run by foundry/bin/gate: every oracle's contract suite against the
-# running service. On oracle/ branches that is the original; on port/ branches, the port.
-# Start the local stack first (.foundry/local/README.md). Override with ORACLE_BASE_URL.
+# Per-target checks run by foundry/bin/gate: every oracle's contract suite against the running
+# service it describes. Each oracle has its own URL: the local stack's published port below,
+# or ORACLE_URL_<SERVICE> (dashes as underscores, upper case) to point one at a port instead,
+# e.g. ORACLE_URL_PETLISTADOPTIONS_PY=http://HOST:18081. Start .foundry/local first.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 cfg="$HOME/.config/foundry/runtime.env"   # non-secret settings only (FOUNDRY_BIND)
 [[ -f "$cfg" ]] && { set -a; source "$cfg"; set +a; }
-export ORACLE_BASE_URL="${ORACLE_BASE_URL:-http://${FOUNDRY_BIND:-127.0.0.1}:18080}"
+host="${FOUNDRY_BIND:-127.0.0.1}"
+declare -A PORT=( [petlistadoptions-py]=18080 [petsearch-java]=18082 )
 command -v node >/dev/null || { echo "FAIL: node not installed (oracles need Node 24+)"; exit 1; }
-curl -fsS -o /dev/null --max-time 5 "$ORACLE_BASE_URL/health/status" ||
-  { echo "FAIL: service not reachable; start .foundry/local (see its README)"; exit 1; }
 for dir in .foundry/oracle/*/; do
   [[ -d "$dir/contract" ]] || continue
-  echo "== oracle ${dir#.foundry/oracle/}"
+  svc="$(basename "$dir")"
+  var="ORACLE_URL_$(tr 'a-z-' 'A-Z_' <<<"$svc")"
+  [[ -n "${!var:-}" || -n "${PORT[$svc]:-}" ]] || { echo "FAIL: no URL for oracle $svc"; exit 1; }
+  export ORACLE_BASE_URL="${!var:-http://$host:${PORT[$svc]}}"
+  curl -fsS -o /dev/null --max-time 5 "$ORACLE_BASE_URL/health/status" ||
+    { echo "FAIL: $svc not reachable at its URL; start .foundry/local (see its README)"; exit 1; }
+  echo "== oracle $svc"
   node --test --test-concurrency=1 --test-reporter=dot "$dir"contract/*.test.ts
 done

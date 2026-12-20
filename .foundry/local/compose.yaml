@@ -1,5 +1,5 @@
 # Local stack for one-observability-demo, used by Claude Foundry to run and baseline
-# petlistadoptions-py on one machine. LocalStack stands in for AWS.
+# its services on one machine. LocalStack stands in for AWS.
 #   (from claudefoundry) foundry/bin/with-secrets docker compose -f <this file> up -d --build
 # Needs Foundry's own stack running first: telemetry goes to otel-collector on foundry-net.
 # Published ports bind to ${FOUNDRY_BIND} only.
@@ -50,16 +50,41 @@ services:
       PETSEARCH_IMAGES_CDN_URL: imagescdnurl
       PETSEARCH_S3_BUCKET_NAME: s3bucketname
       PETSEARCH_DYNAMODB_TABLE_NAME: dynamodbtablename
+      # ADOT Java agent, as ApplicationSignalsIntegration attaches it in ECS
+      # (src/cdk/lib/microservices/pet-search.ts); the jar comes from adot-java-init.
+      JAVA_TOOL_OPTIONS: -javaagent:/otel-auto-instrumentation-java/javaagent.jar
+      OTEL_RESOURCE_ATTRIBUTES: service.name=petsearch-api-java,service.namespace=petadoptions,deployment.environment=foundry-local
+      OTEL_AWS_APPLICATION_SIGNALS_ENABLED: "false"   # local: no CloudWatch agent
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces   # local collector
+      OTEL_TRACES_SAMPLER: always_on                  # local: no X-Ray sampling rules
+      OTEL_PROPAGATORS: tracecontext,baggage,xray
     entrypoint: ["java", "-jar", "/app/app.jar",
                  "--aws.local.endpoint=http://localstack:4566",
                  "--cloud.aws.region.static=us-east-1"]
+    volumes:
+      - adot-java:/otel-auto-instrumentation-java:ro
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18082:8080"
+    networks: [default, foundry]
     depends_on:
+      adot-java-init:
+        condition: service_completed_successfully
       localstack:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-fs", "http://localhost:8080/health/status"]
       interval: 5s
       retries: 40
+
+  # Same init container ECS uses for Java (src/cdk/lib/constructs/ecs-service.ts).
+  adot-java-init:
+    image: public.ecr.aws/aws-observability/adot-autoinstrumentation-java:v2.11.5
+    command: ["cp", "/javaagent.jar", "/otel-auto-instrumentation-java/javaagent.jar"]
+    volumes:
+      - adot-java:/otel-auto-instrumentation-java
 
   # Same init container ECS uses (src/cdk/lib/constructs/ecs-service.ts).
   adot-python-init:
@@ -129,6 +154,7 @@ services:
 
 volumes:
   adot-python: {}
+  adot-java: {}
 
 networks:
   foundry:
