@@ -1,80 +1,131 @@
-//! OpenTelemetry traces over OTLP.
+//! OpenTelemetry traces, exported the way the ADOT Lambda layer exports them.
 //!
-//! In production the original runs with the ADOT Node.js layer, which exports a SERVER span per
-//! invocation (child of the X-Ray trace header Lambda passes in) and a CLIENT span per AWS SDK
-//! call. This module does the same when `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` or
-//! `OTEL_EXPORTER_OTLP_ENDPOINT` is set; otherwise no exporter is built and every span is a
-//! no-op. Endpoint, protocol, headers and timeouts come from the standard `OTEL_EXPORTER_OTLP_*`
-//! variables; `service.name` from `OTEL_SERVICE_NAME` (plus `OTEL_RESOURCE_ATTRIBUTES`).
+//! The original runs with the ADOT Node layer, which sends the spans of each invocation to the
+//! X-Ray daemon address (`AWS_XRAY_DAEMON_ADDRESS`, default `127.0.0.1:2000`) as one UDP
+//! datagram: `{"format":"json","version":1}`, a newline, `T1S` (sampled) or `T1U` (unsampled),
+//! then the base64 of a protobuf OTLP `ExportTraceServiceRequest`. Spans are buffered during the
+//! invocation and sent by [`Telemetry::flush`] before the handler returns. `service.name` comes
+//! from `OTEL_SERVICE_NAME` (falling back to the function name) plus `OTEL_RESOURCE_ATTRIBUTES`.
 
+use std::net::UdpSocket;
+use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use base64::Engine;
 use opentelemetry::trace::{SpanContext, SpanId, TraceContextExt, TraceFlags, TraceId, TraceState};
 use opentelemetry::{global, Context, KeyValue};
-use opentelemetry_sdk::trace::{IdGenerator, SdkTracerProvider};
+use opentelemetry_proto::tonic::collector::trace::v1::ExportTraceServiceRequest;
+use opentelemetry_proto::transform::common::tonic::ResourceAttributesWithSchema;
+use opentelemetry_proto::transform::trace::tonic::group_spans_by_resource_and_scope;
+use opentelemetry_sdk::error::OTelSdkResult;
+use opentelemetry_sdk::trace::{IdGenerator, Sampler, SdkTracerProvider, SpanData, SpanProcessor};
 use opentelemetry_sdk::Resource;
+use prost::Message;
 
 /// Instrumentation scope name for the spans this function creates.
 pub const SCOPE: &str = "petstatusupdater-rs";
 
-/// True when an OTLP traces endpoint is configured.
-pub fn export_enabled(get: impl Fn(&str) -> Option<String>) -> bool {
-    [
-        "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
-        "OTEL_EXPORTER_OTLP_ENDPOINT",
-    ]
-    .iter()
-    .any(|k| get(k).is_some_and(|v| !v.trim().is_empty()))
+/// Where the X-Ray daemon listens when `AWS_XRAY_DAEMON_ADDRESS` is not set.
+const DEFAULT_DAEMON_ADDRESS: &str = "127.0.0.1:2000";
+
+/// Collects ended spans until the invocation sends them.
+#[derive(Debug, Clone, Default)]
+struct BufferProcessor {
+    spans: Arc<Mutex<Vec<SpanData>>>,
 }
 
-/// Holds the tracer provider so each invocation can flush before Lambda freezes the process.
-pub struct Telemetry {
-    provider: Option<SdkTracerProvider>,
-}
+impl SpanProcessor for BufferProcessor {
+    fn on_start(&self, _span: &mut opentelemetry_sdk::trace::Span, _cx: &Context) {}
 
-impl Telemetry {
-    /// Builds the OTLP exporter if an endpoint is configured and installs the global tracer
-    /// provider. Without one, the global provider stays the no-op default.
-    pub fn init() -> Self {
-        if !export_enabled(|k| std::env::var(k).ok()) {
-            return Self { provider: None };
-        }
-        let exporter = match opentelemetry_otlp::SpanExporter::builder().build() {
-            Ok(e) => e,
-            Err(err) => {
-                tracing::warn!("OTLP trace exporter not built, running without export: {err}");
-                return Self { provider: None };
-            }
-        };
-        let provider = SdkTracerProvider::builder()
-            .with_resource(resource())
-            .with_id_generator(XrayIdGenerator)
-            .with_batch_exporter(exporter)
-            .build();
-        global::set_tracer_provider(provider.clone());
-        Self {
-            provider: Some(provider),
+    fn on_end(&self, span: SpanData) {
+        if let Ok(mut spans) = self.spans.lock() {
+            spans.push(span);
         }
     }
 
-    /// Exports the spans of the invocation that just ended. Lambda may freeze the process as
-    /// soon as the response is sent, so this runs before the handler returns.
-    pub async fn flush(&self) {
-        if let Some(provider) = self.provider.clone() {
-            let res = tokio::task::spawn_blocking(move || provider.force_flush()).await;
-            match res {
-                Ok(Ok(())) => {}
-                Ok(Err(err)) => tracing::warn!("trace export failed: {err}"),
-                Err(err) => tracing::warn!("trace flush task failed: {err}"),
+    fn force_flush(&self) -> OTelSdkResult {
+        Ok(())
+    }
+
+    fn shutdown_with_timeout(&self, _timeout: std::time::Duration) -> OTelSdkResult {
+        Ok(())
+    }
+}
+
+/// Holds the tracer provider and the buffer of spans waiting to be sent.
+pub struct Telemetry {
+    provider: SdkTracerProvider,
+    buffer: Arc<Mutex<Vec<SpanData>>>,
+    resource: ResourceAttributesWithSchema,
+    socket: Option<UdpSocket>,
+    address: String,
+}
+
+impl Telemetry {
+    /// Installs the global tracer provider with the buffering processor.
+    pub fn init() -> Self {
+        let processor = BufferProcessor::default();
+        let buffer = processor.spans.clone();
+        let resource = resource();
+        let attrs = ResourceAttributesWithSchema::from(&resource);
+        let provider = SdkTracerProvider::builder()
+            .with_resource(resource)
+            .with_id_generator(XrayIdGenerator)
+            // Every invocation is recorded; the datagram prefix carries the sampled flag.
+            .with_sampler(Sampler::AlwaysOn)
+            .with_span_processor(processor)
+            .build();
+        global::set_tracer_provider(provider.clone());
+        let socket = match UdpSocket::bind("0.0.0.0:0") {
+            Ok(s) => Some(s),
+            Err(err) => {
+                tracing::warn!("cannot open UDP socket, running without export: {err}");
+                None
             }
+        };
+        let address = std::env::var("AWS_XRAY_DAEMON_ADDRESS")
+            .ok()
+            .filter(|a| !a.trim().is_empty())
+            .unwrap_or_else(|| DEFAULT_DAEMON_ADDRESS.to_string());
+        Self {
+            provider,
+            buffer,
+            resource: attrs,
+            socket,
+            address,
+        }
+    }
+
+    /// Sends the spans of the invocation that just ended as one datagram. Lambda may freeze the
+    /// process as soon as the response is sent, so this runs before the handler returns.
+    pub fn flush(&self, sampled: bool) {
+        let spans = match self.buffer.lock() {
+            Ok(mut b) => std::mem::take(&mut *b),
+            Err(_) => return,
+        };
+        if spans.is_empty() {
+            return;
+        }
+        let Some(socket) = &self.socket else { return };
+        let request = ExportTraceServiceRequest {
+            resource_spans: group_spans_by_resource_and_scope(spans, &self.resource),
+        };
+        let datagram = encode_datagram(&request, sampled);
+        if let Err(err) = socket.send_to(&datagram, &self.address) {
+            tracing::warn!("trace export to {} failed: {err}", self.address);
         }
     }
 
     pub fn shutdown(&self) {
-        if let Some(provider) = &self.provider {
-            let _ = provider.shutdown();
-        }
+        let _ = self.provider.shutdown();
     }
+}
+
+/// `{"format":"json","version":1}\n` + `T1S`/`T1U` + base64(protobuf request).
+fn encode_datagram(request: &ExportTraceServiceRequest, sampled: bool) -> Vec<u8> {
+    let prefix = if sampled { "T1S" } else { "T1U" };
+    let body = base64::engine::general_purpose::STANDARD.encode(request.encode_to_vec());
+    format!("{{\"format\":\"json\",\"version\":1}}\n{prefix}{body}").into_bytes()
 }
 
 /// The resource: the SDK's defaults (`OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES`, telemetry
@@ -103,7 +154,13 @@ fn resource() -> Resource {
     if let Some(group) = env("AWS_LAMBDA_LOG_GROUP_NAME") {
         attrs.push(KeyValue::new("aws.log.group.names", group));
     }
-    Resource::builder().with_attributes(attrs).build()
+    let mut builder = Resource::builder();
+    if env("OTEL_SERVICE_NAME").is_none() {
+        if let Some(name) = env("AWS_LAMBDA_FUNCTION_NAME") {
+            builder = builder.with_service_name(name);
+        }
+    }
+    builder.with_attributes(attrs).build()
 }
 
 /// Trace ids X-Ray accepts: the first 32 bits are the epoch seconds (as ADOT's
@@ -189,15 +246,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn export_needs_an_endpoint() {
-        assert!(!export_enabled(|_| None));
-        assert!(!export_enabled(|_| Some(" ".into())));
-        assert!(export_enabled(
-            |k| (k == "OTEL_EXPORTER_OTLP_ENDPOINT").then(|| "http://c:4318".into())
-        ));
-        assert!(export_enabled(|k| {
-            (k == "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT").then(|| "http://c:4318/v1/traces".into())
-        }));
+    fn datagram_has_the_layer_framing() {
+        let req = ExportTraceServiceRequest {
+            resource_spans: vec![],
+        };
+        let sampled = String::from_utf8(encode_datagram(&req, true)).unwrap();
+        assert_eq!(sampled, "{\"format\":\"json\",\"version\":1}\nT1S");
+        let unsampled = String::from_utf8(encode_datagram(&req, false)).unwrap();
+        assert!(unsampled.contains("\nT1U"));
     }
 
     #[test]

@@ -10,6 +10,7 @@ mod request;
 mod telemetry;
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use aws_lambda_events::apigw::{ApiGatewayProxyRequest, ApiGatewayProxyResponse};
 use aws_lambda_events::encodings::Body;
@@ -64,6 +65,10 @@ struct App {
     dynamodb: aws_sdk_dynamodb::Client,
     table_name: Option<String>,
     function_name: String,
+    service_name: String,
+    region: String,
+    access_key: String,
+    cold_start: AtomicBool,
     tracer: BoxedTracer,
     telemetry: Telemetry,
 }
@@ -76,11 +81,17 @@ impl App {
     ) -> Result<ApiGatewayProxyResponse, HandlerError> {
         let (req, ctx) = event.into_parts();
         let parent = telemetry::parent_from_xray(ctx.xray_trace_id.as_deref());
-        let mut attrs = vec![
+        let sampled = !parent.has_active_span() || parent.span().span_context().is_sampled();
+        let mut attrs = self.application_signals_attrs(&ctx.invoked_function_arn, true);
+        attrs.extend([
+            KeyValue::new("aws.span.kind", "LOCAL_ROOT"),
             KeyValue::new("faas.trigger", "http"),
-            KeyValue::new("faas.invocation_id", ctx.request_id.clone()),
-            KeyValue::new("cloud.resource_id", ctx.invoked_function_arn.clone()),
-        ];
+            KeyValue::new("faas.execution", ctx.request_id.clone()),
+            KeyValue::new(
+                "faas.coldstart",
+                self.cold_start.swap(false, Ordering::Relaxed),
+            ),
+        ]);
         if let Some(account) = ctx
             .invoked_function_arn
             .split(':')
@@ -97,31 +108,88 @@ impl App {
             .start_with_context(&self.tracer, &parent);
         let cx = parent.with_span(span);
 
-        let result = self.process(&req).with_context(cx.clone()).await;
+        let result = self
+            .process(&req, &ctx.invoked_function_arn)
+            .with_context(cx.clone())
+            .await;
 
         let span = cx.span();
-        match &result {
-            Ok(_) => span.set_status(Status::Ok),
-            Err(err) => {
-                span.record_error(err);
-                span.set_status(Status::error(err.to_string()));
-            }
+        if let Err(err) = &result {
+            span.record_error(err);
+            span.set_status(Status::error(err.to_string()));
         }
         span.end();
-        self.telemetry.flush().await;
+        self.telemetry.flush(sampled);
         result
+    }
+
+    /// Attributes the ADOT layer puts on every span for Application Signals.
+    fn application_signals_attrs(&self, function_arn: &str, local_root: bool) -> Vec<KeyValue> {
+        let mut attrs = vec![
+            KeyValue::new("aws.is.local.root", local_root),
+            KeyValue::new(
+                "aws.local.operation",
+                format!("{}/FunctionHandler", self.service_name),
+            ),
+            KeyValue::new("aws.local.service", self.service_name.clone()),
+            KeyValue::new("faas.id", function_arn.to_string()),
+        ];
+        if local_root {
+            if let Some(account) = function_arn.split(':').nth(4).filter(|a| !a.is_empty()) {
+                attrs.push(KeyValue::new("cloud.account.id", account.to_string()));
+            }
+        }
+        attrs
+    }
+
+    /// Attributes of the DynamoDB CLIENT span, as the AWS SDK instrumentation and the ADOT layer set them.
+    fn client_attrs(&self, table: &str, function_arn: &str) -> Vec<KeyValue> {
+        let mut attrs = self.application_signals_attrs(function_arn, false);
+        attrs.extend([
+            KeyValue::new("aws.span.kind", "CLIENT"),
+            KeyValue::new("rpc.system", "aws-api"),
+            KeyValue::new("rpc.service", "DynamoDB"),
+            KeyValue::new("rpc.method", "UpdateItem"),
+            KeyValue::new("db.system", "dynamodb"),
+            KeyValue::new("db.name", table.to_string()),
+            KeyValue::new("db.operation", "UpdateItem"),
+            KeyValue::new(
+                "aws.dynamodb.table_names",
+                opentelemetry::Value::Array(opentelemetry::Array::String(vec![table
+                    .to_string()
+                    .into()])),
+            ),
+            KeyValue::new("aws.auth.region", self.region.clone()),
+            KeyValue::new("aws.auth.account.access_key", self.access_key.clone()),
+            KeyValue::new("aws.remote.service", "AWS::DynamoDB"),
+            KeyValue::new("aws.remote.operation", "UpdateItem"),
+            KeyValue::new("aws.remote.resource.type", "AWS::DynamoDB::Table"),
+            KeyValue::new("aws.remote.resource.identifier", table.to_string()),
+            KeyValue::new(
+                "aws.remote.resource.cfn.primary.identifier",
+                table.to_string(),
+            ),
+            KeyValue::new("aws.remote.resource.region", self.region.clone()),
+            KeyValue::new(
+                "aws.remote.resource.account.access_key",
+                self.access_key.clone(),
+            ),
+        ]);
+        attrs
     }
 
     async fn process(
         &self,
         req: &ApiGatewayProxyRequest,
+        function_arn: &str,
     ) -> Result<ApiGatewayProxyResponse, HandlerError> {
         let update = parse_body(req.body.as_deref())?;
         let table = self
             .table_name
             .as_deref()
             .ok_or(HandlerError::MissingTableName)?;
-        self.update_petadoptions_table(table, &update).await?;
+        self.update_petadoptions_table(table, function_arn, &update)
+            .await?;
         tracing::info!(
             "Updated petid: {}, pettype: {}, to availability: {}",
             update.petid,
@@ -136,6 +204,7 @@ impl App {
     async fn update_petadoptions_table(
         &self,
         table: &str,
+        function_arn: &str,
         update: &StatusUpdate,
     ) -> Result<(), HandlerError> {
         let parent = Context::current();
@@ -143,23 +212,7 @@ impl App {
             .tracer
             .span_builder("DynamoDB.UpdateItem")
             .with_kind(SpanKind::Client)
-            .with_attributes([
-                KeyValue::new("rpc.system", "aws-api"),
-                KeyValue::new("rpc.service", "DynamoDB"),
-                KeyValue::new("rpc.method", "UpdateItem"),
-                KeyValue::new("db.system", "dynamodb"),
-                KeyValue::new("db.operation", "UpdateItem"),
-                KeyValue::new(
-                    "aws.dynamodb.table_names",
-                    opentelemetry::Value::Array(opentelemetry::Array::String(vec![table
-                        .to_string()
-                        .into()])),
-                ),
-                KeyValue::new(
-                    "aws.region",
-                    std::env::var("AWS_REGION").unwrap_or_default(),
-                ),
-            ])
+            .with_attributes(self.client_attrs(table, function_arn))
             .start_with_context(&self.tracer, &parent);
         let cx = parent.with_span(span);
 
@@ -180,7 +233,7 @@ impl App {
         let outcome = match result {
             Ok(out) => {
                 if let Some(id) = out.request_id() {
-                    span.set_attribute(KeyValue::new("aws.request_id", id.to_string()));
+                    span.set_attribute(KeyValue::new("aws.request.id", id.to_string()));
                 }
                 span.set_attribute(KeyValue::new("http.status_code", 200i64));
                 let attributes: HashMap<&str, String> = out
@@ -196,7 +249,7 @@ impl App {
             }
             Err(err) => {
                 if let Some(id) = err.request_id() {
-                    span.set_attribute(KeyValue::new("aws.request_id", id.to_string()));
+                    span.set_attribute(KeyValue::new("aws.request.id", id.to_string()));
                 }
                 if let Some(status) = err.raw_response().map(|r| r.status().as_u16()) {
                     span.set_attribute(KeyValue::new("http.status_code", i64::from(status)));
@@ -238,12 +291,20 @@ async fn main() -> Result<(), lambda_runtime::Error> {
         .init();
 
     let telemetry = Telemetry::init();
+    let function_name = std::env::var("AWS_LAMBDA_FUNCTION_NAME")
+        .unwrap_or_else(|_| "petstatusupdater".to_string());
     let config = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
     let app = App {
         dynamodb: aws_sdk_dynamodb::Client::new(&config),
         table_name: std::env::var("TABLE_NAME").ok(),
-        function_name: std::env::var("AWS_LAMBDA_FUNCTION_NAME")
-            .unwrap_or_else(|_| "petstatusupdater".to_string()),
+        service_name: std::env::var("OTEL_SERVICE_NAME")
+            .ok()
+            .filter(|n| !n.is_empty())
+            .unwrap_or_else(|| function_name.clone()),
+        function_name,
+        region: std::env::var("AWS_REGION").unwrap_or_default(),
+        access_key: std::env::var("AWS_ACCESS_KEY_ID").unwrap_or_default(),
+        cold_start: AtomicBool::new(true),
         tracer: global::tracer(telemetry::SCOPE),
         telemetry,
     };
