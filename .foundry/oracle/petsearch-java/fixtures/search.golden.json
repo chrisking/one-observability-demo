@@ -1,0 +1,657 @@
+{
+  "": [
+    {
+      "petid": "001",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "89",
+      "peturl": "https://images.petstore.local/puppies/p9.jpg"
+    },
+    {
+      "petid": "002",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p10.jpg"
+    },
+    {
+      "petid": "003",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p1.jpg"
+    },
+    {
+      "petid": "004",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "89",
+      "peturl": "https://images.petstore.local/puppies/p11.jpg"
+    },
+    {
+      "petid": "005",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p3.jpg"
+    },
+    {
+      "petid": "006",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "100",
+      "peturl": "https://images.petstore.local/puppies/p6.jpg"
+    },
+    {
+      "petid": "007",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "70",
+      "peturl": "https://images.petstore.local/puppies/p4.jpg"
+    },
+    {
+      "petid": "008",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "600",
+      "peturl": "https://images.petstore.local/puppies/p7.jpg"
+    },
+    {
+      "petid": "009",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "60",
+      "peturl": "https://images.petstore.local/puppies/p12.jpg"
+    },
+    {
+      "petid": "010",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "80",
+      "peturl": "https://images.petstore.local/puppies/p8.jpg"
+    },
+    {
+      "petid": "011",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p14.jpg"
+    },
+    {
+      "petid": "012",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p15.jpg"
+    },
+    {
+      "petid": "013",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p2.jpg"
+    },
+    {
+      "petid": "014",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p13.jpg"
+    },
+    {
+      "petid": "015",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p5.jpg"
+    },
+    {
+      "petid": "016",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "kitten",
+      "price": "79",
+      "peturl": "https://images.petstore.local/kittens/k1.jpg"
+    },
+    {
+      "petid": "017",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "kitten",
+      "price": "89",
+      "peturl": "https://images.petstore.local/kittens/k3.jpg"
+    },
+    {
+      "petid": "018",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "black",
+      "pettype": "kitten",
+      "price": "99",
+      "peturl": "https://images.petstore.local/kittens/k6.jpg"
+    },
+    {
+      "petid": "019",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "grey",
+      "pettype": "kitten",
+      "price": "99",
+      "peturl": "https://images.petstore.local/kittens/k2.jpg"
+    },
+    {
+      "petid": "020",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "89",
+      "peturl": "https://images.petstore.local/kittens/k5.jpg"
+    },
+    {
+      "petid": "021",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "65",
+      "peturl": "https://images.petstore.local/kittens/k4.jpg"
+    },
+    {
+      "petid": "022",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "kitten",
+      "price": "75",
+      "peturl": "https://images.petstore.local/kittens/k7.jpg"
+    },
+    {
+      "petid": "023",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "bunny",
+      "price": "75",
+      "peturl": "https://images.petstore.local/bunnies/b4.jpg"
+    },
+    {
+      "petid": "024",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "45",
+      "peturl": "https://images.petstore.local/bunnies/b3.jpg"
+    },
+    {
+      "petid": "025",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "55",
+      "peturl": "https://images.petstore.local/bunnies/b2.jpg"
+    },
+    {
+      "petid": "026",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "95",
+      "peturl": "https://images.petstore.local/bunnies/b1.jpg"
+    }
+  ],
+  "?pettype=puppy": [
+    {
+      "petid": "001",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "89",
+      "peturl": "https://images.petstore.local/puppies/p9.jpg"
+    },
+    {
+      "petid": "002",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p10.jpg"
+    },
+    {
+      "petid": "003",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p1.jpg"
+    },
+    {
+      "petid": "004",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "89",
+      "peturl": "https://images.petstore.local/puppies/p11.jpg"
+    },
+    {
+      "petid": "005",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p3.jpg"
+    },
+    {
+      "petid": "006",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "100",
+      "peturl": "https://images.petstore.local/puppies/p6.jpg"
+    },
+    {
+      "petid": "007",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "70",
+      "peturl": "https://images.petstore.local/puppies/p4.jpg"
+    },
+    {
+      "petid": "008",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "600",
+      "peturl": "https://images.petstore.local/puppies/p7.jpg"
+    },
+    {
+      "petid": "009",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "60",
+      "peturl": "https://images.petstore.local/puppies/p12.jpg"
+    },
+    {
+      "petid": "010",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "80",
+      "peturl": "https://images.petstore.local/puppies/p8.jpg"
+    },
+    {
+      "petid": "011",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p14.jpg"
+    },
+    {
+      "petid": "012",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p15.jpg"
+    },
+    {
+      "petid": "013",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p2.jpg"
+    },
+    {
+      "petid": "014",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p13.jpg"
+    },
+    {
+      "petid": "015",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "puppy",
+      "price": "79",
+      "peturl": "https://images.petstore.local/puppies/p5.jpg"
+    }
+  ],
+  "?pettype=kitten": [
+    {
+      "petid": "016",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "kitten",
+      "price": "79",
+      "peturl": "https://images.petstore.local/kittens/k1.jpg"
+    },
+    {
+      "petid": "017",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "kitten",
+      "price": "89",
+      "peturl": "https://images.petstore.local/kittens/k3.jpg"
+    },
+    {
+      "petid": "018",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "black",
+      "pettype": "kitten",
+      "price": "99",
+      "peturl": "https://images.petstore.local/kittens/k6.jpg"
+    },
+    {
+      "petid": "019",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "grey",
+      "pettype": "kitten",
+      "price": "99",
+      "peturl": "https://images.petstore.local/kittens/k2.jpg"
+    },
+    {
+      "petid": "020",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "89",
+      "peturl": "https://images.petstore.local/kittens/k5.jpg"
+    },
+    {
+      "petid": "021",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "65",
+      "peturl": "https://images.petstore.local/kittens/k4.jpg"
+    },
+    {
+      "petid": "022",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "kitten",
+      "price": "75",
+      "peturl": "https://images.petstore.local/kittens/k7.jpg"
+    }
+  ],
+  "?pettype=bunny": [
+    {
+      "petid": "023",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "white",
+      "pettype": "bunny",
+      "price": "75",
+      "peturl": "https://images.petstore.local/bunnies/b4.jpg"
+    },
+    {
+      "petid": "024",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "45",
+      "peturl": "https://images.petstore.local/bunnies/b3.jpg"
+    },
+    {
+      "petid": "025",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "55",
+      "peturl": "https://images.petstore.local/bunnies/b2.jpg"
+    },
+    {
+      "petid": "026",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "95",
+      "peturl": "https://images.petstore.local/bunnies/b1.jpg"
+    }
+  ],
+  "?petcolor=brown": [
+    {
+      "petid": "003",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p1.jpg"
+    },
+    {
+      "petid": "005",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p3.jpg"
+    },
+    {
+      "petid": "006",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "100",
+      "peturl": "https://images.petstore.local/puppies/p6.jpg"
+    },
+    {
+      "petid": "007",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "70",
+      "peturl": "https://images.petstore.local/puppies/p4.jpg"
+    },
+    {
+      "petid": "008",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "600",
+      "peturl": "https://images.petstore.local/puppies/p7.jpg"
+    },
+    {
+      "petid": "010",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "80",
+      "peturl": "https://images.petstore.local/puppies/p8.jpg"
+    },
+    {
+      "petid": "020",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "89",
+      "peturl": "https://images.petstore.local/kittens/k5.jpg"
+    },
+    {
+      "petid": "021",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "kitten",
+      "price": "65",
+      "peturl": "https://images.petstore.local/kittens/k4.jpg"
+    },
+    {
+      "petid": "024",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "45",
+      "peturl": "https://images.petstore.local/bunnies/b3.jpg"
+    },
+    {
+      "petid": "025",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "55",
+      "peturl": "https://images.petstore.local/bunnies/b2.jpg"
+    },
+    {
+      "petid": "026",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "bunny",
+      "price": "95",
+      "peturl": "https://images.petstore.local/bunnies/b1.jpg"
+    }
+  ],
+  "?pettype=puppy&petcolor=brown": [
+    {
+      "petid": "003",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "99",
+      "peturl": "https://images.petstore.local/puppies/p1.jpg"
+    },
+    {
+      "petid": "005",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "59",
+      "peturl": "https://images.petstore.local/puppies/p3.jpg"
+    },
+    {
+      "petid": "006",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "100",
+      "peturl": "https://images.petstore.local/puppies/p6.jpg"
+    },
+    {
+      "petid": "007",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "70",
+      "peturl": "https://images.petstore.local/puppies/p4.jpg"
+    },
+    {
+      "petid": "008",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "600",
+      "peturl": "https://images.petstore.local/puppies/p7.jpg"
+    },
+    {
+      "petid": "010",
+      "availability": "yes",
+      "cuteness_rate": "3",
+      "petcolor": "brown",
+      "pettype": "puppy",
+      "price": "80",
+      "peturl": "https://images.petstore.local/puppies/p8.jpg"
+    }
+  ],
+  "?petid=001": [
+    {
+      "petid": "001",
+      "availability": "yes",
+      "cuteness_rate": "5",
+      "petcolor": "black",
+      "pettype": "puppy",
+      "price": "89",
+      "peturl": "https://images.petstore.local/puppies/p9.jpg"
+    }
+  ],
+  "?petid=016": [
+    {
+      "petid": "016",
+      "availability": "yes",
+      "cuteness_rate": "4",
+      "petcolor": "white",
+      "pettype": "kitten",
+      "price": "79",
+      "peturl": "https://images.petstore.local/kittens/k1.jpg"
+    }
+  ]
+}
