@@ -159,9 +159,10 @@ services:
   # Lambda Invoke API on 8080: POST /2015-03-31/functions/function/invocations with an API
   # Gateway proxy event. Settings from src/cdk/bin/environment.ts (STATUS_UPDATER_FUNCTION)
   # and src/cdk/lib/serverless/functions/status-updater/status-updater.ts. Production
-  # bundles index.js with esbuild and leaves the AWS SDK v3 to the runtime, as here. Its
-  # layers (Lambda Insights, ADOT Node) are not available without AWS access, so this runs
-  # without them; behavior does not depend on them.
+  # bundles index.js with esbuild and leaves the AWS SDK v3 to the runtime, as here. It runs
+  # without production's layers (Lambda Insights, ADOT Node); behavior does not depend on
+  # them. The ADOT layer's spans were recorded separately with the layer from GitHub (see
+  # .foundry/telemetry/petstatusupdater-node/); Lambda Insights needs a real Lambda.
   petstatusupdater:
     image: public.ecr.aws/lambda/nodejs:22
     command: ["index.handler"]

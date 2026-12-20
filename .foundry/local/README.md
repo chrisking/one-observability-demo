@@ -36,8 +36,9 @@ Each one is also commented in `compose.yaml`.
 - Data is deterministic: 100 fake users and 600 adoptions (about 90% completed) over the 26
   pets in `src/cdk/scripts/seed.json`. Regenerate the data with
   `python3 .foundry/local/postgres/gen_seed.py` from the repository root.
-- petstatusupdater runs without its Lambda Insights and ADOT Node layers, which this VM
-  can't download without AWS credentials. It is invoked directly with API Gateway proxy
+- petstatusupdater runs without its Lambda Insights and ADOT Node layers. The ADOT layer's
+  spans were recorded once, with the layer from GitHub, into
+  `.foundry/telemetry/petstatusupdater-node/`; Lambda Insights needs a real Lambda. It is invoked directly with API Gateway proxy
   events, with no API Gateway in front. It writes the `petadoptions` table (production's
   key schema). petsearch reads its own `petsearch` table, where production shares one.
 - One instance of each service instead of two ECS tasks. CPU and memory are not limited
