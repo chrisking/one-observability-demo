@@ -22,15 +22,12 @@ reason = "Error bodies carry the time of the response. The approved oracle check
 # decision says the port must send; the port is still compared against it.
 
 [[rule]]
-id = "malformed-fragment-400"
+id = "fragment-in-target-accepted"
 where = "response"
-action = "replace"
-side = "primary"
+action = "accept"
 paths = '#'
-status = 400
-content_type = "application/json"
-body = '{"status":400,"error":"Bad Request","path":"/api/search"}'
-reason = "Decided by Chris (chrisking/claudefoundry#55, A1): a raw '#' in the request target is a 400, as Tomcat answers, with the port's JSON error shape instead of Tomcat's HTML page. The only such request in the traffic is /api/search?pettype=puppy#frag."
+decided_in = "chrisking/claudefoundry#60"
+reason = "Decided by Chris (#60, option 1): Tomcat answers 400 to a raw '#' in the request target; the port answers the request without the fragment, because the http crate drops it before any handler runs. HTTP clients never send a fragment (RFC 9110). The rest of A1 (#55) stays as implemented. The only such request in the traffic is /api/search?pettype=puppy#frag."
 
 [[rule]]
 id = "malformed-encoded-slash-400"
