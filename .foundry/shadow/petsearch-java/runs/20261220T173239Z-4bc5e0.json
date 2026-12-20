@@ -1,0 +1,84 @@
+{
+ "format_version": 1,
+ "run": "20261220T173239Z-4bc5e0",
+ "service": "petsearch-java",
+ "original": "130d2822",
+ "port": "d53c530f",
+ "traffic": {
+  "recorded": 0,
+  "generated": 163
+ },
+ "phases": {
+  "steady": 163,
+  "concurrent": 116,
+  "localstack-down": 6,
+  "localstack-recovered": 6
+ },
+ "pairs": 291,
+ "requests": 291,
+ "matched": 288,
+ "mismatched": 3,
+ "normalized_by_rule": {
+  "date-header": 289,
+  "error-timestamp": 81,
+  "malformed-dot-segments-400": 1,
+  "malformed-encoded-slash-400": 1,
+  "malformed-fragment-400": 1,
+  "options-accept-patch": 2,
+  "tomcat-400-content-language": 3,
+  "vary-on-404": 49,
+  "xml-accept-not-ported": 2
+ },
+ "rules_sha256": "a112cc92372739e1f8b31b5488c8d9970f1a9ee20c0e8ca5e10267209e303cbf",
+ "mismatches": {
+  "added": [
+   "m-0028",
+   "m-0029",
+   "m-0030",
+   "m-0031",
+   "m-0032"
+  ],
+  "fixed": [],
+  "normalized": [
+   "m-0001",
+   "m-0002",
+   "m-0003",
+   "m-0004",
+   "m-0005",
+   "m-0006",
+   "m-0007",
+   "m-0008",
+   "m-0009",
+   "m-0011",
+   "m-0012",
+   "m-0013",
+   "m-0014",
+   "m-0015",
+   "m-0016",
+   "m-0018",
+   "m-0019",
+   "m-0020",
+   "m-0022",
+   "m-0023",
+   "m-0024",
+   "m-0025",
+   "m-0026",
+   "m-0027"
+  ],
+  "still_open": [
+   "m-0010",
+   "m-0017",
+   "m-0021"
+  ]
+ },
+ "open": [
+  "m-0010",
+  "m-0017",
+  "m-0021",
+  "m-0028",
+  "m-0029",
+  "m-0030",
+  "m-0031",
+  "m-0032"
+ ]
+}
