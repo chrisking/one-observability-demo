@@ -186,9 +186,10 @@ services:
   # Lambda Invoke API on 8080: POST /2015-03-31/functions/function/invocations with an API
   # Gateway proxy event. Settings from src/cdk/bin/environment.ts (STATUS_UPDATER_FUNCTION)
   # and src/cdk/lib/serverless/functions/status-updater/status-updater.ts. Production
-  # bundles index.js with esbuild and leaves the AWS SDK v3 to the runtime, as here. Its
-  # layers (Lambda Insights, ADOT Node) are not available without AWS access, so this runs
-  # without them; behavior does not depend on them.
+  # bundles index.js with esbuild and leaves the AWS SDK v3 to the runtime, as here. It runs
+  # without production's layers (Lambda Insights, ADOT Node); behavior does not depend on
+  # them. The ADOT layer's spans were recorded separately with the layer from GitHub (see
+  # .foundry/telemetry/petstatusupdater-node/); Lambda Insights needs a real Lambda.
   petstatusupdater:
     image: public.ecr.aws/lambda/nodejs:22
     command: ["index.handler"]
@@ -203,6 +204,25 @@ services:
       - ../../src/applications/lambda/petstatusupdater-node/index.js:/var/task/index.js:ro
     ports:
       - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18084:8080"
+    networks: [default, foundry]
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+  # The Rust port beside the original, under the same emulator (the image's own Dockerfile
+  # puts the binary at /var/runtime/bootstrap in provided:al2023). Same table, so the oracle
+  # and the before-and-after see the same data.
+  petstatusupdater-rs:
+    build: ../../src/applications/lambda/petstatusupdater-rs
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://localstack:4566
+      TABLE_NAME: petadoptions
+      AWS_LAMBDA_FUNCTION_NAME: petupdater-rs
+      AWS_LAMBDA_FUNCTION_TIMEOUT: "30"
+      AWS_LAMBDA_FUNCTION_MEMORY_SIZE: "128"
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18085:8080"
     networks: [default, foundry]
     depends_on:
       localstack:

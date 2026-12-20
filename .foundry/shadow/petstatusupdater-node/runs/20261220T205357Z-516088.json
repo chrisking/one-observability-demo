@@ -1,0 +1,33 @@
+{
+ "format_version": 1,
+ "run": "20261220T205357Z-516088",
+ "service": "petstatusupdater-node",
+ "kind": "lambda",
+ "original": "b6e919c6",
+ "port": "bed2dfaa",
+ "traffic": {
+  "recorded": 0,
+  "generated": 156
+ },
+ "phases": {
+  "steady": 156,
+  "localstack-down": 6,
+  "localstack-recovered": 6
+ },
+ "pairs": 330,
+ "requests": 330,
+ "matched": 330,
+ "mismatched": 0,
+ "normalized_by_rule": {
+  "function-error-message": 34,
+  "function-error-type": 34
+ },
+ "rules_sha256": "8b0cbdce24c9d74d601269daa3b2c6b0a5b7cb9b6744d0f55b7faebd5e5f84e8",
+ "mismatches": {
+  "added": [],
+  "fixed": [],
+  "normalized": [],
+  "still_open": []
+ },
+ "open": []
+}
