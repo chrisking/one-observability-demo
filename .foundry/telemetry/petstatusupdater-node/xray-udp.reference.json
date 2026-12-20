@@ -1,0 +1,186 @@
+{
+  "format_version": 1,
+  "kind": "xray-udp-spans",
+  "service": "petstatusupdater-node",
+  "recorded_from": "the original (index.js) in public.ecr.aws/lambda/nodejs:22 under the Runtime Interface Emulator, with the ADOT Node layer from github.com/aws-observability/aws-otel-js-instrumentation (latest release, layer.zip sha256 7b159d03b35be5fa9b858472737ac31719e2aef697c6b4a6a9e6c10d8ab4d2df, telemetry.auto.version 0.15.0-aws), AWS_LAMBDA_EXEC_WRAPPER=/opt/otel-instrument and the CDK's OTEL_* settings, against LocalStack",
+  "transport": {
+    "address_env": "AWS_XRAY_DAEMON_ADDRESS",
+    "default_address": "127.0.0.1:2000",
+    "protocol": "udp",
+    "datagram": "{\"format\":\"json\",\"version\":1}\\n + prefix + base64(OTLP ExportTraceServiceRequest, protobuf)",
+    "header": "{\"format\":\"json\",\"version\":1}",
+    "sampled_prefix": "T1S",
+    "unsampled_prefix": "T1U",
+    "rule_not_recorded": "From the layer's code, not this recording (the emulator does not pass Lambda's X-Ray trace header to the runtime): spans are children of the invocation's X-Ray trace (_X_AMZN_TRACE_ID / Lambda-Runtime-Trace-Id), sampled traces are sent with T1S, and unsampled ones are still sent, with T1U, so Application Signals sees every invocation. One datagram per invocation here."
+  },
+  "resource": {
+    "equal": {
+      "service.name": "petupdater-node",
+      "service.namespace": "petadoptions",
+      "cloud.provider": "aws",
+      "cloud.platform": "aws_lambda",
+      "cloud.region": "us-east-1",
+      "faas.name": "petupdater-node"
+    },
+    "present": [
+      "faas.version",
+      "faas.instance",
+      "aws.log.group.names"
+    ],
+    "not_compared": [
+      "telemetry.sdk.*",
+      "telemetry.auto.version (the port is a different SDK)"
+    ]
+  },
+  "cases": [
+    {
+      "name": "update",
+      "invocation": "an adoption (no petavailability): UpdateItem succeeds, result 200 success",
+      "spans": [
+        {
+          "name": "DynamoDB.UpdateItem",
+          "kind": "CLIENT",
+          "status": "UNSET",
+          "equal": {
+            "aws.auth.region": "us-east-1",
+            "aws.dynamodb.table_names": [
+              "petadoptions"
+            ],
+            "aws.is.local.root": false,
+            "aws.local.operation": "petupdater-node/FunctionHandler",
+            "aws.local.service": "petupdater-node",
+            "aws.remote.operation": "UpdateItem",
+            "aws.remote.resource.cfn.primary.identifier": "petadoptions",
+            "aws.remote.resource.identifier": "petadoptions",
+            "aws.remote.resource.region": "us-east-1",
+            "aws.remote.resource.type": "AWS::DynamoDB::Table",
+            "aws.remote.service": "AWS::DynamoDB",
+            "aws.span.kind": "CLIENT",
+            "db.name": "petadoptions",
+            "db.operation": "UpdateItem",
+            "db.system": "dynamodb",
+            "faas.id": "arn:aws:lambda:us-east-1:012345678912:function:petupdater-node",
+            "http.status_code": 200,
+            "rpc.method": "UpdateItem",
+            "rpc.service": "DynamoDB",
+            "rpc.system": "aws-api"
+          },
+          "present": [
+            "aws.auth.account.access_key",
+            "aws.remote.resource.account.access_key",
+            "aws.request.id"
+          ],
+          "parent": "petupdater-node"
+        },
+        {
+          "name": "petupdater-node",
+          "kind": "SERVER",
+          "status": "UNSET",
+          "equal": {
+            "aws.is.local.root": true,
+            "aws.local.operation": "petupdater-node/FunctionHandler",
+            "aws.local.service": "petupdater-node",
+            "aws.span.kind": "LOCAL_ROOT",
+            "cloud.account.id": "012345678912",
+            "faas.id": "arn:aws:lambda:us-east-1:012345678912:function:petupdater-node"
+          },
+          "present": [
+            "faas.coldstart",
+            "faas.execution"
+          ],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "dynamodb-error",
+      "invocation": "a body without pettype: UpdateItem fails with ValidationException, the invocation fails",
+      "spans": [
+        {
+          "name": "DynamoDB.UpdateItem",
+          "kind": "CLIENT",
+          "status": "ERROR",
+          "equal": {
+            "aws.auth.region": "us-east-1",
+            "aws.dynamodb.table_names": [
+              "petadoptions"
+            ],
+            "aws.is.local.root": false,
+            "aws.local.operation": "petupdater-node/FunctionHandler",
+            "aws.local.service": "petupdater-node",
+            "aws.remote.operation": "UpdateItem",
+            "aws.remote.resource.cfn.primary.identifier": "petadoptions",
+            "aws.remote.resource.identifier": "petadoptions",
+            "aws.remote.resource.region": "us-east-1",
+            "aws.remote.resource.type": "AWS::DynamoDB::Table",
+            "aws.remote.service": "AWS::DynamoDB",
+            "aws.span.kind": "CLIENT",
+            "db.name": "petadoptions",
+            "db.operation": "UpdateItem",
+            "db.system": "dynamodb",
+            "faas.id": "arn:aws:lambda:us-east-1:012345678912:function:petupdater-node",
+            "http.status_code": 400,
+            "rpc.method": "UpdateItem",
+            "rpc.service": "DynamoDB",
+            "rpc.system": "aws-api"
+          },
+          "present": [
+            "aws.auth.account.access_key",
+            "aws.remote.resource.account.access_key"
+          ],
+          "parent": "petupdater-node"
+        },
+        {
+          "name": "petupdater-node",
+          "kind": "SERVER",
+          "status": "ERROR",
+          "equal": {
+            "aws.is.local.root": true,
+            "aws.local.operation": "petupdater-node/FunctionHandler",
+            "aws.local.service": "petupdater-node",
+            "aws.span.kind": "LOCAL_ROOT",
+            "cloud.account.id": "012345678912",
+            "faas.id": "arn:aws:lambda:us-east-1:012345678912:function:petupdater-node"
+          },
+          "present": [
+            "faas.coldstart",
+            "faas.execution"
+          ],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "parse-error",
+      "invocation": "a body that is not JSON: no DynamoDB call, the invocation fails",
+      "spans": [
+        {
+          "name": "petupdater-node",
+          "kind": "SERVER",
+          "status": "ERROR",
+          "equal": {
+            "aws.is.local.root": true,
+            "aws.local.operation": "petupdater-node/FunctionHandler",
+            "aws.local.service": "petupdater-node",
+            "aws.span.kind": "LOCAL_ROOT",
+            "cloud.account.id": "012345678912",
+            "faas.id": "arn:aws:lambda:us-east-1:012345678912:function:petupdater-node"
+          },
+          "present": [
+            "faas.coldstart",
+            "faas.execution"
+          ],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "not_compared": [
+    "span ids, trace ids, timestamps",
+    "status message text (Node and SDK error text)",
+    "values of aws.request.id, access key ids, faas.execution (the invocation's request id) and faas.coldstart (true only on the first invocation of an instance): present, values vary"
+  ],
+  "environment_values": "faas.id and cloud.account.id come from the invocation's function ARN, which the emulator sets to arn:aws:lambda:<region>:012345678912:function:<AWS_LAMBDA_FUNCTION_NAME>; the port reads them from the invocation context, not a constant. cloud.region and aws.*.region come from AWS_REGION.",
+  "value_types": "Attribute values keep their OTLP types: http.status_code is an int, aws.dynamodb.table_names an array of strings, faas.coldstart and aws.is.local.root booleans.",
+  "parents": "parent names the span in the same datagram that is the span's parent; null means its parent is the invocation's X-Ray trace context (or none), not a span in the datagram."
+}
