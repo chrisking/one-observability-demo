@@ -79,6 +79,33 @@ services:
       interval: 5s
       retries: 40
 
+  # The Rust port (port/petsearch-java), beside the original for the before-and-after. Same
+  # configuration; its own service.name so the collector separates the two (production keeps
+  # petsearch-api-java, as the CDK sets it).
+  petsearch-rs:
+    build: ../../src/applications/microservices/petsearch-rs
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://localstack:4566
+      PETSEARCH_PARAM_PREFIX: /petstore
+      PETSEARCH_IMAGES_CDN_URL: imagescdnurl
+      PETSEARCH_S3_BUCKET_NAME: s3bucketname
+      PETSEARCH_DYNAMODB_TABLE_NAME: dynamodbtablename
+      PORT: "8080"
+      OTEL_RESOURCE_ATTRIBUTES: service.name=petsearch-api-rs,service.namespace=petadoptions,deployment.environment=foundry-local
+      OTEL_AWS_APPLICATION_SIGNALS_ENABLED: "false"   # local: no CloudWatch agent
+      OTEL_METRICS_EXPORTER: none
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      OTEL_TRACES_SAMPLER: always_on
+      OTEL_PROPAGATORS: tracecontext,baggage,xray
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18083:8080"
+    networks: [default, foundry]
+    depends_on:
+      localstack:
+        condition: service_healthy
+
   # Same init container ECS uses for Java (src/cdk/lib/constructs/ecs-service.ts).
   adot-java-init:
     image: public.ecr.aws/aws-observability/adot-autoinstrumentation-java:v2.11.5

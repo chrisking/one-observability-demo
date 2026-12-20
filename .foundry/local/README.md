@@ -20,7 +20,7 @@ the OTel collector):
 foundry/bin/with-secrets docker compose -f ../one-observability-demo/.foundry/local/compose.yaml up -d --build
 ```
 Published on `${FOUNDRY_BIND}`: petlistadoptions on 18080 (`/api/adoptionlist/`), its Rust
-port on 18081, and petsearch on 18082 (`/api/search?pettype=puppy`).
+port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), and its Rust port on 18083.
 
 ## Differences from production
 Each one is also commented in `compose.yaml`.
