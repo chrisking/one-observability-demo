@@ -101,6 +101,32 @@ services:
       petsearch:
         condition: service_healthy
 
+  # The Rust port (port/petlistadoptions-py), beside the original for shadowing and the
+  # before-and-after. Same configuration; its own service.name so the collector separates
+  # the two (production keeps petlistadoptions-api-py, as the CDK sets it).
+  petlistadoptions-rs:
+    build: ../../src/applications/microservices/petlistadoptions-rs
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://localstack:4566
+      APP_PET_SEARCH_URL: "http://petsearch:8080/api/search?"
+      APP_RDS_SECRET_ARN: petstore-rds-admin
+      PORT: "8080"
+      OTEL_RESOURCE_ATTRIBUTES: service.name=petlistadoptions-api-rs,service.namespace=petadoptions,deployment.environment=foundry-local
+      OTEL_AWS_APPLICATION_SIGNALS_ENABLED: "false"   # local: no CloudWatch agent
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+      OTEL_TRACES_SAMPLER: always_on
+      OTEL_PROPAGATORS: xray
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18081:8080"
+    networks: [default, foundry]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      petsearch:
+        condition: service_healthy
+
 volumes:
   adot-python: {}
 
