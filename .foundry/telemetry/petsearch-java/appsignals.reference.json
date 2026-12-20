@@ -1,0 +1,187 @@
+{
+ "format_version": 1,
+ "about": "Application Signals metrics the original (petsearch-java under the ADOT Java agent v2.11.5, OTEL_AWS_APPLICATION_SIGNALS_ENABLED=true) sent to the CloudWatch agent endpoint, captured on the local stack on 2026-12-20 by a sink collector on :4316, while serving searches (matching, empty, unknown pet type) and health checks. Every series here must also come from the port. Values of attribute_keys_present vary per environment (table name, access key id), so only their presence is checked. The operation for unrouted paths (GET /**) is omitted because it is the Spring dispatcher's name, and so are JVM runtime metrics (io.opentelemetry.jmx), which belong to the language.",
+ "endpoint_env": {
+  "metrics": "OTEL_AWS_APPLICATION_SIGNALS_EXPORTER_ENDPOINT",
+  "traces": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+ },
+ "scope": "AwsSpanMetricsProcessor",
+ "resource_attributes": {
+  "service.name": "petsearch-api-java",
+  "aws.local.service": "petsearch-api-java",
+  "deployment.environment": "ecs:PetsiteECS-cluster"
+ },
+ "series": [
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::AWSSimpleSystemsManagement",
+    "aws.remote.operation": "GetParameter",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::AWSSimpleSystemsManagement",
+    "aws.remote.operation": "GetParameter",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::AWSSimpleSystemsManagement",
+    "aws.remote.operation": "GetParameter",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::DynamoDB",
+    "aws.remote.operation": "Scan",
+    "aws.remote.resource.type": "AWS::DynamoDB::Table",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.access_key",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::DynamoDB",
+    "aws.remote.operation": "Scan",
+    "aws.remote.resource.type": "AWS::DynamoDB::Table",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.access_key",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.remote.service": "AWS::DynamoDB",
+    "aws.remote.operation": "Scan",
+    "aws.remote.resource.type": "AWS::DynamoDB::Table",
+    "aws.span.kind": "CLIENT"
+   },
+   "attribute_keys_present": [
+    "aws.remote.resource.account.access_key",
+    "aws.remote.resource.cfn.primary.identifier",
+    "aws.remote.resource.identifier"
+   ]
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /api/search",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Error",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Fault",
+   "unit": null,
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  },
+  {
+   "name": "Latency",
+   "unit": "Milliseconds",
+   "kind": "exponentialHistogram",
+   "temporality": "delta",
+   "attributes": {
+    "aws.local.service": "petsearch-api-java",
+    "aws.local.operation": "GET /health/status",
+    "aws.span.kind": "LOCAL_ROOT"
+   },
+   "attribute_keys_present": []
+  }
+ ]
+}
