@@ -1,0 +1,1538 @@
+{
+ "format_version": 1,
+ "generated": "2026-12-20T21:52:32Z",
+ "commit": "3bae00be",
+ "environments": [
+  {
+   "id": "aws",
+   "account_from": "AWS_ACCOUNT_ID",
+   "region_from": "AWS_REGION",
+   "tag": "non-prod",
+   "at": "src/cdk/bin/environment.ts:64"
+  },
+  {
+   "id": "aws-dev-flat",
+   "stacks": [
+    "DevApplicationsStack",
+    "DevComputeStack",
+    "DevCoreStack",
+    "DevMicroservicesStack",
+    "DevStorageStack"
+   ],
+   "at": "src/cdk/bin/local.ts"
+  },
+  {
+   "id": "ci-acceptance",
+   "region": "us-east-2",
+   "at": ".github/workflows/acceptance.yaml"
+  },
+  {
+   "id": "foundry-local",
+   "what": "compose + LocalStack",
+   "at": ".foundry/local/compose.yaml"
+  }
+ ],
+ "pipeline": {
+  "name": "OneObservability",
+  "stages": [
+   {
+    "stage": "Core",
+    "stack": "Stack",
+    "stack_name": "Core-Stack",
+    "other_stacks": [
+     "Core-GlobalStack"
+    ],
+    "at": "src/cdk/lib/pipeline.ts:245"
+   },
+   {
+    "stage": "Applications",
+    "stack": "ContainersStack",
+    "stack_name": "Applications-ContainersStack",
+    "other_stacks": [],
+    "at": "src/cdk/lib/pipeline.ts:254"
+   },
+   {
+    "stage": "Storage",
+    "stack": "StorageStack",
+    "stack_name": "Storage-StorageStack",
+    "other_stacks": [],
+    "at": "src/cdk/lib/pipeline.ts:278"
+   },
+   {
+    "stage": "Compute",
+    "stack": "ComputeStack",
+    "stack_name": "Compute-ComputeStack",
+    "other_stacks": [],
+    "at": "src/cdk/lib/pipeline.ts:303"
+   },
+   {
+    "stage": "Microservices",
+    "stack": "Microservice",
+    "stack_name": "Microservices-Microservice",
+    "other_stacks": [],
+    "at": "src/cdk/lib/pipeline.ts:321"
+   }
+  ]
+ },
+ "workflows": [
+  [
+   "acceptance.yaml",
+   [
+    "push"
+   ]
+  ],
+  [
+   "build-test.yml",
+   [
+    "pull_request",
+    "push"
+   ]
+  ],
+  [
+   "docs.yml",
+   [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ]
+  ],
+  [
+   "pre-commit.yml",
+   [
+    "pull_request"
+   ]
+  ],
+  [
+   "release.yml",
+   [
+    "pull_request"
+   ]
+  ],
+  [
+   "scheduled-container-build.yml",
+   [
+    "schedule",
+    "workflow_dispatch"
+   ]
+  ],
+  [
+   "security-scan.yaml",
+   [
+    "push",
+    "workflow_dispatch"
+   ]
+  ],
+  [
+   "tests.yml",
+   [
+    "pull_request",
+    "push"
+   ]
+  ]
+ ],
+ "services": {
+  "payforadoption-go": {
+   "path": "src/applications/microservices/payforadoption-go",
+   "kind": "http-service",
+   "evidence": [
+    "src/cdk/bin/environment.ts:124",
+    "src/cdk/lib/stages/applications.ts:280"
+   ],
+   "cdk": {
+    "config": "PAYFORADOPTION_GO",
+    "name": "payforadoption-go",
+    "at": "src/cdk/bin/environment.ts:124"
+   },
+   "build": {
+    "dockerfile": "src/applications/microservices/payforadoption-go/Dockerfile",
+    "image": {
+     "pipeline": "Applications-ContainersStack CodePipeline",
+     "ecr_repository": "payforadoption-go",
+     "listed_in": "src/cdk/bin/environment.ts:APPLICATION_LIST"
+    }
+   },
+   "compute": {
+    "hostType": "ECS",
+    "computeType": "Fargate",
+    "architecture": "AMD64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PayForAdoptionService",
+      "at": "src/cdk/lib/stages/applications.ts:280",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/microservices/pay-for-adoption.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.table",
+     "how": [
+      "grantReadWriteData()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pay-for-adoption.ts:150"
+     ]
+    },
+    {
+     "kind": "secretsmanager",
+     "access": "read",
+     "store": null,
+     "how": [
+      "secretsmanager:ListSecrets"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pay-for-adoption.ts:128"
+     ]
+    },
+    {
+     "kind": "secretsmanager",
+     "access": "read",
+     "store": "imports.rdsExports.adminSecret",
+     "how": [
+      "grantRead()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pay-for-adoption.ts:118"
+     ]
+    },
+    {
+     "kind": "sqs",
+     "access": "write",
+     "store": "imports.queueExports.queue",
+     "how": [
+      "grantSendMessages()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pay-for-adoption.ts:151"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pay-for-adoption.ts:145"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "go test ./...",
+      "declared": "src/applications/microservices/payforadoption-go",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "docker-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:16"
+     },
+     {
+      "workflow": "scheduled-container-build.yml",
+      "job": "scheduled-docker-builds",
+      "triggers": [
+       "schedule",
+       "workflow_dispatch"
+      ],
+      "at": ".github/workflows/scheduled-container-build.yml:33"
+     }
+    ]
+   },
+   "checks": [
+    "the CDK grants dynamodb access the code pass did not find"
+   ]
+  },
+  "petfood-rs": {
+   "path": "src/applications/microservices/petfood-rs",
+   "kind": "http-service",
+   "evidence": [
+    "src/cdk/bin/environment.ts:165",
+    "src/cdk/lib/stages/applications.ts:424"
+   ],
+   "cdk": {
+    "config": "PETFOOD_RS",
+    "name": "petfood-rs",
+    "at": "src/cdk/bin/environment.ts:165"
+   },
+   "build": {
+    "dockerfile": "src/applications/microservices/petfood-rs/Dockerfile",
+    "image": {
+     "pipeline": "Applications-ContainersStack CodePipeline",
+     "ecr_repository": "petfood-rs",
+     "listed_in": "src/cdk/bin/environment.ts:APPLICATION_LIST"
+    }
+   },
+   "compute": {
+    "hostType": "ECS",
+    "computeType": "Fargate",
+    "architecture": "AMD64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetFoodECSService",
+      "at": "src/cdk/lib/stages/applications.ts:424",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/microservices/petfood.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.petFoodsCartTable",
+     "how": [
+      "grantReadWriteData()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petfood.ts:134"
+     ]
+    },
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.petFoodsTable",
+     "how": [
+      "grantReadWriteData()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petfood.ts:133"
+     ]
+    },
+    {
+     "kind": "eventbridge",
+     "access": "write",
+     "store": "default event bus",
+     "how": [
+      "getDefaultEventBridgePolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petfood.ts:152"
+     ]
+    },
+    {
+     "kind": "s3",
+     "access": "read-write",
+     "store": "imports.assetsBucket",
+     "how": [
+      "grantReadWrite()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petfood.ts:135"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petfood.ts:151"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "cargo test",
+      "declared": "src/applications/microservices/petfood-rs/Cargo.toml",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "docker-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:18"
+     },
+     {
+      "workflow": "scheduled-container-build.yml",
+      "job": "scheduled-docker-builds",
+      "triggers": [
+       "schedule",
+       "workflow_dispatch"
+      ],
+      "at": ".github/workflows/scheduled-container-build.yml:6"
+     },
+     {
+      "workflow": "tests.yml",
+      "job": "petfood-rust-test",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/tests.yml:90"
+     }
+    ]
+   },
+   "checks": []
+  },
+  "petlistadoptions-py": {
+   "path": "src/applications/microservices/petlistadoptions-py",
+   "kind": "http-service",
+   "evidence": [
+    "src/cdk/bin/environment.ts:134",
+    "src/cdk/lib/stages/applications.ts:325"
+   ],
+   "cdk": {
+    "config": "PETLISTADOPTIONS_PY",
+    "name": "petlistadoption-py",
+    "at": "src/cdk/bin/environment.ts:134"
+   },
+   "build": {
+    "dockerfile": "src/applications/microservices/petlistadoptions-py/Dockerfile",
+    "image": {
+     "pipeline": "Applications-ContainersStack CodePipeline",
+     "ecr_repository": "petlistadoption-py",
+     "listed_in": "src/cdk/bin/environment.ts:APPLICATION_LIST"
+    }
+   },
+   "compute": {
+    "hostType": "ECS",
+    "computeType": "Fargate",
+    "architecture": "AMD64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "ListAdoptionsService",
+      "at": "src/cdk/lib/stages/applications.ts:325",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/microservices/petlist-adoptions.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "secretsmanager",
+     "access": "read",
+     "store": "imports.rdsExports.adminSecret",
+     "how": [
+      "grantRead()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petlist-adoptions.ts:133"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petlist-adoptions.ts:144"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "docker-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:20"
+     },
+     {
+      "workflow": "scheduled-container-build.yml",
+      "job": "scheduled-docker-builds",
+      "triggers": [
+       "schedule",
+       "workflow_dispatch"
+      ],
+      "at": ".github/workflows/scheduled-container-build.yml:37"
+     }
+    ]
+   },
+   "checks": [
+    "no tests declared"
+   ]
+  },
+  "petsearch-java": {
+   "path": "src/applications/microservices/petsearch-java",
+   "kind": "http-service",
+   "evidence": [
+    "src/cdk/bin/environment.ts:144",
+    "src/cdk/lib/stages/applications.ts:380"
+   ],
+   "cdk": {
+    "config": "PETSEARCH_JAVA",
+    "name": "petsearch-java",
+    "at": "src/cdk/bin/environment.ts:144"
+   },
+   "build": {
+    "dockerfile": "src/applications/microservices/petsearch-java/Dockerfile",
+    "image": {
+     "pipeline": "Applications-ContainersStack CodePipeline",
+     "ecr_repository": "petsearch-java",
+     "listed_in": "src/cdk/bin/environment.ts:APPLICATION_LIST"
+    }
+   },
+   "compute": {
+    "hostType": "ECS",
+    "computeType": "Fargate",
+    "architecture": "AMD64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetSearchService",
+      "at": "src/cdk/lib/stages/applications.ts:380",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/microservices/pet-search.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "dynamodb",
+     "access": "read",
+     "store": "imports.dynamodbExports.table",
+     "how": [
+      "grantReadData()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pet-search.ts:165"
+     ]
+    },
+    {
+     "kind": "s3",
+     "access": "read",
+     "store": "imports.assetsBucket",
+     "how": [
+      "grantRead()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pet-search.ts:166"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/pet-search.ts:160"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "gradle test",
+      "declared": "src/applications/microservices/petsearch-java/build.gradle",
+      "test_files": false
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "docker-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:22"
+     },
+     {
+      "workflow": "scheduled-container-build.yml",
+      "job": "scheduled-docker-builds",
+      "triggers": [
+       "schedule",
+       "workflow_dispatch"
+      ],
+      "at": ".github/workflows/scheduled-container-build.yml:39"
+     }
+    ]
+   },
+   "checks": []
+  },
+  "petsite-net": {
+   "path": "src/applications/microservices/petsite-net",
+   "kind": "frontend",
+   "evidence": [
+    "src/cdk/bin/environment.ts:154",
+    "src/cdk/lib/stages/applications.ts:481"
+   ],
+   "cdk": {
+    "config": "PETSITE_NET",
+    "name": "petsite-net",
+    "at": "src/cdk/bin/environment.ts:154"
+   },
+   "build": {
+    "image": {
+     "pipeline": "Applications-ContainersStack CodePipeline",
+     "ecr_repository": "petsite-net",
+     "listed_in": "src/cdk/bin/environment.ts:APPLICATION_LIST"
+    }
+   },
+   "compute": {
+    "hostType": "EKS",
+    "computeType": "Fargate",
+    "architecture": "AMD64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetSite",
+      "at": "src/cdk/lib/stages/applications.ts:481",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/microservices/petsite.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "bedrock-agentcore",
+     "access": "read",
+     "store": null,
+     "how": [
+      "bedrock-agentcore:InvokeAgentRuntime"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petsite.ts:295"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/microservices/petsite.ts:294"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "docker-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:24"
+     },
+     {
+      "workflow": "build-test.yml",
+      "job": "dotnet-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:24"
+     },
+     {
+      "workflow": "scheduled-container-build.yml",
+      "job": "scheduled-docker-builds",
+      "triggers": [
+       "schedule",
+       "workflow_dispatch"
+      ],
+      "at": ".github/workflows/scheduled-container-build.yml:41"
+     }
+    ]
+   },
+   "checks": [
+    "code uses sqs, but the CDK grants no sqs access",
+    "the CDK grants bedrock-agentcore access the code pass did not find",
+    "no tests declared"
+   ]
+  },
+  "waggle_ai_agents": {
+   "path": "src/applications/microservices/waggle_ai_agents",
+   "kind": "agent",
+   "evidence": [
+    "src/cdk/bin/environment.ts:186"
+   ],
+   "cdk": {
+    "config": "WAGGLE_AI_ORCHESTRATOR",
+    "name": "waggle-ai-orchestrator",
+    "at": "src/cdk/bin/environment.ts:186",
+    "also": [
+     {
+      "config": "WAGGLE_AI_NUTRITION",
+      "name": "waggle-ai-nutrition",
+      "at": "src/cdk/bin/environment.ts:187"
+     },
+     {
+      "config": "WAGGLE_AI_ORDERING",
+      "name": "waggle-ai-ordering",
+      "at": "src/cdk/bin/environment.ts:188"
+     },
+     {
+      "config": "WAGGLE_AI_ADOPTION",
+      "name": "waggle-ai-adoption",
+      "at": "src/cdk/bin/environment.ts:189"
+     },
+     {
+      "config": "WAGGLE_AI_CONCIERGE",
+      "name": "waggle-ai-concierge",
+      "at": "src/cdk/bin/environment.ts:190"
+     }
+    ]
+   },
+   "build": {},
+   "compute": {
+    "hostType": "None",
+    "computeType": "Fargate",
+    "architecture": "ARM64"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [],
+    "stacks": [],
+    "note": "image only (hostType None): the containers pipeline builds it; nothing in the stages this pass reads runs it"
+   },
+   "data": [],
+   "test": {
+    "commands": [],
+    "ci": [
+     {
+      "workflow": "tests.yml",
+      "job": "omni-use-case-release-patch",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/tests.yml:143"
+     }
+    ]
+   },
+   "checks": [
+    "code uses s3, but the CDK grants no s3 access",
+    "code uses ssm, but the CDK grants no ssm access",
+    "no tests declared"
+   ]
+  },
+  "dynamo-capacity-test-python": {
+   "path": "src/applications/lambda/dynamo-capacity-test-python",
+   "kind": "tooling",
+   "evidence": [
+    "src/cdk/bin/environment.ts:302",
+    "src/cdk/lib/stages/applications.ts:673"
+   ],
+   "cdk": {
+    "config": "DYNAMO_CAPACITY_TEST_FUNCTION",
+    "name": "dynamo-capacity-test",
+    "at": "src/cdk/bin/environment.ts:302"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.PYTHON_3_13",
+     "handler": "lambda_handler",
+     "index": "lambda_function.py",
+     "memorySize": "128",
+     "timeout": "Duration.seconds(60)",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "PYTHON_3_13"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "DynamoDBWriteTestConstruct",
+      "at": "src/cdk/lib/stages/applications.ts:673",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/dynamo-capacity/dynamo-database-write-test-construct.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "code uses dynamodb, but the CDK grants no dynamodb access",
+    "no tests declared"
+   ]
+  },
+  "petfood-cleanup-processor-node": {
+   "path": "src/applications/lambda/petfood-cleanup-processor-node",
+   "kind": "lambda",
+   "evidence": [
+    "src/cdk/bin/environment.ts:264",
+    "src/cdk/lib/stages/applications.ts:635"
+   ],
+   "cdk": {
+    "config": "PETFOOD_CLEANUP_PROCESSOR_FUNCTION",
+    "name": "petfood-cleanup-processor-node",
+    "at": "src/cdk/bin/environment.ts:264"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.NODEJS_22_X",
+     "handler": "handler",
+     "memorySize": "128",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "NODEJS_22_X"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetfoodCleanupProcessorFunction",
+      "at": "src/cdk/lib/stages/applications.ts:635",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/petfood/cleanup-processor.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "bedrock",
+     "access": "read",
+     "store": null,
+     "how": [
+      "bedrock:InvokeModel"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/cleanup-processor.ts:59"
+     ]
+    },
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.petFoodsTable",
+     "how": [
+      "dynamodb:UpdateItem, dynamodb:GetItem, dynamodb:DeleteItem"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/cleanup-processor.ts:69"
+     ]
+    },
+    {
+     "kind": "s3",
+     "access": "read-write",
+     "store": "imports.assetsBucket",
+     "how": [
+      "s3:PutObject, s3:PutObjectAcl, s3:GetObject, s3:DeleteObject, s3:HeadObject"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/cleanup-processor.ts:64"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "npm test",
+      "declared": "src/applications/lambda/petfood-cleanup-processor-node/package.json",
+      "runner": "jest",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "nodejs-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:49"
+     }
+    ]
+   },
+   "checks": [
+    "code uses eventbridge, but the CDK grants no eventbridge access",
+    "the CDK grants bedrock access the code pass did not find"
+   ]
+  },
+  "petfood-image-generator-python": {
+   "path": "src/applications/lambda/petfood-image-generator-python",
+   "kind": "lambda",
+   "evidence": [
+    "src/cdk/bin/environment.ts:254",
+    "src/cdk/lib/stages/applications.ts:643"
+   ],
+   "cdk": {
+    "config": "PETFOOD_IMAGE_GENERATOR_FUNCTION",
+    "name": "petfood-image-generator-python",
+    "at": "src/cdk/bin/environment.ts:254"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.PYTHON_3_13",
+     "handler": "lambda_handler",
+     "index": "lambda_function.py",
+     "memorySize": "128",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "PYTHON_3_13"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetfoodImageGeneratorFunction",
+      "at": "src/cdk/lib/stages/applications.ts:643",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/petfood/image-generator.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "bedrock",
+     "access": "read",
+     "store": null,
+     "how": [
+      "bedrock:InvokeModel"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/image-generator.ts:68"
+     ]
+    },
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.petFoodsTable",
+     "how": [
+      "dynamodb:UpdateItem, dynamodb:GetItem"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/image-generator.ts:78"
+     ]
+    },
+    {
+     "kind": "s3",
+     "access": "read-write",
+     "store": "imports.assetsBucket",
+     "how": [
+      "s3:PutObject, s3:PutObjectAcl, s3:GetObject"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/image-generator.ts:73"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "pytest",
+      "declared": "src/applications/lambda/petfood-image-generator-python/pytest.ini",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "python-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:87"
+     }
+    ]
+   },
+   "checks": [
+    "code uses eventbridge, but the CDK grants no eventbridge access",
+    "the CDK grants bedrock access the code pass did not find"
+   ]
+  },
+  "petfood-stock-processor-node": {
+   "path": "src/applications/lambda/petfood-stock-processor-node",
+   "kind": "lambda",
+   "evidence": [
+    "src/cdk/bin/environment.ts:274",
+    "src/cdk/lib/stages/applications.ts:651"
+   ],
+   "cdk": {
+    "config": "PETFOOD_STOCK_PROCESSOR_FUNCTION",
+    "name": "petfood-stock-processor-node",
+    "at": "src/cdk/bin/environment.ts:274"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.NODEJS_22_X",
+     "handler": "handler",
+     "memorySize": "128",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "NODEJS_22_X"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "PetfoodStockProcessorFunction",
+      "at": "src/cdk/lib/stages/applications.ts:651",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/petfood/stock-processor.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.petFoodsTable",
+     "how": [
+      "dynamodb:GetItem, dynamodb:UpdateItem, dynamodb:ConditionCheckItem"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/petfood/stock-processor.ts:67"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "npm test",
+      "declared": "src/applications/lambda/petfood-stock-processor-node/package.json",
+      "runner": "jest",
+      "test_files": false
+     }
+    ],
+    "ci": []
+   },
+   "checks": [
+    "code uses eventbridge, but the CDK grants no eventbridge access",
+    "tests declared, but no CI workflow names this service"
+   ]
+  },
+  "petstatusupdater-node": {
+   "path": "src/applications/lambda/petstatusupdater-node",
+   "kind": "lambda",
+   "evidence": [
+    "src/cdk/bin/environment.ts:232",
+    "src/cdk/lib/stages/applications.ts:616"
+   ],
+   "cdk": {
+    "config": "STATUS_UPDATER_FUNCTION",
+    "name": "petupdater-node",
+    "at": "src/cdk/bin/environment.ts:232"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.NODEJS_22_X",
+     "handler": "handler",
+     "memorySize": "128",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "NODEJS_22_X"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "StatusUpdatedService",
+      "at": "src/cdk/lib/stages/applications.ts:616",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/status-updater/status-updater.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "dynamodb",
+     "access": "read-write",
+     "store": "imports.dynamodbExports.table",
+     "how": [
+      "grantReadWriteData()"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/status-updater/status-updater.ts:167"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "npm test",
+      "declared": "src/applications/lambda/petstatusupdater-node/package.json",
+      "runner": "jest",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "nodejs-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:52"
+     }
+    ]
+   },
+   "checks": []
+  },
+  "pipeline-retry-python": {
+   "path": "src/applications/lambda/pipeline-retry-python",
+   "kind": "tooling",
+   "evidence": [],
+   "build": {},
+   "compute": {},
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [],
+    "stacks": [],
+    "note": "not in bin/environment.ts: not deployed by the CDK app"
+   },
+   "data": [],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "no tests declared"
+   ]
+  },
+  "rds-seeder-python": {
+   "path": "src/applications/lambda/rds-seeder-python",
+   "kind": "tooling",
+   "evidence": [
+    "src/cdk/bin/environment.ts:284",
+    "src/cdk/lib/stages/storage.ts:200"
+   ],
+   "cdk": {
+    "config": "RDS_SEEDER_FUNCTION",
+    "name": "rds-seeder",
+    "at": "src/cdk/bin/environment.ts:284"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.PYTHON_3_13",
+     "handler": "lambda_handler",
+     "index": "index.py",
+     "memorySize": "256",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "PYTHON_3_13"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "RdsSeederFunction",
+      "at": "src/cdk/lib/stages/storage.ts:200",
+      "stack": "Storage-StorageStack",
+      "class_file": "src/cdk/lib/serverless/functions/rds-seeder/rds-seeder.ts"
+     }
+    ],
+    "stacks": [
+     "Storage-StorageStack"
+    ]
+   },
+   "data": [
+    {
+     "kind": "secretsmanager",
+     "access": "read",
+     "store": "this.auroraDatabase.cluster.secret!",
+     "how": [
+      "secretsmanager:GetSecretValue"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/rds-seeder/rds-seeder.ts:58"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": null,
+     "how": [
+      "ssm:GetParameter"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/rds-seeder/rds-seeder.ts:51"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "no tests declared"
+   ]
+  },
+  "traffic-generator-node": {
+   "path": "src/applications/lambda/traffic-generator-node",
+   "kind": "tooling",
+   "evidence": [
+    "src/cdk/bin/environment.ts:242",
+    "src/cdk/lib/stages/applications.ts:630"
+   ],
+   "cdk": {
+    "config": "TRAFFIC_GENERATOR_FUNCTION",
+    "name": "traffic-generator-node",
+    "at": "src/cdk/bin/environment.ts:242"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.NODEJS_22_X",
+     "handler": "handler",
+     "memorySize": "128",
+     "timeout": "Duration.seconds(90)",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "NODEJS_22_X"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "TrafficGeneratorFunction",
+      "at": "src/cdk/lib/stages/applications.ts:630",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/traffic-generator/traffic-generator.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": null,
+     "how": [
+      "ssm:GetParameter"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/traffic-generator/traffic-generator.ts:81"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [
+     {
+      "command": "npm test",
+      "declared": "src/applications/lambda/traffic-generator-node/package.json",
+      "runner": "jest",
+      "test_files": true
+     }
+    ],
+    "ci": [
+     {
+      "workflow": "build-test.yml",
+      "job": "nodejs-builds",
+      "triggers": [
+       "pull_request",
+       "push"
+      ],
+      "at": ".github/workflows/build-test.yml:55"
+     }
+    ]
+   },
+   "checks": []
+  },
+  "user-creator-python": {
+   "path": "src/applications/lambda/user-creator-python",
+   "kind": "lambda",
+   "evidence": [
+    "src/cdk/bin/environment.ts:293",
+    "src/cdk/lib/stages/applications.ts:658"
+   ],
+   "cdk": {
+    "config": "USER_CREATOR_FUNCTION",
+    "name": "user-creator",
+    "at": "src/cdk/bin/environment.ts:293"
+   },
+   "build": {
+    "lambda": {
+     "runtime": "Runtime.PYTHON_3_13",
+     "handler": "lambda_handler",
+     "index": "index.py",
+     "memorySize": "256",
+     "bundled_by": "CDK asset (NodejsFunction/PythonFunction)"
+    }
+   },
+   "compute": {
+    "hostType": "Lambda",
+    "runtime": "PYTHON_3_13"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "UserCreatorFunction",
+      "at": "src/cdk/lib/stages/applications.ts:658",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/functions/user-creator/user-creator.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "secretsmanager",
+     "access": "read",
+     "store": "imports.rdsExports.adminSecret",
+     "how": [
+      "secretsmanager:GetSecretValue"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/user-creator/user-creator.ts:71"
+     ]
+    },
+    {
+     "kind": "sqs",
+     "access": "read-write",
+     "store": "imports.queueExports.queue",
+     "how": [
+      "sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/user-creator/user-creator.ts:76"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": null,
+     "how": [
+      "ssm:GetParameter"
+     ],
+     "at": [
+      "src/cdk/lib/serverless/functions/user-creator/user-creator.ts:64"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "the CDK grants sqs access the code pass did not find",
+    "no tests declared"
+   ]
+  },
+  "housekeeping": {
+   "path": "src/applications/canaries/housekeeping",
+   "kind": "canary",
+   "evidence": [
+    "src/cdk/bin/environment.ts:332",
+    "src/cdk/lib/stages/applications.ts:600"
+   ],
+   "cdk": {
+    "config": "HOUSEKEEPING_CANARY",
+    "name": "housekeeping-canary",
+    "at": "src/cdk/bin/environment.ts:332"
+   },
+   "build": {
+    "canary": {
+     "asset": "../applications/canaries/housekeeping",
+     "runtime": "new CanaryRuntime('syn-nodejs-puppeteer-11.0', RuntimeFamily.NODEJS)"
+    }
+   },
+   "compute": {
+    "hostType": "Synthetics canary",
+    "runtime": "syn-nodejs-puppeteer-11.0"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "HouseKeepingCanary",
+      "at": "src/cdk/lib/stages/applications.ts:600",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/canaries/housekeeping/housekeeping.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "s3",
+     "access": "read-write",
+     "store": "canaryArtifactBucket",
+     "how": [
+      "grantReadWrite()"
+     ],
+     "at": [
+      "src/cdk/lib/constructs/canary.ts:61"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/constructs/canary.ts:106"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "the CDK grants s3 access the code pass did not find",
+    "no tests declared"
+   ]
+  },
+  "petsite-canary": {
+   "path": "src/applications/canaries/petsite-canary",
+   "kind": "canary",
+   "evidence": [
+    "src/cdk/bin/environment.ts:324",
+    "src/cdk/lib/stages/applications.ts:593"
+   ],
+   "cdk": {
+    "config": "PETSITE_CANARY",
+    "name": "petsite-canary",
+    "at": "src/cdk/bin/environment.ts:324"
+   },
+   "build": {
+    "canary": {
+     "asset": "../applications/canaries/petsite-canary",
+     "runtime": "new CanaryRuntime('syn-nodejs-puppeteer-11.0', RuntimeFamily.NODEJS)"
+    }
+   },
+   "compute": {
+    "hostType": "Synthetics canary",
+    "runtime": "syn-nodejs-puppeteer-11.0"
+   },
+   "release": {
+    "pipeline": "OneObservability",
+    "constructs": [
+     {
+      "class": "TrafficGeneratorCanary",
+      "at": "src/cdk/lib/stages/applications.ts:593",
+      "stack": "Microservices-Microservice",
+      "class_file": "src/cdk/lib/serverless/canaries/traffic-generator/traffic-generator.ts"
+     }
+    ],
+    "stacks": [
+     "Microservices-Microservice"
+    ]
+   },
+   "data": [
+    {
+     "kind": "s3",
+     "access": "read-write",
+     "store": "canaryArtifactBucket",
+     "how": [
+      "grantReadWrite()"
+     ],
+     "at": [
+      "src/cdk/lib/constructs/canary.ts:61"
+     ]
+    },
+    {
+     "kind": "ssm",
+     "access": "read",
+     "store": "/petstore/*",
+     "how": [
+      "getDefaultSSMPolicy()"
+     ],
+     "at": [
+      "src/cdk/lib/constructs/canary.ts:106"
+     ]
+    }
+   ],
+   "test": {
+    "commands": [],
+    "ci": []
+   },
+   "checks": [
+    "the CDK grants s3 access the code pass did not find",
+    "no tests declared"
+   ]
+  }
+ }
+}
