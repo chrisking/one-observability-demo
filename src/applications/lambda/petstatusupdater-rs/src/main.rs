@@ -91,14 +91,6 @@ impl App {
                 self.cold_start.swap(false, Ordering::Relaxed),
             ),
         ]);
-        if let Some(account) = ctx
-            .invoked_function_arn
-            .split(':')
-            .nth(4)
-            .filter(|a| !a.is_empty())
-        {
-            attrs.push(KeyValue::new("cloud.account.id", account.to_string()));
-        }
         let span = self
             .tracer
             .span_builder(self.function_name.clone())
