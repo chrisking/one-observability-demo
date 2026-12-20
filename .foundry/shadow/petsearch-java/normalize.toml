@@ -1,0 +1,18 @@
+# Rules for differences the shadow comparison may ignore. Every rule needs a reason;
+# the evidence pack lists them all. See docs/FOUNDRY-FORMAT.md (claudefoundry).
+format_version = 1
+
+[[rule]]
+id = "date-header"
+where = "header"
+header = "date"
+action = "ignore"
+reason = "The HTTP Date header comes from each server's clock at response time; the two responses can straddle a second boundary."
+
+[[rule]]
+id = "error-timestamp"
+where = "body"
+path = "$.timestamp"
+statuses = [404, 405, 500]
+action = "ignore"
+reason = "Error bodies carry the time of the response. The approved oracle checks each format (the service's own 404 with LocalDateTime, Spring's errors with milliseconds and +00:00) and that it is the current time; the value itself can never match."
