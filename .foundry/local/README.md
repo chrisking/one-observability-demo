@@ -1,17 +1,19 @@
 # Local stack (Claude Foundry)
 
-Runs the services Claude Foundry is porting (petlistadoptions-py, petsearch-java) and what
+Runs the services Claude Foundry is porting (petlistadoptions-py, petsearch-java,
+petstatusupdater-node) and what
 they depend on, on one machine, with LocalStack standing in for AWS. Claude Foundry uses it to
 baseline each service, run its oracle, and run the Rust port beside it. Format spec: `docs/FOUNDRY-FORMAT.md` in chrisking/claudefoundry.
 
 | Service | What it is | Source |
 |---|---|---|
-| `localstack` | DynamoDB, S3, SSM, Secrets Manager | `localstack/ready.d/10-petstore.py` seeds them |
+| `localstack` | DynamoDB, S3, SSM, Secrets Manager | `localstack/ready.d/10-petstore.py` and `20-petadoptions.py` seed them |
 | `postgres` | Postgres 16 (production: Aurora PostgreSQL 16.8) | `postgres/10-schema.sql` + `20-seed.sql` |
 | `petsearch` | petsearch-java, unchanged, with the ADOT Java agent | its own Dockerfile |
 | `adot-java-init` | The ADOT Java init container ECS uses | CDK `ecs-service.ts` |
 | `adot-python-init` | The ADOT Python init container ECS uses | CDK `ecs-service.ts` |
 | `petlistadoptions` | petlistadoptions-py, unchanged, auto-instrumented | its own Dockerfile |
+| `petstatusupdater` | petstatusupdater-node (a Lambda), unchanged, under the Runtime Interface Emulator | `public.ecr.aws/lambda/nodejs:22` with `index.js` mounted |
 
 ## Run
 From the claudefoundry checkout, with Foundry's stack already up (it owns `foundry-net` and
@@ -20,7 +22,9 @@ the OTel collector):
 foundry/bin/with-secrets docker compose -f ../one-observability-demo/.foundry/local/compose.yaml up -d --build
 ```
 Published on `${FOUNDRY_BIND}`: petlistadoptions on 18080 (`/api/adoptionlist/`), its Rust
-port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), and its Rust port on 18083.
+port on 18081, petsearch on 18082 (`/api/search?pettype=puppy`), its Rust port on 18083,
+petstatusupdater's Lambda Invoke API on 18084 (`POST /2015-03-31/functions/function/invocations`),
+and LocalStack on 14566.
 
 ## Differences from production
 Each one is also commented in `compose.yaml`.
@@ -32,5 +36,9 @@ Each one is also commented in `compose.yaml`.
 - Data is deterministic: 100 fake users and 600 adoptions (about 90% completed) over the 26
   pets in `src/cdk/scripts/seed.json`. Regenerate the data with
   `python3 .foundry/local/postgres/gen_seed.py` from the repository root.
+- petstatusupdater runs without its Lambda Insights and ADOT Node layers, which this VM
+  can't download without AWS credentials. It is invoked directly with API Gateway proxy
+  events, with no API Gateway in front. It writes the `petadoptions` table (production's
+  key schema). petsearch reads its own `petsearch` table, where production shares one.
 - One instance of each service instead of two ECS tasks. CPU and memory are not limited
   (production: 1 vCPU and 2 GiB per task).
