@@ -73,6 +73,10 @@ impl ParameterRefreshManager {
         tracing::debug!("Cached parameter: {key}");
     }
 
+    /// DECIDED by Chris (chrisking/claudefoundry#51, finding r-0002): with `CONFIG_REFRESH_INTERVAL=-1`
+    /// each parameter is fetched once on first use and never refreshed. This deliberately differs
+    /// from the original, whose -1 never fetches and answers every search with 500.
+    ///
     /// Whether `key` must be fetched from SSM. A value never fetched must be, even with
     /// refreshing disabled (the original would use `null` then; see the README).
     pub fn should_refresh(&self, key: &str) -> bool {

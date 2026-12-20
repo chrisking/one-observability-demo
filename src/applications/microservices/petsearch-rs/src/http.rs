@@ -119,6 +119,13 @@ pub struct AppState<B: Backend> {
     pub port: u16,
 }
 
+/// Fixed route for the span name, `http.route` and the Application Signals operation. A request
+/// matching no route is `/**`, as Spring reports under the ADOT Java agent (decided by Chris,
+/// chrisking/claudefoundry#51, finding r-0003); it is never derived from the request path.
+fn route_pattern(route: Option<Route>) -> &'static str {
+    route.map_or("/**", Route::pattern)
+}
+
 pub fn router<B: Backend>(state: Arc<AppState<B>>) -> Router {
     Router::new().fallback(handle::<B>).with_state(state)
 }
@@ -132,20 +139,9 @@ async fn handle<B: Backend>(State(state): State<Arc<AppState<B>>>, req: Request)
         Dispatch::Handle(r) | Dispatch::Options(r) | Dispatch::MethodNotAllowed(r) => Some(r),
         Dispatch::NotFound => None,
     };
-    let (span_name, operation) = match route {
-        Some(r) => {
-            let name = format!("{method} {}", r.pattern());
-            (name.clone(), name)
-        }
-        None => {
-            let first = raw_path
-                .trim_start_matches('/')
-                .split('/')
-                .next()
-                .unwrap_or("");
-            (method.to_string(), format!("{method} /{first}"))
-        }
-    };
+    let route_pattern = route_pattern(route);
+    let operation = format!("{method} {route_pattern}");
+    let span_name = operation.clone();
 
     let parent = global::get_text_map_propagator(|p| p.extract(&HeaderExtractor(&parts.headers)));
     let tracer = tracer();
@@ -159,9 +155,7 @@ async fn handle<B: Backend>(State(state): State<Arc<AppState<B>>>, req: Request)
     if let Some(q) = parts.uri.query() {
         attrs.push(KeyValue::new("url.query", q.to_string()));
     }
-    if let Some(r) = route {
-        attrs.push(KeyValue::new("http.route", r.pattern()));
-    }
+    attrs.push(KeyValue::new("http.route", route_pattern));
     if let Some(ua) = parts
         .headers
         .get(header::USER_AGENT)
@@ -279,6 +273,12 @@ async fn respond<B: Backend>(
 mod tests {
     use super::*;
     use chrono::{NaiveDate, TimeZone as _, Utc};
+
+    #[test]
+    fn unrouted_requests_use_a_fixed_route() {
+        assert_eq!(route_pattern(None), "/**");
+        assert_eq!(route_pattern(Some(Route::Search)), Route::Search.pattern());
+    }
 
     #[test]
     fn routing_matches_spring() {
