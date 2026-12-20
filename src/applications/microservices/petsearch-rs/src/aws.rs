@@ -66,6 +66,8 @@ impl AwsBackend {
         let timeouts = aws_config::timeout::TimeoutConfig::builder()
             .connect_timeout(std::time::Duration::from_millis(3100))
             .read_timeout(std::time::Duration::from_secs(50))
+            // read_timeout only covers waiting for headers; this also bounds reading the body.
+            .operation_attempt_timeout(std::time::Duration::from_secs(50))
             .build();
         let config = aws_config::defaults(aws_config::BehaviorVersion::latest())
             .timeout_config(timeouts)
