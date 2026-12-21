@@ -1,0 +1,271 @@
+{
+ "format_version": 1,
+ "service": "petsearch-java",
+ "feature": "availability-filter",
+ "port_path": "src/applications/microservices/petsearch-rs",
+ "generated": "2026-12-21T22:09:31Z",
+ "commit": "9f47af3b",
+ "base": "91f758e2",
+ "oracle_weakened": 0,
+ "tests": {
+  "frozen": true,
+  "files": [
+   "availability.test.ts"
+  ],
+  "manifest_ok": true,
+  "manifest_mismatches": [],
+  "freeze_commit": "1e2a1fa6",
+  "changed_since_freeze": [],
+  "weakened": 0,
+  "red": {
+   "oracle_ok": true,
+   "feature_ok": false
+  }
+ },
+ "check": {
+  "run": "20261221T213817Z-913c39",
+  "step": "r1.check",
+  "steps": {
+   "fmt": {
+    "ok": true
+   },
+   "clippy": {
+    "ok": true
+   },
+   "test": {
+    "ok": true
+   },
+   "build": {
+    "ok": true
+   },
+   "start": {
+    "ok": true
+   },
+   "oracle": {
+    "ok": true,
+    "counts": {
+     "tests": 16,
+     "pass": 16,
+     "fail": 0,
+     "skipped": 0,
+     "todo": 0,
+     "cancelled": 0
+    }
+   },
+   "feature": {
+    "ok": true,
+    "counts": {
+     "tests": 10,
+     "pass": 10,
+     "fail": 0,
+     "skipped": 0,
+     "todo": 0,
+     "cancelled": 0
+    }
+   },
+   "image-build": {
+    "ok": true
+   },
+   "telemetry-sink": {
+    "ok": true
+   },
+   "image-run": {
+    "ok": true
+   },
+   "image-oracle": {
+    "ok": true,
+    "counts": {
+     "tests": 26,
+     "pass": 26,
+     "fail": 0,
+     "skipped": 0,
+     "todo": 0,
+     "cancelled": 0
+    }
+   },
+   "image-telemetry": {
+    "ok": true
+   }
+  },
+  "image": {
+   "tag": "foundry-target/petsearch-rs:20261221t213817z-913c39",
+   "mb": 154.8
+  },
+  "integrity": {
+   "oracle_unchanged": true,
+   "unsafe": 0,
+   "missing_safety_comment": [],
+   "feature_tests_unchanged": true
+  }
+ },
+ "live": {
+  "contract": {
+   "tests": 16,
+   "pass": 16,
+   "fail": 0,
+   "skipped": 0,
+   "todo": 0,
+   "cancelled": 0
+  },
+  "feature": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "skipped": 0,
+   "todo": 0,
+   "cancelled": 0
+  }
+ },
+ "shadow": {
+  "runs": 4,
+  "first_run": {
+   "run": "20261220T171938Z-54e84b",
+   "requests": 291,
+   "mismatched": 56,
+   "rules_sha256": "77b3be7fc3e70d2e3457cf6906668fc03458fb7388d4ee2efa8d771acd66c102"
+  },
+  "last_run": {
+   "run": "20261221T220327Z-2681a8",
+   "kind": null,
+   "port": "08be7d5a",
+   "traffic": {
+    "recorded": 0,
+    "generated": 163
+   },
+   "phases": {
+    "steady": 163,
+    "concurrent": 116,
+    "localstack-down": 6,
+    "localstack-recovered": 6
+   },
+   "requests": 291,
+   "matched": 291,
+   "mismatched": 0,
+   "normalized_by_rule": {
+    "date-header": 288,
+    "error-timestamp": 81,
+    "fragment-in-target-accepted": 1,
+    "malformed-dot-segments-400": 1,
+    "malformed-encoded-slash-400": 1,
+    "options-accept-patch": 2,
+    "tomcat-400-content-language": 2,
+    "vary-on-404": 49,
+    "xml-accept-not-ported": 2
+   }
+  },
+  "open_mismatches": 0,
+  "mismatches": {
+   "normalized": 25,
+   "fixed": 7
+  },
+  "fixed": [
+   "m-0017",
+   "m-0021",
+   "m-0028",
+   "m-0029",
+   "m-0030",
+   "m-0031",
+   "m-0032"
+  ],
+  "recorded_traffic": {},
+  "rules": [
+   {
+    "id": "date-header",
+    "reason": "The HTTP Date header comes from each server's clock at response time; the two responses can straddle a second boundary.",
+    "action": "ignore"
+   },
+   {
+    "id": "error-timestamp",
+    "reason": "Error bodies carry the time of the response. The approved oracle checks each format (the service's own 404 with LocalDateTime, Spring's errors with milliseconds and +00:00) and that it is the current time; the value itself can never match.",
+    "action": "ignore"
+   },
+   {
+    "id": "fragment-in-target-accepted",
+    "reason": "Decided by Chris (#60, option 1): Tomcat answers 400 to a raw '#' in the request target; the port answers the request without the fragment, because the http crate drops it before any handler runs. HTTP clients never send a fragment (RFC 9110). The rest of A1 (#55) stays as implemented. The only such request in the traffic is /api/search?pettype=puppy#frag.",
+    "action": "accept"
+   },
+   {
+    "id": "malformed-encoded-slash-400",
+    "reason": "Decided by Chris (chrisking/claudefoundry#55, A1): an encoded slash in the path is a 400, as Tomcat answers, with the port's JSON error shape.",
+    "action": "replace"
+   },
+   {
+    "id": "malformed-dot-segments-400",
+    "reason": "Decided by Chris (chrisking/claudefoundry#55, A1): dot segments that climb above the root are a 400, as Tomcat answers, with the port's JSON error shape.",
+    "action": "replace"
+   },
+   {
+    "id": "tomcat-400-content-language",
+    "reason": "Tomcat's HTML error page carries Content-Language: en. Under #55 A1 the port answers these with its JSON error instead, which has no language.",
+    "action": "ignore"
+   },
+   {
+    "id": "xml-accept-not-ported",
+    "reason": "Decided by Chris (#55, B2): with Accept: application/xml, Spring answers /api/search with 406 and labels /health/status as application/xml; the port answers JSON and text/plain. No caller sends this header (petsite and payforadoption-go send none, the agents and petlistadoptions send */*).",
+    "action": "accept"
+   },
+   {
+    "id": "vary-on-404",
+    "reason": "Decided by Chris (chrisking/claudefoundry#55, C2): Spring's CORS handling adds Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers to its 404s; the port does not. No cache sits between petsearch and its callers.",
+    "action": "ignore"
+   },
+   {
+    "id": "options-accept-patch",
+    "reason": "Decided by Chris (chrisking/claudefoundry#55, C2): Spring sends an empty Accept-Patch header on OPTIONS; the port does not. OPTIONS is outside the approved contract and nothing calls it.",
+    "action": "ignore"
+   }
+  ]
+ },
+ "code_changed_since_shadow": false,
+ "unsafe_missing_safety": [],
+ "reviews": {
+  "total": 1,
+  "by_status": {
+   "open": 1
+  },
+  "open": [
+   {
+    "id": "r-0001",
+    "severity": "nit",
+    "file": "src/applications/microservices/petsearch-rs/src/query.rs",
+    "summary": "availability_filter() treats a value as blank using Java String.trim() semantics (strips every char <= U+0020), so values made only of control characters (e.g. availability=%01 or %1F) count as absent and return the full unfiltered list. The spec defines blank as empty or only whitespace, so such a value should be an exact EQ filter that matches nothing. This matches how the existing filters behave and is very unlikely in practice; aligning it would mean checking for whitespace only (e.g. Character.isWhitespace-style) for availability."
+   }
+  ],
+  "decided": []
+ },
+ "spend": {
+  "usd": 1.75,
+  "estimate_usd": null,
+  "estimate_calibrated_on_this": false,
+  "tasks": 4,
+  "runs": 3,
+  "by_role": {
+   "implementer (claude-opus-5-5)": 0.35,
+   "reviewer (claude-opus-5-5)": 0.21,
+   "test-writer (claude-opus-5-5)": 1.19
+  },
+  "by_run": {
+   "20261221T210914Z-1e0417": 0.47,
+   "20261221T212801Z-171881": 0.73,
+   "20261221T213817Z-913c39": 0.56
+  },
+  "tokens_in": 1486494,
+  "tokens_out": 33663
+ },
+ "change": {
+  "shortstat": "2 files changed, 48 insertions(+)",
+  "files": [
+   "src/applications/microservices/petsearch-rs/src/query.rs",
+   "src/applications/microservices/petsearch-rs/src/search.rs"
+  ]
+ },
+ "timeline": {
+  "issue": "https://github.com/chrisking/claudefoundry/issues/98",
+  "issue_opened": "2026-12-21T21:09:04Z",
+  "tests_pr": "https://github.com/chrisking/one-observability-demo/pull/13",
+  "tests_merged": "2026-12-21T21:38:03Z",
+  "implementation_ready": "2026-12-21T22:05:48Z",
+  "hours_issue_to_tests_merged": 0.5,
+  "hours_issue_to_ready": 0.9
+ }
+}
