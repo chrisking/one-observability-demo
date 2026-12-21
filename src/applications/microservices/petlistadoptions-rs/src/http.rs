@@ -1,5 +1,6 @@
 //! HTTP routing with FastAPI/Starlette's observable behavior:
-//! - paths are matched after percent-decoding, query strings ignored;
+//! - paths are matched after percent-decoding, query strings ignored (except the
+//!   `pettype` filter of `/api/adoptionlist/`);
 //! - a known path with a method other than GET: 405, `Allow: GET`, `{"detail":"Method Not Allowed"}`;
 //! - an unknown path that matches a route once its trailing slash is added or removed
 //!   (any method): 307 to the canonical URL;
@@ -122,6 +123,22 @@ pub fn quote_url(url: &str) -> String {
     out
 }
 
+/// The `pettype` filter of `GET /api/adoptionlist/`, parsed like Starlette's query params
+/// (`&`-separated, `+` as space, percent-decoded, blank values kept, last value wins).
+/// `None` when absent or blank (empty or whitespace only): no filtering.
+pub fn pettype_filter(query: Option<&str>) -> Option<String> {
+    let decode = |s: &str| percent_decode(&s.replace('+', " "));
+    query?
+        .split('&')
+        .filter(|pair| !pair.is_empty())
+        .filter_map(|pair| {
+            let (name, value) = pair.split_once('=').unwrap_or((pair, ""));
+            (decode(name) == "pettype").then(|| decode(value))
+        })
+        .next_back()
+        .filter(|v| !v.trim().is_empty())
+}
+
 pub struct AppState<B: ConfigBackend> {
     pub service: PetAdoptionsService<B>,
     pub metrics: Arc<Metrics>,
@@ -225,7 +242,12 @@ async fn respond<B: ConfigBackend>(
             Json(HealthResponse { status }).into_response()
         }
         Dispatch::Handle(Route::AdoptionList) => match state.service.list_adoptions().await {
-            Ok(items) => Json(items).into_response(),
+            Ok(mut items) => {
+                if let Some(pettype) = pettype_filter(req.uri.query()) {
+                    items.retain(|a| a.pettype.as_deref() == Some(pettype.as_str()));
+                }
+                Json(items).into_response()
+            }
             Err(e) => detail(StatusCode::INTERNAL_SERVER_ERROR, &format!("{e:#}")),
         },
         Dispatch::Handle(Route::Metrics) => (
@@ -303,6 +325,30 @@ mod tests {
         for p in ["/", "/nope", "/api/", "/api/adoptionlist/extra", ""] {
             assert_eq!(dispatch(&Method::GET, p), Dispatch::NotFound, "{p}");
         }
+    }
+
+    #[test]
+    fn pettype_filter_parsing() {
+        assert_eq!(pettype_filter(None), None);
+        for q in [
+            "",
+            "pettype",
+            "pettype=",
+            "pettype=%20%09%0D%0A",
+            "pettype=+",
+            "petType=puppy&type=kitten&PETTYPE=bunny",
+            "userId=u&pettype=%20&x=1",
+        ] {
+            assert_eq!(pettype_filter(Some(q)), None, "{q}");
+        }
+        let some = |s: &str| Some(s.to_string());
+        assert_eq!(pettype_filter(Some("pettype=puppy")), some("puppy"));
+        assert_eq!(pettype_filter(Some("x=1&pettype=Kitten&y")), some("Kitten"));
+        assert_eq!(pettype_filter(Some("pettype=%20puppy")), some(" puppy"));
+        assert_eq!(pettype_filter(Some("pettype=puppy+")), some("puppy "));
+        assert_eq!(pettype_filter(Some("pet%74ype=bunny")), some("bunny"));
+        assert_eq!(pettype_filter(Some("pettype=a&pettype=b")), some("b"));
+        assert_eq!(pettype_filter(Some("pettype=a%2Cb")), some("a,b"));
     }
 
     #[test]
