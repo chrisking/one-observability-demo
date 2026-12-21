@@ -62,7 +62,8 @@ pub enum Dispatch {
 /// Starlette's routing decision for a decoded path.
 pub fn dispatch(method: &Method, path: &str) -> Dispatch {
     if let Some(route) = Route::match_path(path) {
-        return if method == Method::GET {
+        // Answer HEAD like GET, as most HTTP frameworks do by default.
+        return if method == Method::GET || method == Method::HEAD {
             Dispatch::Handle(route)
         } else {
             Dispatch::MethodNotAllowed(route)
@@ -308,7 +309,7 @@ mod tests {
         );
         assert_eq!(
             dispatch(&Method::HEAD, "/metrics"),
-            Dispatch::MethodNotAllowed(Route::Metrics)
+            Dispatch::Handle(Route::Metrics)
         );
         assert_eq!(
             dispatch(&Method::GET, "/api/adoptionlist"),
