@@ -10,6 +10,7 @@ mod request;
 mod telemetry;
 
 use std::collections::HashMap;
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use aws_lambda_events::apigw::{ApiGatewayProxyRequest, ApiGatewayProxyResponse};
@@ -187,7 +188,9 @@ impl App {
             show(&update.pettype),
             update.availability
         );
-        println!(
+        // A failed stdout write must not change the response: the table is already written.
+        let _ = writeln!(
+            std::io::stdout().lock(),
             "{}",
             emf_metric(&show(&update.pettype), update.availability, now_ms())
         );
