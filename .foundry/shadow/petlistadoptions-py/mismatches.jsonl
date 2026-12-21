@@ -147,3 +147,7 @@
 {"format_version": 1, "id": "m-0066", "run": "20261221T231446Z-391de8", "key": "HEAD /api/adoptionlist/ | header allow", "request": {"method": "HEAD", "path": "/api/adoptionlist/"}, "kind": "header allow", "diff": "header allow: 'GET' vs None", "count": 1, "status": "open"}
 {"format_version": 1, "id": "m-0067", "run": "20261221T231446Z-391de8", "key": "HEAD /health/status | status", "request": {"method": "HEAD", "path": "/health/status"}, "kind": "status", "diff": "status 405 vs 200", "count": 1, "status": "open"}
 {"format_version": 1, "id": "m-0068", "run": "20261221T231446Z-391de8", "key": "HEAD /health/status | header allow", "request": {"method": "HEAD", "path": "/health/status"}, "kind": "header allow", "diff": "header allow: 'GET' vs None", "count": 1, "status": "open"}
+{"format_version": 1, "id": "m-0065", "run": "20261221T232121Z-a0f1b5", "status": "fixed", "commit": "c850ee08"}
+{"format_version": 1, "id": "m-0066", "run": "20261221T232121Z-a0f1b5", "status": "fixed", "commit": "c850ee08"}
+{"format_version": 1, "id": "m-0067", "run": "20261221T232121Z-a0f1b5", "status": "fixed", "commit": "c850ee08"}
+{"format_version": 1, "id": "m-0068", "run": "20261221T232121Z-a0f1b5", "status": "fixed", "commit": "c850ee08"}
