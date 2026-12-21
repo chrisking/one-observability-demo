@@ -1,0 +1,292 @@
+[
+ {
+  "StackName": "Microservices-Microservice-OneObservabilityMicroservicesMicroserviceWorkshopEksCluster-S4E81W1YOHGW",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T20:08:47.186000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "5"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Microservices-Microservice",
+  "StackStatus": "UPDATE_COMPLETE",
+  "CreationTime": "2026-12-21T20:07:50.267000+00:00",
+  "LastUpdatedTime": "2026-12-21T20:24:43.638000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "5"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Compute-ComputeStack-awscdkawseksKubectlProviderNestedStackawscdkawseksKubectlProvider-6NVWZ8PSK6OK",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:48:30.302000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "4"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Compute-ComputeStack-awscdkawseksClusterResourceProviderNestedStackawscdkawseksCluster-12I13UL132CI4",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:27:57.344000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "4"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Storage-StorageStack",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:27:19.190000+00:00",
+  "LastUpdatedTime": "2026-12-21T19:27:53.236000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "3"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Compute-ComputeStack",
+  "StackStatus": "UPDATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:27:18.792000+00:00",
+  "LastUpdatedTime": "2026-12-21T20:08:27.614000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "4"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Applications-ContainersStack",
+  "StackStatus": "UPDATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:15:17.978000+00:00",
+  "LastUpdatedTime": "2026-12-21T19:27:54.699000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "2"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "Core-Stack",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:15:16.839000+00:00",
+  "LastUpdatedTime": "2026-12-21T19:15:57.015000+00:00",
+  "Tags": [
+   {
+    "Key": "parent",
+    "Value": "OneObservability"
+   },
+   {
+    "Key": "sequence",
+    "Value": "1"
+   },
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "OneObservability",
+  "StackStatus": "UPDATE_COMPLETE",
+  "CreationTime": "2026-12-21T19:04:03.797000+00:00",
+  "LastUpdatedTime": "2026-12-21T19:12:18.847000+00:00",
+  "Tags": [
+   {
+    "Key": "environment",
+    "Value": "non-prod"
+   },
+   {
+    "Key": "application",
+    "Value": "One Observability Workshop"
+   },
+   {
+    "Key": "auto-stop",
+    "Value": "no"
+   },
+   {
+    "Key": "stackName",
+    "Value": "OneObservability-CDK"
+   }
+  ]
+ },
+ {
+  "StackName": "CDKToolkitPetsite",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T18:59:27.820000+00:00",
+  "LastUpdatedTime": "2026-12-21T18:59:33.598000+00:00",
+  "Tags": []
+ },
+ {
+  "StackName": "OneObservability-CDK",
+  "StackStatus": "CREATE_COMPLETE",
+  "CreationTime": "2026-12-21T18:57:53.556000+00:00",
+  "Tags": []
+ }
+]

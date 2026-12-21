@@ -1,0 +1,3482 @@
+{
+ "Core-Stack": [
+  {
+   "LogicalResourceId": "ApplicationSignals",
+   "PhysicalResourceId": "<account>",
+   "ResourceType": "AWS::ApplicationSignals::Discovery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "dae5ac20-fd72-11f1-84c9-06ffe4c45e69",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "PhysicalResourceId": "Core-Stack-CustomS3AutoDeleteObjectsCustomResource-aQx9cuDO6bZz",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+   "PhysicalResourceId": "Core-Stack-CustomS3AutoDeleteObjectsCustomResourceP-xTeSrisxkI1e",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+   "PhysicalResourceId": "Core-Stack-CustomVpcRestrictDefaultSGCustomResourc-jULUUg10SRzN",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+   "PhysicalResourceId": "Core-Stack-CustomVpcRestrictDefaultSGCustomResource-UUcpKIr585Ns",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "EventBusResourcesWorkshopEventBus3B15CF9B",
+   "PhysicalResourceId": "workshop-eventbus",
+   "ResourceType": "AWS::Events::EventBus",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "EventBusResourcespetstoreeventbusname1C48B96F",
+   "PhysicalResourceId": "/petstore/eventbusname",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OmniRolesDatasetIntegrationRole865BB4C4",
+   "PhysicalResourceId": "CloudWatchOmniDatasetIntegrationExecutionRole-workshop",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OmniRolesOnlineEvaluationRole8CC2BFEB",
+   "PhysicalResourceId": "WaggleOnlineEvaluationRole",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OmniRolesSpaceAccessRoleDA0FCA71",
+   "PhysicalResourceId": "CloudWatchOmniSpaceAccessRole-workshop",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesCanaryRoleF6E304CC",
+   "PhysicalResourceId": "CloudWatchSyntheticsRole-workshop",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesDynamoDbWorkshopPolicyEB04F5DF",
+   "PhysicalResourceId": "arn:aws:iam::<account>:policy/DynamoDBWorkshopAccess",
+   "ResourceType": "AWS::IAM::ManagedPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesGrafanaRoleA696F986",
+   "PhysicalResourceId": "AmazonGrafanaServiceRole-workshop",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesInvestigationsRole28AD574F",
+   "PhysicalResourceId": "AIOpsRole-workshop",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesLambdaRole342DC779",
+   "PhysicalResourceId": "ObservabilityWorkshopLambdaRole",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesRumIdentityPoolF23403CA",
+   "PhysicalResourceId": "us-east-2:0f42dd6a-525c-439a-80af-9efc17dd3d66",
+   "ResourceType": "AWS::Cognito::IdentityPool",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesRumIdentityPoolRoles2621BFE6",
+   "PhysicalResourceId": "us-east-2:0f42dd6a-525c-439a-80af-9efc17dd3d66",
+   "ResourceType": "AWS::Cognito::IdentityPoolRoleAttachment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ParticipantRolesRumUnauthRole2E64119D",
+   "PhysicalResourceId": "RUM-Monitor-workshop-Unauth",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcespetstorequeueurlBAC92F3B",
+   "PhysicalResourceId": "/petstore/queueurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcessqspetadoptionEEAFAB21",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/Core-Stack-QueueResourcessqspetadoptionEEAFAB21-hMrYOhVc3Bf7",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcessqspetadoptionPolicyE64286FD",
+   "PhysicalResourceId": "Core-Stack-QueueResourcessqspetadoptionPolicyE64286FD-zWCKOGjj3APu",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcestopicpetadoptionF743CCB8",
+   "PhysicalResourceId": "arn:aws:sns:us-east-2:<account>:Core-Stack-QueueResourcestopicpetadoptionF743CCB8-Dkz1WODNfDpZ",
+   "ResourceType": "AWS::SNS::Topic",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcestopicpetadoptionPolicyF230EB26",
+   "PhysicalResourceId": "arn:aws:sns:us-east-2:<account>:Core-Stack-QueueResourcestopicpetadoptionF743CCB8-Dkz1WODNfDpZ",
+   "ResourceType": "AWS::SNS::TopicPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "QueueResourcestopicpetadoptionsomeoneexamplecom9FE10F54",
+   "PhysicalResourceId": "arn:aws:sns:us-east-2:<account>:Core-Stack-QueueResourcestopicpetadoptionF743CCB8-Dkz1WODNfDpZ:4731b9da-d75c-48fa-913c-b0b4abf6d3e5",
+   "ResourceType": "AWS::SNS::Subscription",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailCloudTrailLogGroup73B81FE9",
+   "PhysicalResourceId": "Core-Stack-cloudtrailCloudTrailLogGroup73B81FE9-hOTziCgg8uJB",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailCloudTrailRole2D9ED857",
+   "PhysicalResourceId": "Core-Stack-cloudtrailCloudTrailRole2D9ED857-lG6ZJibpeAqM",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrail8E7C2A80",
+   "PhysicalResourceId": "workshop-trail",
+   "ResourceType": "AWS::CloudTrail::Trail",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrailBucket023D63FD",
+   "PhysicalResourceId": "core-stack-cloudtrailtrailbucket023d63fd-kb6ldkbv9x7l",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrailBucketAutoDeleteObjectsCustomResourceD17821EC",
+   "PhysicalResourceId": "d6cb2f47-ae77-4b75-ac53-483dce2a0032",
+   "ResourceType": "Custom::S3AutoDeleteObjects",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrailBucketPolicyC8D65877",
+   "PhysicalResourceId": "core-stack-cloudtrailtrailbucket023d63fd-kb6ldkbv9x7l",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrailLogsRole7CF637DF",
+   "PhysicalResourceId": "Core-Stack-cloudtrailTrailLogsRole7CF637DF-92Pb3p8ZZt81",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "cloudtrailTrailLogsRoleDefaultPolicy9094B0BC",
+   "PhysicalResourceId": "Core--cloud-7DP0og52HOK9",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcCloudMapNamespaceFD01C8F4",
+   "PhysicalResourceId": "ns-wbh2npolevpryscq",
+   "ResourceType": "AWS::ServiceDiscovery::PrivateDnsNamespace",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcFlowLogGroup00607F3C",
+   "PhysicalResourceId": "/aws/vpcflowlogs/vpc-002826742d2c134d2",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcResolverLogGroup9F0E9450",
+   "PhysicalResourceId": "Core-Stack-vpcResolverLogGroup9F0E9450-McVfoIBYsB5e",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcResolverQueryLogConfig93DA6E0D",
+   "PhysicalResourceId": "rqlc-61e7334b5f494890",
+   "ResourceType": "AWS::Route53Resolver::ResolverQueryLoggingConfig",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcResolverQueryLogConfigAssociationDAC1CEB8",
+   "PhysicalResourceId": "rqlca-d5f41e6aab274269",
+   "ResourceType": "AWS::Route53Resolver::ResolverQueryLoggingConfigAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCFlowLogAF0ECCE4",
+   "PhysicalResourceId": "fl-09d5f94b1f2f04d44",
+   "ResourceType": "AWS::EC2::FlowLog",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCFlowLogRole70FB1BE2",
+   "PhysicalResourceId": "Core-Stack-vpcVPCFlowLogRole70FB1BE2-VdqLZbWnL7kt",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCFlowLogRoleDefaultPolicyC10AA5A0",
+   "PhysicalResourceId": "Core--vpcVP-WfuddcE1hkyJ",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopA0E5DDE7",
+   "PhysicalResourceId": "vpc-002826742d2c134d2",
+   "ResourceType": "AWS::EC2::VPC",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIGW720BDE70",
+   "PhysicalResourceId": "igw-0af5643a195d0093b",
+   "ResourceType": "AWS::EC2::InternetGateway",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet1RouteTable8280F25B",
+   "PhysicalResourceId": "rtb-0aba2bc0014655d59",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet1RouteTableAssociation8AA9CACC",
+   "PhysicalResourceId": "rtbassoc-098af298ff4966f7d",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet1SubnetE9A6C621",
+   "PhysicalResourceId": "subnet-09b65e43f13128956",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet2RouteTable19CF6B87",
+   "PhysicalResourceId": "rtb-012fe9e868f0f3b44",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet2RouteTableAssociationE5437B69",
+   "PhysicalResourceId": "rtbassoc-082fbc3c4b913fb6b",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet2Subnet6439A909",
+   "PhysicalResourceId": "subnet-09b2be3728b48610d",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet3RouteTable1C88FEA5",
+   "PhysicalResourceId": "rtb-0dc281fde6e451c34",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet3RouteTableAssociationA5F2F4DC",
+   "PhysicalResourceId": "rtbassoc-0b67a2f603a17d4d8",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopIsolatedSubnet3Subnet7A390BFA",
+   "PhysicalResourceId": "subnet-083c42cde735ef6f5",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet1DefaultRoute68DF4723",
+   "PhysicalResourceId": "rtb-0ddf624700b135d6c|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet1RouteTable47F3FDF2",
+   "PhysicalResourceId": "rtb-0ddf624700b135d6c",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet1RouteTableAssociationD7CE3290",
+   "PhysicalResourceId": "rtbassoc-09ef026894d989d06",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet1SubnetF89A5631",
+   "PhysicalResourceId": "subnet-00d5bd5cf0c7864ad",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet2DefaultRoute1D2FB24B",
+   "PhysicalResourceId": "rtb-021faa8070063da0f|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet2RouteTable22BCDD4B",
+   "PhysicalResourceId": "rtb-021faa8070063da0f",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet2RouteTableAssociation42798537",
+   "PhysicalResourceId": "rtbassoc-020e59d034539eebc",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet2Subnet2A89952B",
+   "PhysicalResourceId": "subnet-0a09c0bf74cbce7da",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet3DefaultRouteD388C862",
+   "PhysicalResourceId": "rtb-08b1587327483daa6|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet3RouteTable7B16A0BB",
+   "PhysicalResourceId": "rtb-08b1587327483daa6",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet3RouteTableAssociation49336010",
+   "PhysicalResourceId": "rtbassoc-038b592e3690e869a",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPrivateSubnet3Subnet6C515799",
+   "PhysicalResourceId": "subnet-03784026b10ca862e",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1DefaultRoute5689A849",
+   "PhysicalResourceId": "rtb-0d<account>d13|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1EIP4AB50462",
+   "PhysicalResourceId": "3.18.50.148",
+   "ResourceType": "AWS::EC2::EIP",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1NATGateway4270C861",
+   "PhysicalResourceId": "nat-0ce3a56697c56db93",
+   "ResourceType": "AWS::EC2::NatGateway",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1RouteTable02BE78E8",
+   "PhysicalResourceId": "rtb-0d<account>d13",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1RouteTableAssociation6BBD5948",
+   "PhysicalResourceId": "rtbassoc-070b6d84a264f59df",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet1Subnet7095C111",
+   "PhysicalResourceId": "subnet-07ed4465c532cd3db",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet2DefaultRoute82873681",
+   "PhysicalResourceId": "rtb-09fa38a5f9198f7f4|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet2RouteTable02FB97E8",
+   "PhysicalResourceId": "rtb-09fa38a5f9198f7f4",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet2RouteTableAssociation8FAF8B69",
+   "PhysicalResourceId": "rtbassoc-034a672cc23f2e455",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet2Subnet5DA98983",
+   "PhysicalResourceId": "subnet-<account>e817e",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet3DefaultRouteCAE182B6",
+   "PhysicalResourceId": "rtb-0259fb33a93aa98d4|0.0.0.0/0",
+   "ResourceType": "AWS::EC2::Route",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet3RouteTableA85E81ED",
+   "PhysicalResourceId": "rtb-0259fb33a93aa98d4",
+   "ResourceType": "AWS::EC2::RouteTable",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet3RouteTableAssociationBCA43B24",
+   "PhysicalResourceId": "rtbassoc-0b1d5707942e836b2",
+   "ResourceType": "AWS::EC2::SubnetRouteTableAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopPublicSubnet3Subnet18A608A4",
+   "PhysicalResourceId": "subnet-0fba9e53019468f03",
+   "ResourceType": "AWS::EC2::Subnet",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopRestrictDefaultSecurityGroupCustomResourceEABBB0E0",
+   "PhysicalResourceId": "a6ed7fad-42e9-4bcc-aaaf-afe0023b12e0",
+   "ResourceType": "Custom::VpcRestrictDefaultSG",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVPCWorkshopVPCGW87F4CF9E",
+   "PhysicalResourceId": "IGW|vpc-002826742d2c134d2",
+   "ResourceType": "AWS::EC2::VPCGatewayAttachment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsApiGatewayEndpoint3E4ED939",
+   "PhysicalResourceId": "vpce-0273e2ea7a1e38da9",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsApiGatewayEndpointSecurityGroup336DD6FF",
+   "PhysicalResourceId": "sg-0c9ae50897bbe2d5f",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsCloudWatchLogsEndpoint2AFCF8B2",
+   "PhysicalResourceId": "vpce-0428c7705208b493b",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsCloudWatchLogsEndpointSecurityGroup63714DEA",
+   "PhysicalResourceId": "sg-0fefa51289d022c61",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsCloudWatchMonitoringEndpoint5CEF4A9C",
+   "PhysicalResourceId": "vpce-08345f66983617dee",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsCloudWatchMonitoringEndpointSecurityGroup9C5E4417",
+   "PhysicalResourceId": "sg-008e376f3c0cd0a12",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsDataServiceDiscoveryEndpoint3DADB39F",
+   "PhysicalResourceId": "vpce-01d16bd7b5622c393",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsDataServiceDiscoveryEndpointSecurityGroupF4FF623B",
+   "PhysicalResourceId": "sg-03ebabc2aa192e6b3",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsDynamoDbEndpoint46927D74",
+   "PhysicalResourceId": "vpce-04c82d6a2d7a43c45",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsEC2MessagesEndpointA504F5F9",
+   "PhysicalResourceId": "vpce-017842c96508b4f8a",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsEC2MessagesEndpointSecurityGroupFF1143FD",
+   "PhysicalResourceId": "sg-0bda9d040a5cbf391",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsLambdaEndpoint03ECEC50",
+   "PhysicalResourceId": "vpce-0f8a1eff6c14e9842",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsLambdaEndpointSecurityGroup1A9516E3",
+   "PhysicalResourceId": "sg-0d41e7ae5f7540017",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsS3Endpoint78EEEC46",
+   "PhysicalResourceId": "vpce-0aa3d89032dd04bc1",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSSMEndpoint4AF656F6",
+   "PhysicalResourceId": "vpce-0ff6ede3653f81f87",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSSMEndpointSecurityGroup1647B8B6",
+   "PhysicalResourceId": "sg-0a4b12451b8c41ecd",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSSMMessagesEndpoint6E852F65",
+   "PhysicalResourceId": "vpce-05e2a9341890426d1",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSSMMessagesEndpointSecurityGroup968A00FE",
+   "PhysicalResourceId": "sg-044a8636e766fba29",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSecretsManagerEndpointA3948264",
+   "PhysicalResourceId": "vpce-0733ee3093e44133b",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsSecretsManagerEndpointSecurityGroupCB806047",
+   "PhysicalResourceId": "sg-0e6b5181386262d0f",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsServiceDiscoveryEndpoint0DDAEF4C",
+   "PhysicalResourceId": "vpce-0f9f384eefeb115bb",
+   "ResourceType": "AWS::EC2::VPCEndpoint",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "vpcVpcEndpointsServiceDiscoveryEndpointSecurityGroup1DAB9B12",
+   "PhysicalResourceId": "sg-0259c8fe984369bec",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  }
+ ],
+ "Applications-ContainersStack": [
+  {
+   "LogicalResourceId": "BuildwaggleaiadoptionProject5C43C8F5",
+   "PhysicalResourceId": "BuildwaggleaiadoptionProjec-cqxauCNDjBhG",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "BuildwaggleaiconciergeProjectAD8E11A1",
+   "PhysicalResourceId": "BuildwaggleaiconciergeProje-VBVNrAr7vn8I",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "BuildwaggleainutritionProject62D1B773",
+   "PhysicalResourceId": "BuildwaggleainutritionProje-VVsV6DZgjRyv",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "BuildwaggleaiorchestratorProjectA6EE6933",
+   "PhysicalResourceId": "BuildwaggleaiorchestratorPr-zx5C4u3U1NEU",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "BuildwaggleaiorderingProject221C67C8",
+   "PhysicalResourceId": "BuildwaggleaiorderingProjec-HWvIU4edoNcP",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "db9b8ea0-fd72-11f1-b255-02ffe51b13b1",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CloudwatchPolicyFEF3FFD1",
+   "PhysicalResourceId": "Appli-Cloud-mCOUGjtzhv74",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CodeBuildRole728CBADE",
+   "PhysicalResourceId": "Applications-ContainersStack-CodeBuildRole728CBADE-79xQgy0rucB6",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CodeBuildRoleDefaultPolicy829527DE",
+   "PhysicalResourceId": "Appli-CodeB-lKMU2XlCVIje",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ContainersPipelineArtifact150AE587",
+   "PhysicalResourceId": "applications-containersst-containerspipelineartifa-l6l3pxuzmrkj",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ContainersPipelineArtifactAutoDeleteObjectsCustomResource276AD803",
+   "PhysicalResourceId": "1c610793-dc53-4caf-88e6-1594f4175b1b",
+   "ResourceType": "Custom::S3AutoDeleteObjects",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ContainersPipelineArtifactPolicyE4F4499E",
+   "PhysicalResourceId": "applications-containersst-containerspipelineartifa-l6l3pxuzmrkj",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ContainersPipelineDCB2AD4F",
+   "PhysicalResourceId": "Applications-ContainersStack-pipeline",
+   "ResourceType": "AWS::CodePipeline::Pipeline",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "PhysicalResourceId": "Applications-ContainersSt-CustomS3AutoDeleteObject-AY8ORolnkEWv",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+   "PhysicalResourceId": "Applications-ContainersSt-CustomS3AutoDeleteObjects-KH6pFGPhfEWi",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGate",
+   "PhysicalResourceId": "image-build-gate",
+   "ResourceType": "AWS::CloudFormation::CustomResource",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateFunction51B09C4B",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateFunction51-bswYZkQumQyR",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateFunctionLogGroup4A663049",
+   "PhysicalResourceId": "Applications-ContainersStack-ImageBuildGateFunctionLogGroup4A663049-v1JcLmzWbHDu",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateIsCompleteFunction3623AA75",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateIsComplete-OSxz6eHtmyNc",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateIsCompleteFunctionLogGroup822EF2C1",
+   "PhysicalResourceId": "Applications-ContainersStack-ImageBuildGateIsCompleteFunctionLogGroup822EF2C1-6DTW30JSDJ8p",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkisComplete7BCC5E9E",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfr-MD7umvFziprQ",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkisCompleteLogGroup7E1DC04F",
+   "PhysicalResourceId": "/aws/lambda/Applications-ContainersSt-ImageBuildGateProviderfr-MD7umvFziprQ",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkisCompleteServiceRoleAF29C761",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfra-lsM35xmS4QDh",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkisCompleteServiceRoleDefaultPolicyF4839FD1",
+   "PhysicalResourceId": "Appli-Image-iEXIUS6kaQL1",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonEventAA10D1F1",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfr-qxI0nt4bFGTA",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonEventLogGroup6A880059",
+   "PhysicalResourceId": "/aws/lambda/Applications-ContainersSt-ImageBuildGateProviderfr-qxI0nt4bFGTA",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonEventServiceRoleB1DD1075",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfra-pCvxuusCe3bm",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonEventServiceRoleDefaultPolicy3C556B83",
+   "PhysicalResourceId": "Appli-Image-ZDP365FBb8ya",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonTimeout9754804E",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfr-r5gifu3MGeIX",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonTimeoutLogGroup63788AFB",
+   "PhysicalResourceId": "/aws/lambda/Applications-ContainersSt-ImageBuildGateProviderfr-r5gifu3MGeIX",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonTimeoutServiceRoleB1BE8130",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderfra-fQmUXmrF3AoG",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderframeworkonTimeoutServiceRoleDefaultPolicy77A70DE9",
+   "PhysicalResourceId": "Appli-Image-KsQrkaIj0Jvm",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderwaiterstatemachine9B418B16",
+   "PhysicalResourceId": "arn:aws:states:us-east-2:<account>:stateMachine:ImageBuildGateProviderwaiterstatemachine9B418B16-IFb0boJ1bkRZ",
+   "ResourceType": "AWS::StepFunctions::StateMachine",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderwaiterstatemachineRoleC7996E84",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateProviderwai-dr7cOktEe06x",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateProviderwaiterstatemachineRoleDefaultPolicy6DEBD333",
+   "PhysicalResourceId": "Appli-Image-5fixuC5OGm82",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateRole4C7FB8A1",
+   "PhysicalResourceId": "Applications-ContainersSt-ImageBuildGateRole4C7FB8A-97mJcrhmgJKc",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImageBuildGateRoleDefaultPolicyF12ED02D",
+   "PhysicalResourceId": "Appli-Image-94B8ebfiJ9PR",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineRoleDCFDBB91",
+   "PhysicalResourceId": "Applications-ContainersStack-PipelineRoleDCFDBB91-6QSjDElZRMDe",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineRoleDefaultPolicy77A82A74",
+   "PhysicalResourceId": "Appli-Pipel-5RkFRztaBvGH",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoRepositoryFC8A9DFB",
+   "PhysicalResourceId": "payforadoption-go",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsRepositoryFADE10AA",
+   "PhysicalResourceId": "petfood-rs",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyRepositoryFA2C27C8",
+   "PhysicalResourceId": "petlistadoption-py",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaRepository23C29525",
+   "PhysicalResourceId": "petsearch-java",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetRepositoryCCBDE06F",
+   "PhysicalResourceId": "petsite-net",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "waggleaiadoptionRepository27DB0486",
+   "PhysicalResourceId": "waggle-ai-adoption",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "waggleaiconciergeRepository0D030D88",
+   "PhysicalResourceId": "waggle-ai-concierge",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "waggleainutritionRepository410C931E",
+   "PhysicalResourceId": "waggle-ai-nutrition",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "waggleaiorchestratorRepository2F1FE3E3",
+   "PhysicalResourceId": "waggle-ai-orchestrator",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "waggleaiorderingRepositoryD46CE5D6",
+   "PhysicalResourceId": "waggle-ai-ordering",
+   "ResourceType": "AWS::ECR::Repository",
+   "ResourceStatus": "CREATE_COMPLETE"
+  }
+ ],
+ "Storage-StorageStack": [
+  {
+   "LogicalResourceId": "AuroraDatabase9102D3F1",
+   "PhysicalResourceId": "storage-storagestack-auroradatabase9102d3f1-mdxf9gdwhdpb",
+   "ResourceType": "AWS::RDS::DBCluster",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabaseLogRetentionpostgresql65C43DB1",
+   "PhysicalResourceId": "/aws/rds/cluster/storage-storagestack-auroradatabase9102d3f1-mdxf9gdwhdpb/postgresql",
+   "ResourceType": "Custom::LogRetention",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabaseSecretAttachmentF45ED6AF",
+   "PhysicalResourceId": "arn:aws:secretsmanager:us-east-2:<account>:secret:AuroraDatabaseSecretED9AB9E-g9C0gRkAjK7e-3oGCyq",
+   "ResourceType": "AWS::SecretsManager::SecretTargetAttachment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabaseSecretED9AB9EF",
+   "PhysicalResourceId": "arn:aws:secretsmanager:us-east-2:<account>:secret:AuroraDatabaseSecretED9AB9E-g9C0gRkAjK7e-3oGCyq",
+   "ResourceType": "AWS::SecretsManager::Secret",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabaseSubnetsBD0E8A3B",
+   "PhysicalResourceId": "storage-storagestack-auroradatabasesubnetsbd0e8a3b-a0hmoonhu6wt",
+   "ResourceType": "AWS::RDS::DBSubnetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasedbSecurityGroupF295A06F",
+   "PhysicalResourceId": "sg-093ab8638d5624916",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasedbSecurityGroupfromOneObservabilityStorageStorageStackRdsSeederLambdaSecurityGroup32285A2D5432F30BDB91",
+   "PhysicalResourceId": "sgr-09e4e30deef371942",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasepetstorerdsdatabasename257BAE9C",
+   "PhysicalResourceId": "/petstore/rds-database-name",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasepetstorerdsreaderendpoint4A342431",
+   "PhysicalResourceId": "/petstore/rds-reader-endpoint",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasepetstorerdssecretarnD5064F04",
+   "PhysicalResourceId": "/petstore/rdssecretarn",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasepetstorerdswriterendpoint8366C34E",
+   "PhysicalResourceId": "/petstore/rds-writer-endpoint",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasereader1DEBDE9CA",
+   "PhysicalResourceId": "storage-storagestack-auroradatabasereader1debde9ca-7mlwaqwj7o3z",
+   "ResourceType": "AWS::RDS::DBInstance",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabasewriter917DBBC1",
+   "PhysicalResourceId": "storage-storagestack-auroradatabasewriter917dbbc1-6icjyrylsxae",
+   "ResourceType": "AWS::RDS::DBInstance",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "89775990-fd74-11f1-b383-0625d4437fdf",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536",
+   "PhysicalResourceId": "Storage-StorageStack-CustomCDKBucketDeployment8693-T9MS2IN9qkkP",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CLogGroup817B64E9",
+   "PhysicalResourceId": "/aws/lambda/Storage-StorageStack-CustomCDKBucketDeployment8693-T9MS2IN9qkkP",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
+   "PhysicalResourceId": "Storage-StorageStack-CustomCDKBucketDeployment8693B-7Q1FcJ4HGm80",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+   "PhysicalResourceId": "Stora-Custo-97CV6md1ErOZ",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbReadThrottleEventsBasicAlarmD3D0A36A",
+   "PhysicalResourceId": "Storage-StorageStack-DynamoDbddbPetadoptionD887F287-36W3MLC3Z7WH-ReadThrottleEvents-BasicAlarm",
+   "ResourceType": "AWS::CloudWatch::Alarm",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbWriteThrottleEventsBasicAlarm5836DD64",
+   "PhysicalResourceId": "Storage-StorageStack-DynamoDbddbPetadoptionD887F287-36W3MLC3Z7WH-WriteThrottleEvents-BasicAlarm",
+   "ResourceType": "AWS::CloudWatch::Alarm",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbddbPetFoodsCart410A7E90",
+   "PhysicalResourceId": "Storage-StorageStack-DynamoDbddbPetFoodsCart410A7E90-1U00DICNERDFR",
+   "ResourceType": "AWS::DynamoDB::Table",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbddbPetFoodsF80A2CEA",
+   "PhysicalResourceId": "Storage-StorageStack-DynamoDbddbPetFoodsF80A2CEA-1909MQ9CWPZIW",
+   "ResourceType": "AWS::DynamoDB::Table",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbddbPetadoptionD887F287",
+   "PhysicalResourceId": "Storage-StorageStack-DynamoDbddbPetadoptionD887F287-36W3MLC3Z7WH",
+   "ResourceType": "AWS::DynamoDB::Table",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbpetstorecartstablename61188BC7",
+   "PhysicalResourceId": "/petstore/carts_table_name",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbpetstoredynamodbtablename98E0B42E",
+   "PhysicalResourceId": "/petstore/dynamodbtablename",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DynamoDbpetstorefoodstablename1DA76E3B",
+   "PhysicalResourceId": "/petstore/foods_table_name",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "PhysicalResourceId": "Storage-StorageStack-LogRetentionaae0aa3c5b4d4f87b-Qs59rvv6Ngbc",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+   "PhysicalResourceId": "Storage-StorageStack-LogRetentionaae0aa3c5b4d4f87b0-CchWHzD00ZUX",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "PhysicalResourceId": "Stora-LogRe-7u7rL2jrEWh2",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionDeadLetterQueue79E4FB35",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/rds-seeder-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionDeadLetterQueuePolicy0396F761",
+   "PhysicalResourceId": "Storage-StorageStack-RdsSeederFunctionDeadLetterQueuePolicy0396F761-qSNU4MxiE9uo",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionLambdaRole95F0ABD5",
+   "PhysicalResourceId": "Storage-StorageStack-RdsSeederFunctionLambdaRole95F-4U6fSshuGMOS",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionLambdaRoleDefaultPolicyC6D13515",
+   "PhysicalResourceId": "Stora-RdsSe-BCd3GEhMDCv1",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionLogGroupEC159721",
+   "PhysicalResourceId": "Storage-StorageStack-RdsSeederFunctionLogGroupEC159721-MB6igd3NlnbR",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionRdsSeederPolicyC32956EF",
+   "PhysicalResourceId": "Stora-RdsSe-p08fPgy3jyWA",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederFunctionrdsseederfunction1480483D",
+   "PhysicalResourceId": "rds-seeder",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RdsSeederLambdaSecurityGroup8482F09C",
+   "PhysicalResourceId": "sg-040cbddb0b14126f2",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetsAssetsBucketOAC7B8D8C13",
+   "PhysicalResourceId": "E1DE69KW9GL82C",
+   "ResourceType": "AWS::CloudFront::OriginAccessControl",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetsAssetsDistributionFA708C4E",
+   "PhysicalResourceId": "E22I91JGDZPUS7",
+   "ResourceType": "AWS::CloudFront::Distribution",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetsCloudfrontAccessLogs217E6276",
+   "PhysicalResourceId": "storage-storagestack-workshopassetscloudfrontacces-50nkm2xcdjjr",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetsCloudfrontAccessLogsPolicyE66508BF",
+   "PhysicalResourceId": "storage-storagestack-workshopassetscloudfrontacces-50nkm2xcdjjr",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetadoptionBucket239BECFC",
+   "PhysicalResourceId": "storage-storagestack-workshopassetspetadoptionbuck-iv8jx8ajpeez",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetadoptionBucketPolicyD98FC438",
+   "PhysicalResourceId": "storage-storagestack-workshopassetspetadoptionbuck-iv8jx8ajpeez",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetimagesdeploymentAwsCliLayer85978C15",
+   "PhysicalResourceId": "arn:aws:lambda:us-east-2:<account>:layer:WorkshopAssetspetimagesdeploymentAwsCliLayer85978C15:2",
+   "ResourceType": "AWS::Lambda::LayerVersion",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetimagesdeploymentCustomResourceD9D88D75",
+   "PhysicalResourceId": "aws.cdk.s3deployment.6864f3d9-343f-4e4a-9973-368f411d5771",
+   "ResourceType": "Custom::CDKBucketDeployment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetstoreimagescdnurlC725A598",
+   "PhysicalResourceId": "/petstore/imagescdnurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopAssetspetstores3bucketname339AF080",
+   "PhysicalResourceId": "/petstore/s3bucketname",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  }
+ ],
+ "Compute-ComputeStack": [
+  {
+   "LogicalResourceId": "AWSCDKCfnUtilsProviderCustomResourceProviderHandlerCF82AA57",
+   "PhysicalResourceId": "Compute-ComputeStack-AWSCDKCfnUtilsProviderCustomR-Tp0EvR2xzKkR",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AWSCDKCfnUtilsProviderCustomResourceProviderRoleFE0EE867",
+   "PhysicalResourceId": "Compute-ComputeStack-AWSCDKCfnUtilsProviderCustomRe-FpVz8PtA2Qvl",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "893c9a80-fd74-11f1-9979-06ffd0396d63",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomAWSCDKOpenIdConnectProviderCustomResourceProviderHandlerF2C543E0",
+   "PhysicalResourceId": "Compute-ComputeStack-CustomAWSCDKOpenIdConnectProv-AsyJ8ayO2uBM",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomAWSCDKOpenIdConnectProviderCustomResourceProviderRole517FED65",
+   "PhysicalResourceId": "Compute-ComputeStack-CustomAWSCDKOpenIdConnectProvi-0XsLwQlDhFgk",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityComputeComputeStackPetsiteEKSCluster4D7F8764AlbController88083D28",
+   "PhysicalResourceId": "2eaf5a8f-16c3-495b-9f09-547b908d0150",
+   "ResourceType": "Custom::AWSCDK-EKS-HelmChart",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityComputeComputeStackPetsiteEKSCluster4D7F8764AlbControlleralbsaConditionJson0783DF88",
+   "PhysicalResourceId": "4ce873de-c619-499b-b2e2-580acb76f9f0",
+   "ResourceType": "Custom::AWSCDKCfnJson",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityComputeComputeStackPetsiteEKSCluster4D7F8764AlbControlleralbsaRole1FD97371",
+   "PhysicalResourceId": "Compute-ComputeStack-OneObservabilityComputeCompute-GRgUNzs1Qssc",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityComputeComputeStackPetsiteEKSCluster4D7F8764AlbControlleralbsaRoleDefaultPolicy25CF146A",
+   "PhysicalResourceId": "Compu-OneOb-ZrO3pGZBpCwy",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityComputeComputeStackPetsiteEKSCluster4D7F8764AlbControlleralbsamanifestalbsaServiceAccountResourceFFF4DABF",
+   "PhysicalResourceId": "bd7e20d1-0a1e-42fd-9a77-797384df1518",
+   "ResourceType": "Custom::AWSCDK-EKS-KubernetesResource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAsgCapacityProvider9F717FED",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteECSAsgCapacityProvider9F717FED-w3yMP1zDxFV6",
+   "ResourceType": "AWS::ECS::CapacityProvider",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupASGF1BF2247",
+   "PhysicalResourceId": "PetsiteECS-ecs-asg",
+   "ResourceType": "AWS::AutoScaling::AutoScalingGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupInstanceProfile67AC08E3",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteECSAutoScalingGroupInstanceProfile67AC08E3-k6pg2j7Nx0hS",
+   "ResourceType": "AWS::IAM::InstanceProfile",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupInstanceRole6E4FD84C",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteECSAutoScalingGroupInst-IQHwXoIzu4J6",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupInstanceRoleDefaultPolicy4821924F",
+   "PhysicalResourceId": "Compu-Petsi-YaELaCG9f0a0",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupInstanceSecurityGroupEBC3B13E",
+   "PhysicalResourceId": "sg-067f72f07c4b59b83",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSAutoScalingGroupLaunchTemplate4F564DDA",
+   "PhysicalResourceId": "lt-0478d57f957ad0435",
+   "ResourceType": "AWS::EC2::LaunchTemplate",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSCluster8FCF9B1F",
+   "PhysicalResourceId": "PetsiteECS-cluster",
+   "ResourceType": "AWS::ECS::Cluster",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSClusterC7A29E08",
+   "PhysicalResourceId": "PetsiteECS-cluster",
+   "ResourceType": "AWS::ECS::ClusterCapacityProviderAssociations",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteECSSecurityGroup1BD4857B",
+   "PhysicalResourceId": "sg-0f5666f07291244f2",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSCloudwatchAddonRole9296A7C3",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSCloudwatchAddonRole9-bMwcecJQHwPf",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSCluster3B4E3B0A",
+   "PhysicalResourceId": "PetsiteEKS-cluster",
+   "ResourceType": "Custom::AWSCDK-EKS-Cluster",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterAwsAuthmanifestB937D701",
+   "PhysicalResourceId": "962661bf-53e2-412e-bcb2-95d51cffc5f2",
+   "ResourceType": "Custom::AWSCDK-EKS-KubernetesResource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterControlPlaneSecurityGroup41EABF0F",
+   "PhysicalResourceId": "sg-03f844669bf2f7c1d",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterCreationRoleBBD7DFBB",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSClusterCreationRoleB-gVftJKqexmJX",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterCreationRoleDefaultPolicy30A6C2B7",
+   "PhysicalResourceId": "Compu-Petsi-MYtfRtmDYcyM",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterKubectlHandlerRole2C4F4507",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSClusterKubectlHandle-iMAtoHuqk6Gl",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterKubectlHandlerRoleDefaultPolicyB80074A7",
+   "PhysicalResourceId": "Compu-Petsi-3N7LIMHoPTz9",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterKubectlReadyBarrierD569002C",
+   "PhysicalResourceId": "CFN-PetsiteEKSClusterKubectlReadyBarrierD569002C-dgVOqwcUtsWN",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterNodegroupDefaultCapacityE5B155B7",
+   "PhysicalResourceId": "PetsiteEKS-cluster/PetsiteEKSClusterNodegroupD-cgPKXkwu5y7y",
+   "ResourceType": "AWS::EKS::Nodegroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterNodegroupDefaultCapacityNodeGroupRoleD897A74E",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSClusterNodegroupDefa-jRnHZ4AxomzW",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterOpenIdConnectProviderA1559605",
+   "PhysicalResourceId": "arn:aws:iam::<account>:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/59407D503D31F7EA016994F7484CAD8E",
+   "ResourceType": "Custom::AWSCDKOpenIdConnectProvider",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSClusterRole8C19486E",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSClusterRole8C19486E-dRdsWHMY36s9",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSEbsCsiDriverRole58ABF5B4",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSEbsCsiDriverRole58AB-SdkZAix0SdhU",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSNetworkFlowAgentRole3A105C43",
+   "PhysicalResourceId": "Compute-ComputeStack-PetsiteEKSNetworkFlowAgentRole-CeHQYvW9CudU",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKScloudwatchObservabilityAddon7566CEC6",
+   "PhysicalResourceId": "PetsiteEKS-cluster|amazon-cloudwatch-observability",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKScoreDNSAddonC295C685",
+   "PhysicalResourceId": "PetsiteEKS-cluster|coredns",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSebsCsiDriverAddonEADA5303",
+   "PhysicalResourceId": "PetsiteEKS-cluster|aws-ebs-csi-driver",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSkubectlBF07E0C9",
+   "PhysicalResourceId": "arn:aws:lambda:us-east-2:<account>:layer:PetsiteEKSkubectlBF07E0C9:2",
+   "ResourceType": "AWS::Lambda::LayerVersion",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSnetworkFlowMonitoringAgentAddonCB36F183",
+   "PhysicalResourceId": "PetsiteEKS-cluster|aws-network-flow-monitoring-agent",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSnodeMonitoringAgentAddonC9F7E3D4",
+   "PhysicalResourceId": "PetsiteEKS-cluster|eks-node-monitoring-agent",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PetsiteEKSpodIdentityAgentAddonA1E3827C",
+   "PhysicalResourceId": "PetsiteEKS-cluster|eks-pod-identity-agent",
+   "ResourceType": "AWS::EKS::Addon",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "awscdkawseksClusterResourceProviderNestedStackawscdkawseksClusterResourceProviderNestedStackResource9827C454",
+   "PhysicalResourceId": "arn:aws:cloudformation:us-east-2:<account>:stack/Compute-ComputeStack-awscdkawseksClusterResourceProviderNestedStackawscdkawseksCluster-12I13UL132CI4/a04535c0-fd74-11f1-a88f-02f4360f0539",
+   "ResourceType": "AWS::CloudFormation::Stack",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "awscdkawseksKubectlProviderNestedStackawscdkawseksKubectlProviderNestedStackResourceA7AEBA6B",
+   "PhysicalResourceId": "arn:aws:cloudformation:us-east-2:<account>:stack/Compute-ComputeStack-awscdkawseksKubectlProviderNestedStackawscdkawseksKubectlProvider-6NVWZ8PSK6OK/7f26c9a0-fd77-11f1-bc06-02ffcfe6ed7b",
+   "ResourceType": "AWS::CloudFormation::Stack",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  }
+ ],
+ "Microservices-Microservice": [
+  {
+   "LogicalResourceId": "ALBEKS665012CC",
+   "PhysicalResourceId": "e968f283-0910-45df-b71e-74cafef4a973",
+   "ResourceType": "Custom::AWSCDK-EKS-KubernetesObjectValue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+   "PhysicalResourceId": "Microservices-Microservic-AWS679f53fac002430cb0da5-IBalluya2jFR",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AWS679f53fac002430cb0da5b7982bd2287LogGroup449FB7C2",
+   "PhysicalResourceId": "/aws/lambda/Microservices-Microservic-AWS679f53fac002430cb0da5-IBalluya2jFR",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2",
+   "PhysicalResourceId": "Microservices-Microservic-AWS679f53fac002430cb0da5b-PROz0mJrxcH6",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "AuroraDatabaseSecurityGroupfromOneObservabilityMicroservicesMicroserviceUserCreatorLambdaSecurityGroup3E04726C54322B753E04",
+   "PhysicalResourceId": "sgr-080e389f081756139",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "3271c3f0-fd7a-11f1-8d21-0affee200969",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CanaryArtifacts16B34762",
+   "PhysicalResourceId": "microservices-microservice-canaryartifacts16b34762-qmnzizagqosn",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CanaryArtifactsAutoDeleteObjectsCustomResource611250C0",
+   "PhysicalResourceId": "87bd9345-3361-42b6-a543-0da03adc6e5c",
+   "ResourceType": "Custom::S3AutoDeleteObjects",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CanaryArtifactsPolicy9C3AC9F1",
+   "PhysicalResourceId": "microservices-microservice-canaryartifacts16b34762-qmnzizagqosn",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CdkXRayLogsDeliveryPolicyResourcePolicy2C9C91AC",
+   "PhysicalResourceId": "MicroservicesMicroserviceCdkXRayLogsDeliveryPolicy4B332834",
+   "ResourceType": "AWS::XRay::ResourcePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536",
+   "PhysicalResourceId": "Microservices-Microservic-CustomCDKBucketDeploymen-MINrgehFTFiW",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CLogGroup817B64E9",
+   "PhysicalResourceId": "/aws/lambda/Microservices-Microservic-CustomCDKBucketDeploymen-MINrgehFTFiW",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
+   "PhysicalResourceId": "Microservices-Microservic-CustomCDKBucketDeployment-U35S9hDdJNW6",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+   "PhysicalResourceId": "Micro-Custo-AUo2zFuCttds",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "PhysicalResourceId": "Microservices-Microservic-CustomS3AutoDeleteObject-8sMo43qHJAy7",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+   "PhysicalResourceId": "Microservices-Microservic-CustomS3AutoDeleteObjects-6rZGZvxY0KTZ",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImportedEcsSecurityGroupfromOneObservabilityMicroservicesMicroserviceImportedEcsSecurityGroup8425D55580805E40576A",
+   "PhysicalResourceId": "sgr-08030c810b1e990cb",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImportedEcsSecurityGroupfromOneObservabilityMicroservicesMicroservicepayforadoptiongoecsservicefargateLBSecurityGroup5BE3FC8280802A980863",
+   "PhysicalResourceId": "sgr-0ae47d92f72c2bbbc",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImportedEcsSecurityGroupfromOneObservabilityMicroservicesMicroservicepetfoodrsecsservicefargateLBSecurityGroup18CE6B3280802913830A",
+   "PhysicalResourceId": "sgr-0d30c66c22cbc5c52",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImportedEcsSecurityGroupfromOneObservabilityMicroservicesMicroservicepetlistadoptionpyecsservicefargateLBSecurityGroupB3481EDD8080E6A44D10",
+   "PhysicalResourceId": "sgr-0d35774186422fe6c",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ImportedEcsSecurityGroupfromOneObservabilityMicroservicesMicroservicepetsearchjavaecsservicefargateLBSecurityGroup7E86D<account>AC8",
+   "PhysicalResourceId": "sgr-0b994fda77ca6b8a5",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorAliasParamB244E7BB",
+   "PhysicalResourceId": "/petstore/prometheus-collector/alias",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorCreateScraper1B305B87",
+   "PhysicalResourceId": "s-b058feb3-3ed8-4a01-86f1-1cb16de63493",
+   "ResourceType": "Custom::AWS",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorCreateScraperCustomResourcePolicyC46726A2",
+   "PhysicalResourceId": "Micro-Manag-DzMQEeYxUEkM",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorDatasetArnParam4D50BAA4",
+   "PhysicalResourceId": "/petstore/prometheus-collector/dataset-arn",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorScrapeConfigWithAllTargetsParamE40287D8",
+   "PhysicalResourceId": "/petstore/prometheus-collector/scrape-config-yaml-with-all-targets",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorScrapeConfigYamlParam01B3C35F",
+   "PhysicalResourceId": "/petstore/prometheus-collector/scrape-config-yaml",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ManagedPrometheusCollectorScraperIdParamB264E8DA",
+   "PhysicalResourceId": "/petstore/prometheus-collector/scraper-id",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "OneObservabilityMicroservicesMicroserviceWorkshopEksCluster4113829EKubectlProviderNestedStackOneObservabilityMicroservicesMicroserviceWorkshopEksCluster4113829EKubectlProviderNestedStackResourceA83DAED6",
+   "PhysicalResourceId": "arn:aws:cloudformation:us-east-2:<account>:stack/Microservices-Microservice-OneObservabilityMicroservicesMicroserviceWorkshopEksCluster-S4E81W1YOHGW/546ea1d0-fd7a-11f1-b2fb-02ffe31f229b",
+   "ResourceType": "AWS::CloudFormation::Stack",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "UserCreatorLambdaSecurityGroupB4CB0D08",
+   "PhysicalResourceId": "sg-0479198cdea91a46d",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionAgentPolicy033FB734",
+   "PhysicalResourceId": "Micro-Waggl-e9ROMqUBDQuU",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionAgentRuntimeRole8D1FC4EC",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIAdoptionAgentRunt-OVUQfvfV6cgO",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionAgentRuntimeRoleDefaultPolicy58A7C731",
+   "PhysicalResourceId": "Micro-Waggl-8pk1h0EZwhE5",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionRuntime5C78A4D7",
+   "PhysicalResourceId": "WaggleAIAdoption-TQE8PFAIR1",
+   "ResourceType": "AWS::BedrockAgentCore::Runtime",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionRuntimeTracesDelivery93248B71",
+   "PhysicalResourceId": "lvglXmItE7TQ3viV",
+   "ResourceType": "AWS::Logs::Delivery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionRuntimeTracesDeliveryDestE3B2678B",
+   "PhysicalResourceId": "MicroservicesMicroserviceWnRuntimeTracesDeliveryDest485F2FE4",
+   "ResourceType": "AWS::Logs::DeliveryDestination",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionRuntimeTracesDeliverySourceEBC5DD40",
+   "PhysicalResourceId": "MicroservicesMicroserviceWuntimeTracesDeliverySource09631294",
+   "ResourceType": "AWS::Logs::DeliverySource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAdoptionpetstorewaggleaiwaggleaiadoptionloggroup7616935B",
+   "PhysicalResourceId": "/petstore/waggleai/waggleaiadoptionloggroup",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadEcrPushRuleAllowEventRuleOneObservabilityMicroservicesMicroserviceWaggleAIAutoReloadReloadFn1EFE0F9903327DE9",
+   "PhysicalResourceId": "Microservices-Microservice-WaggleAIAutoReloadEcrPushRuleAllowEventRuleOneObservabilityM-K1aBZRdo69n6",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadEcrPushRuleDBF5C3C9",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIAutoReloadEcrPush-IyCr7NtDUVXG",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadReloadFn98FA14D6",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIAutoReloadReload-OLoaMycpPNyQ",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadReloadFnLogGroupF9892514",
+   "PhysicalResourceId": "/aws/lambda/Microservices-Microservic-WaggleAIAutoReloadReload-OLoaMycpPNyQ",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadReloadFnServiceRole7B7FA61B",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIAutoReloadReloadF-Pb8h0amSVX83",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIAutoReloadReloadFnServiceRoleDefaultPolicyE2D71549",
+   "PhysicalResourceId": "Micro-Waggl-f3reSV3l3IvA",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeAgentPolicy542794A5",
+   "PhysicalResourceId": "Micro-Waggl-BoXvzHEfz9oL",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeAgentRuntimeRole4220E2CB",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIConciergeAgentRun-pxtprWH1zCx3",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeAgentRuntimeRoleDefaultPolicyB5E2DBF7",
+   "PhysicalResourceId": "Micro-Waggl-SNwgi45WSPu1",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeRuntimeC95869F8",
+   "PhysicalResourceId": "WaggleAIConcierge-XP4GugE9A1",
+   "ResourceType": "AWS::BedrockAgentCore::Runtime",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeRuntimeTracesDelivery7DC61245",
+   "PhysicalResourceId": "Gwr8TiqDI0wcy9DM",
+   "ResourceType": "AWS::Logs::Delivery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeRuntimeTracesDeliveryDest41F0E620",
+   "PhysicalResourceId": "MicroservicesMicroserviceWeRuntimeTracesDeliveryDestBB2648F8",
+   "ResourceType": "AWS::Logs::DeliveryDestination",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergeRuntimeTracesDeliverySourceAC1EB4FD",
+   "PhysicalResourceId": "MicroservicesMicroserviceWuntimeTracesDeliverySource4CBEB7D7",
+   "ResourceType": "AWS::Logs::DeliverySource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIConciergepetstorewaggleaiwaggleaiconciergeloggroupDCB7119D",
+   "PhysicalResourceId": "/petstore/waggleai/waggleaiconciergeloggroup",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGateway4334DE33",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5",
+   "ResourceType": "AWS::BedrockAgentCore::Gateway",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayGatewayRole7692F5A9",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIGatewayGatewayRol-21HBpLGAoVau",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayGatewayRoleDefaultPolicy8B95C8ED",
+   "PhysicalResourceId": "Micro-Waggl-jqANHPz6r0Ud",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayPolicyEngine31355D65",
+   "PhysicalResourceId": "arn:aws:bedrock-agentcore:us-east-2:<account>:policy-engine/WaggleAIPolicyEngine-vg5pykp3j0",
+   "ResourceType": "AWS::BedrockAgentCore::PolicyEngine",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayTargetadoption44918BF5",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5|HWQA1NXBZG",
+   "ResourceType": "AWS::BedrockAgentCore::GatewayTarget",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayTargetconcierge7D0B99B5",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5|RKCIF9WR0I",
+   "ResourceType": "AWS::BedrockAgentCore::GatewayTarget",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayTargetnutritionBE0A78BE",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5|1D8AKKAVVM",
+   "ResourceType": "AWS::BedrockAgentCore::GatewayTarget",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayTargetorchestratorF6E1749D",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5|VGNFNT2OVZ",
+   "ResourceType": "AWS::BedrockAgentCore::GatewayTarget",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewayTargetorderingB7B0759D",
+   "PhysicalResourceId": "waggleaigateway-73fusrfby5|JRIN76UADA",
+   "ResourceType": "AWS::BedrockAgentCore::GatewayTarget",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGatewaypetstorewaggleaigatewayurl843B07AA",
+   "PhysicalResourceId": "/petstore/waggleai/gatewayurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGuardrail35A56698",
+   "PhysicalResourceId": "arn:aws:bedrock:us-east-2:<account>:guardrail/i9q6da3yo3hi",
+   "ResourceType": "AWS::Bedrock::Guardrail",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGuardrailpetstorewaggleaiguardrailidCA1D1D2A",
+   "PhysicalResourceId": "/petstore/waggleai/guardrailid",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIGuardrailpetstorewaggleaiguardrailversion2D55BFAA",
+   "PhysicalResourceId": "/petstore/waggleai/guardrailversion",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIMemory28A8B082",
+   "PhysicalResourceId": "arn:aws:bedrock-agentcore:us-east-2:<account>:memory/WaggleAIMemory-6QUY3k5ykm",
+   "ResourceType": "AWS::BedrockAgentCore::Memory",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIMemoryMemoryRole4F3FDECB",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIMemoryMemoryRole4-bQFS6TJETJLh",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIMemoryMemoryRoleDefaultPolicy7D4D62F4",
+   "PhysicalResourceId": "Micro-Waggl-2yInFcOjDNXT",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIMemorypetstorewaggleaimemoryid7E23B023",
+   "PhysicalResourceId": "/petstore/waggleai/memoryid",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionAgentPolicyCF95D931",
+   "PhysicalResourceId": "Micro-Waggl-doqOjJtilD4m",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionAgentRuntimeRole6A033899",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAINutritionAgentRun-T5op0PkQedt9",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionAgentRuntimeRoleDefaultPolicy12F38404",
+   "PhysicalResourceId": "Micro-Waggl-GkMwvJSrhvvE",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbDataSource4A624451",
+   "PhysicalResourceId": "WPXKHTNYQ5|CJXBJLKPIZ",
+   "ResourceType": "AWS::Bedrock::DataSource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbIngestion54A959E1",
+   "PhysicalResourceId": "WPXKHTNYQ5-ingest-b43cdcc4ac3d9218a4ff04c2bb6f614a09a1d14fd09877fe8f727730b9a6aaa3",
+   "ResourceType": "Custom::AWS",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbIngestionCustomResourcePolicy057D1D23",
+   "PhysicalResourceId": "Micro-Waggl-VT95eYiMgeqx",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbDocsAwsCliLayerE4ECE82C",
+   "PhysicalResourceId": "arn:aws:lambda:us-east-2:<account>:layer:WaggleAINutritionKbKbDocsAwsCliLayerE4ECE82C:3",
+   "ResourceType": "AWS::Lambda::LayerVersion",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbDocsCustomResource452141A6",
+   "PhysicalResourceId": "aws.cdk.s3deployment.eb475223-05f0-48c1-8789-21495d7e3541",
+   "ResourceType": "Custom::CDKBucketDeployment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbRole2D7049AE",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAINutritionKbKbRole-UwqCgNTrFnHg",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbRoleDefaultPolicy693611BD",
+   "PhysicalResourceId": "Micro-Waggl-YED0yAwWbauX",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbSource5DC7BE79",
+   "PhysicalResourceId": "microservices-microservic-waggleainutritionkbkbsou-ibzpl3tzrnyu",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbSourceAutoDeleteObjectsCustomResource1E517413",
+   "PhysicalResourceId": "ebb0ec86-296e-42b5-97ff-47518736b670",
+   "ResourceType": "Custom::S3AutoDeleteObjects",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKbSourcePolicyF03B8386",
+   "PhysicalResourceId": "microservices-microservic-waggleainutritionkbkbsou-ibzpl3tzrnyu",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbKnowledgeBase2DB293A6",
+   "PhysicalResourceId": "WPXKHTNYQ5",
+   "ResourceType": "AWS::Bedrock::KnowledgeBase",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbVectorBucket2CC1F259",
+   "PhysicalResourceId": "arn:aws:s3vectors:us-east-2:<account>:bucket/waggle-ai-nutrition-vectors-<account>",
+   "ResourceType": "AWS::S3Vectors::VectorBucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbVectorIndex59C2A647",
+   "PhysicalResourceId": "arn:aws:s3vectors:us-east-2:<account>:bucket/waggle-ai-nutrition-vectors-<account>/index/nutrition-index",
+   "ResourceType": "AWS::S3Vectors::Index",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionKbpetstorewaggleainutritionkbid5A284203",
+   "PhysicalResourceId": "/petstore/waggleai/nutritionkbid",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionRuntime5800929B",
+   "PhysicalResourceId": "WaggleAINutrition-puI13G9uYR",
+   "ResourceType": "AWS::BedrockAgentCore::Runtime",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionRuntimeTracesDelivery885B893A",
+   "PhysicalResourceId": "Jt1uFZCVOjJG10nE",
+   "ResourceType": "AWS::Logs::Delivery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionRuntimeTracesDeliveryDest9A953AF2",
+   "PhysicalResourceId": "MicroservicesMicroserviceWnRuntimeTracesDeliveryDest53405FEC",
+   "ResourceType": "AWS::Logs::DeliveryDestination",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionRuntimeTracesDeliverySource787F1A62",
+   "PhysicalResourceId": "MicroservicesMicroserviceWuntimeTracesDeliverySource5C24ABCD",
+   "ResourceType": "AWS::Logs::DeliverySource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAINutritionpetstorewaggleaiwaggleainutritionloggroup3D6EFC7F",
+   "PhysicalResourceId": "/petstore/waggleai/waggleainutritionloggroup",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorAgentPolicy37A5E5B5",
+   "PhysicalResourceId": "Micro-Waggl-EprKvU8cjVIW",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorAgentRuntimeRole95AE4CAE",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIOrchestratorAgent-iVWcqYka6OK1",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorAgentRuntimeRoleDefaultPolicy532BE1C9",
+   "PhysicalResourceId": "Micro-Waggl-QgeI33EmdjgW",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorRuntimeA8657770",
+   "PhysicalResourceId": "WaggleAIOrchestrator-tBfa189gwC",
+   "ResourceType": "AWS::BedrockAgentCore::Runtime",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorRuntimeTracesDeliveryAA7653AA",
+   "PhysicalResourceId": "ov5Qpaqtw38BtG1C",
+   "ResourceType": "AWS::Logs::Delivery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorRuntimeTracesDeliveryDest0B4BC09E",
+   "PhysicalResourceId": "MicroservicesMicroserviceWrRuntimeTracesDeliveryDest359D5452",
+   "ResourceType": "AWS::Logs::DeliveryDestination",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorRuntimeTracesDeliverySource74861867",
+   "PhysicalResourceId": "MicroservicesMicroserviceWuntimeTracesDeliverySourceBC5237C6",
+   "ResourceType": "AWS::Logs::DeliverySource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorpetstorewaggleairuntimearnAFE8798E",
+   "PhysicalResourceId": "/petstore/waggleai/runtimearn",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrchestratorpetstorewaggleaiwaggleaiorchestratorloggroup423484D6",
+   "PhysicalResourceId": "/petstore/waggleai/waggleaiorchestratorloggroup",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingAgentPolicy07617EA2",
+   "PhysicalResourceId": "Micro-Waggl-yAuVQzZLBiOQ",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingAgentRuntimeRole5FF794BA",
+   "PhysicalResourceId": "Microservices-Microservic-WaggleAIOrderingAgentRunt-OkYP8qrzoKvQ",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingAgentRuntimeRoleDefaultPolicy7D520E9D",
+   "PhysicalResourceId": "Micro-Waggl-2vtC2DLLomvS",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingRuntimeCB85D460",
+   "PhysicalResourceId": "WaggleAIOrdering-mgJcBo6oCb",
+   "ResourceType": "AWS::BedrockAgentCore::Runtime",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingRuntimeTracesDelivery68BD8A51",
+   "PhysicalResourceId": "VIyQW99RnptSr5Gt",
+   "ResourceType": "AWS::Logs::Delivery",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingRuntimeTracesDeliveryDest3156A560",
+   "PhysicalResourceId": "MicroservicesMicroserviceWgRuntimeTracesDeliveryDest0B0F3FB3",
+   "ResourceType": "AWS::Logs::DeliveryDestination",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingRuntimeTracesDeliverySourceD7E17478",
+   "PhysicalResourceId": "MicroservicesMicroserviceWuntimeTracesDeliverySource7774D5EA",
+   "ResourceType": "AWS::Logs::DeliverySource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WaggleAIOrderingpetstorewaggleaiwaggleaiorderingloggroup441668CB",
+   "PhysicalResourceId": "/petstore/waggleai/waggleaiorderingloggroup",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopEksClusterClusterSecurityGroupfromOneObservabilityMicroservicesMicroserviceloadBalancerSecurityGroup1D2EEBFB8080738E6EA5",
+   "PhysicalResourceId": "sgr-08505827bea7153bf",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "WorkshopEksKubectlLambdaRolePolicyOneObservabilityMicroservicesMicroserviceWorkshopEksKubectlLambdaRole05C5565298EEFB31",
+   "PhysicalResourceId": "Micro-Works-zm6ea87tJTjI",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestDeadLetterQueueD4B04F51",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/dynamo-capacity-test-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestDeadLetterQueuePolicyAC8A3815",
+   "PhysicalResourceId": "Microservices-Microservice-dynamocapacitytestDeadLetterQueuePolicyA-idlAwQjB0kZD",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestLambdaRoleD75E6A90",
+   "PhysicalResourceId": "Microservices-Microservic-dynamocapacitytestLambdaR-xG1tlG2aEdgh",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestLambdaRoleDefaultPolicyE1A7D60C",
+   "PhysicalResourceId": "Micro-dynam-7CfgVFkaatyy",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestLogGroup51B86099",
+   "PhysicalResourceId": "Microservices-Microservice-dynamocapacitytestLogGroup51B86099-jXQJzxWUAA7p",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "dynamocapacitytestdynamocapacitytestfunctionF8831F18",
+   "PhysicalResourceId": "dynamo-capacity-test",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "housekeepingcanaryLambdaRole5B2DC171",
+   "PhysicalResourceId": "Microservices-Microservic-housekeepingcanaryLambdaR-pkVRzrN71koF",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "housekeepingcanaryLambdaRoleDefaultPolicyBED1D6C1",
+   "PhysicalResourceId": "Micro-house-cUN0OQJSZS8Z",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "housekeepingcanaryMetricsDataPolicyB557D2A0",
+   "PhysicalResourceId": "Micro-house-h1ximkeyg6zI",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "housekeepingcanarycanaryhousekeepingcanary91C58C5B",
+   "PhysicalResourceId": "housekeeping-canary",
+   "ResourceType": "AWS::Synthetics::Canary",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "housekeepingcanaryhousekeepingcanaryparamterstorepolicy6157743D",
+   "PhysicalResourceId": "Micro-house-lYQueR9rKBv1",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "kubectl290BBFC9",
+   "PhysicalResourceId": "arn:aws:lambda:us-east-2:<account>:layer:kubectl290BBFC9:3",
+   "ResourceType": "AWS::Lambda::LayerVersion",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "loadBalancerE4F87038",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:loadbalancer/app/LB-petsite-net/3a709f28d0ecc0fc",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "loadBalancerSecurityGroup69473B47",
+   "PhysicalResourceId": "sg-0e3071f92b788a29b",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "loadBalancerSecurityGroupfromplb6a144df802561272F",
+   "PhysicalResourceId": "sgr-0c0a9f39e6aeec0fd",
+   "ResourceType": "AWS::EC2::SecurityGroupIngress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "loadBalancerSecurityGrouptoOneObservabilityMicroservicesMicroserviceWorkshopEksClusterClusterSecurityGroupAD2EB1FB80807BFBEDAB",
+   "PhysicalResourceId": "sgr-020e9644f1d46f1a1",
+   "ResourceType": "AWS::EC2::SecurityGroupEgress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "loadBalancerlistener7AF3CD38",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:listener/app/LB-petsite-net/3a709f28d0ecc0fc/607fc777a9e3d689",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::Listener",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoOverpermissivePolicy5AEFDE5B",
+   "PhysicalResourceId": "Micro-payfo-687Q08sd05tJ",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongocloudwatchagentloggroupD9BC8041",
+   "PhysicalResourceId": "Microservices-Microservice-payforadoptiongocloudwatchagentloggroupD9BC8041-9h7DJoG4MAlE",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsloggroupD1ADE1C1",
+   "PhysicalResourceId": "Microservices-Microservice-payforadoptiongoecsloggroupD1ADE1C1-M8Ye5LZFj3ZE",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateLBBBDA9B1E",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:loadbalancer/app/LB-payforadoption-go/c4ee756d5da5b17c",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateLBPublicListenerECSGroup96CDCFE4",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:targetgroup/Micros-payfo-IHANQCBOHYOI/5a7042ef2b78a1e2",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateLBPublicListenerF2FD6C5A",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:listener/app/LB-payforadoption-go/c4ee756d5da5b17c/122eaa6ae418e434",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::Listener",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateLBSecurityGroup05F9E6DB",
+   "PhysicalResourceId": "sg-0d89e64fc3fe4b31b",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateLBSecurityGrouptoOneObservabilityMicroservicesMicroserviceImportedEcsSecurityGroup8425D5558080F45792D1",
+   "PhysicalResourceId": "sgr-02910e58a0f1cdbcd",
+   "ResourceType": "AWS::EC2::SecurityGroupEgress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateService8787AF7D",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/payforadoption-go",
+   "ResourceType": "AWS::ECS::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongoecsservicefargateServiceCloudmapService48413B42",
+   "PhysicalResourceId": "srv-sqyxamfy223dhwi6",
+   "ResourceType": "AWS::ServiceDiscovery::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongopetstorecleanupadoptionsurl3BAFB52E",
+   "PhysicalResourceId": "/petstore/cleanupadoptionsurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongopetstorepayforadoptionmetricsurl598F6F3E",
+   "PhysicalResourceId": "/petstore/payforadoptionmetricsurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongopetstorepaymentapiurlAC7A8533",
+   "PhysicalResourceId": "/petstore/paymentapiurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskDefinition999A4E54",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:task-definition/OneObservabilityMicroservicesMicroservicepayforadoptiongotaskDefinition518389BC:3",
+   "ResourceType": "AWS::ECS::TaskDefinition",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskDefinitionExecutionRoleDefaultPolicy5885F2D3",
+   "PhysicalResourceId": "Micro-payfo-a3RmOTQz7laG",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskDefinitionExecutionRoleE9F53A01",
+   "PhysicalResourceId": "Microservices-Microservic-payforadoptiongotaskDefin-0zFMkU1jxQmd",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskPolicyB89DCC6D",
+   "PhysicalResourceId": "Micro-payfo-TGu3IlD3lqRx",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskRoleA1B2F719",
+   "PhysicalResourceId": "Microservices-Microservic-payforadoptiongotaskRoleA-ZTif2IBF0izU",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "payforadoptiongotaskRoleDefaultPolicyABDD626C",
+   "PhysicalResourceId": "Micro-payfo-fpvF9ejOisYI",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodeDeadLetterQueue2BC5FBBD",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/petfood-cleanup-processor-node-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodeDeadLetterQueuePolicy90C13948",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodcleanupprocessornodeDeadLetterQue-3TRJr42SO2bO",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodeLambdaRoleD000EBF7",
+   "PhysicalResourceId": "Microservices-Microservic-petfoodcleanupprocessorno-KmCFJ7RdKqyX",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodeLambdaRoleDefaultPolicy24274E24",
+   "PhysicalResourceId": "Micro-petfo-Qa9FS0BEFNx2",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodeLogGroup58FE0D2C",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodcleanupprocessornodeLogGroup58FE0D2C-dADx2p7xcaZd",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodePetfoodCleanupProcessorRule29120ED0",
+   "PhysicalResourceId": "workshop-eventbus|Microservices-Microservic-petfoodcleanupprocessorno-Clcz3dH4TriT",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodePetfoodCleanupProcessorRuleAllowEventRuleOneObservabilityMicroservicesMicroservicepetfoodcleanupprocessornodepetfoodcleanupprocessornodefunctionA0CD7B27900F24FF",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodcleanupprocessornodePetfoodCleanupProcessorRuleAllowE-CQ0PRcHFqGX8",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodePetfoodImageGeneratorPolicyCD62B17C",
+   "PhysicalResourceId": "Micro-petfo-UpsXKFXo26yu",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodcleanupprocessornodepetfoodcleanupprocessornodefunctionBC41FD73",
+   "PhysicalResourceId": "petfood-cleanup-processor-node",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonDeadLetterQueueDDF41CD3",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/petfood-image-generator-python-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonDeadLetterQueuePolicy3FF5062F",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodimagegeneratorpythonDeadLetterQue-0RffnYnp56cU",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonLambdaRole1F873BBA",
+   "PhysicalResourceId": "Microservices-Microservic-petfoodimagegeneratorpyth-ap3OaPv4euqE",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonLambdaRoleDefaultPolicyF8FA7A82",
+   "PhysicalResourceId": "Micro-petfo-yfkAyCNx5FFx",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonLogGroup4F39396F",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodimagegeneratorpythonLogGroup4F39396F-K1ideGkHO45W",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonPetfoodImageGeneratorCreatedRule51010D38",
+   "PhysicalResourceId": "workshop-eventbus|Microservices-Microservic-petfoodimagegeneratorpyth-efa5wCRDbwGh",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonPetfoodImageGeneratorCreatedRuleAllowEventRuleOneObservabilityMicroservicesMicroservicepetfoodimagegeneratorpythonpetfoodimagegeneratorpythonfunctionB8EFE06BE7074377",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodimagegeneratorpythonPetfoodImageGeneratorCreatedRuleA-RaeeZNFqIa4L",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonPetfoodImageGeneratorPolicy3635B683",
+   "PhysicalResourceId": "Micro-petfo-Bw2feZvJPj9i",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonPetfoodImageGeneratorUpdatedRule50924DD7",
+   "PhysicalResourceId": "workshop-eventbus|Microservices-Microservic-petfoodimagegeneratorpyth-eguXsXxu3N4L",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonPetfoodImageGeneratorUpdatedRuleAllowEventRuleOneObservabilityMicroservicesMicroservicepetfoodimagegeneratorpythonpetfoodimagegeneratorpythonfunctionB8EFE06B27460368",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodimagegeneratorpythonPetfoodImageGeneratorUpdatedRuleA-0Pr7bDYvMZ0S",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodimagegeneratorpythonpetfoodimagegeneratorpythonfunctionFB9D067B",
+   "PhysicalResourceId": "petfood-image-generator-python",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrscloudwatchagentloggroupA24084B4",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodrscloudwatchagentloggroupA24084B4-4wkG446ccJWb",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsloggroup778D439B",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodrsecsloggroup778D439B-P0Sw1eEM3CXB",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateLB7AAD982C",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:loadbalancer/app/LB-petfood-rs/533aee790a342b3a",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateLBPublicListener19A2FEFD",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:listener/app/LB-petfood-rs/533aee790a342b3a/64fcbc1cdb2494da",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::Listener",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateLBPublicListenerECSGroup2DC256D8",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:targetgroup/Micros-petfo-LCWGWX9IVPTN/2abd207d1ff31d7e",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateLBSecurityGroupCA1B962A",
+   "PhysicalResourceId": "sg-0f239fca36ca99977",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateLBSecurityGrouptoOneObservabilityMicroservicesMicroserviceImportedEcsSecurityGroup8425D55580808771A949",
+   "PhysicalResourceId": "sgr-04377ae29f20d7f25",
+   "ResourceType": "AWS::EC2::SecurityGroupEgress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateService91493877",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petfood-rs",
+   "ResourceType": "AWS::ECS::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrsecsservicefargateServiceCloudmapService1CF563BD",
+   "PhysicalResourceId": "srv-rnnvrhbkoz3hoxxc",
+   "ResourceType": "AWS::ServiceDiscovery::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrspetstorepetfoodapiurl7430A950",
+   "PhysicalResourceId": "/petstore/petfoodapiurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrspetstorepetfoodcarturl2E78E81B",
+   "PhysicalResourceId": "/petstore/petfoodcarturl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrspetstorepetfoodmetricsurl9E3D8C86",
+   "PhysicalResourceId": "/petstore/petfoodmetricsurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskDefinition0A07520F",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:task-definition/OneObservabilityMicroservicesMicroservicepetfoodrstaskDefinition693030E6:3",
+   "ResourceType": "AWS::ECS::TaskDefinition",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskDefinitionExecutionRole74109A89",
+   "PhysicalResourceId": "Microservices-Microservic-petfoodrstaskDefinitionEx-AhygEWnbEOvf",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskDefinitionExecutionRoleDefaultPolicyC9EC28B2",
+   "PhysicalResourceId": "Micro-petfo-0EQhvM6ZwPKW",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskPolicyAD517B75",
+   "PhysicalResourceId": "Micro-petfo-TxMAdQfxtPEi",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskRoleAA73019B",
+   "PhysicalResourceId": "Microservices-Microservic-petfoodrstaskRoleAA73019B-WMsaexuRhaUr",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodrstaskRoleDefaultPolicyA7B0C2AD",
+   "PhysicalResourceId": "Micro-petfo-zktgyEHdhhPe",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeDeadLetterQueue0495AAB9",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/petfood-stock-processor-node-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeDeadLetterQueuePolicy45B1B436",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodstockprocessornodeDeadLetterQueue-yOK8F3goB7RD",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeLambdaRole68A11500",
+   "PhysicalResourceId": "Microservices-Microservic-petfoodstockprocessornode-Vurfi3bUo0ZY",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeLambdaRoleDefaultPolicy284A235E",
+   "PhysicalResourceId": "Micro-petfo-uOztn3VUeStB",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeLogGroup3E304D75",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodstockprocessornodeLogGroup3E304D75-uIXRLmgGZTul",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeStockProcessorPolicyCA844628",
+   "PhysicalResourceId": "Micro-petfo-YvyWMMSwsZWE",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeStockProcessorRule4723648A",
+   "PhysicalResourceId": "workshop-eventbus|Microservices-Microservic-petfoodstockprocessornode-T3qKPcQRVOWO",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodeStockProcessorRuleAllowEventRuleOneObservabilityMicroservicesMicroservicepetfoodstockprocessornodepetfoodstockprocessornodefunction8E0370B237B6F233",
+   "PhysicalResourceId": "Microservices-Microservice-petfoodstockprocessornodeStockProcessorRuleAllowEventRuleOne-gLkRGsIinjKf",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petfoodstockprocessornodepetfoodstockprocessornodefunctionC4538CC9",
+   "PhysicalResourceId": "petfood-stock-processor-node",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpycloudwatchagentloggroup76F91C69",
+   "PhysicalResourceId": "Microservices-Microservice-petlistadoptionpycloudwatchagentloggroup76F91C69-8fozaqAxBHmd",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsloggroup3C8C5A66",
+   "PhysicalResourceId": "Microservices-Microservice-petlistadoptionpyecsloggroup3C8C5A66-9AvP8zR9iMgu",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateLB1CED0EDE",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:loadbalancer/app/LB-petlistadoption-py/7c1899240f18c9ef",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateLBPublicListenerE13860E6",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:listener/app/LB-petlistadoption-py/7c1899240f18c9ef/4ab1e1d276adb6fe",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::Listener",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateLBPublicListenerECSGroup16EC4584",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:targetgroup/Micros-petli-5EVSMQ3JZEOR/b29581ddd424fd97",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateLBSecurityGroup1E5A1492",
+   "PhysicalResourceId": "sg-02b98060e2f99b6a4",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateLBSecurityGrouptoOneObservabilityMicroservicesMicroserviceImportedEcsSecurityGroup8425D55580808A922043",
+   "PhysicalResourceId": "sgr-09139c3f12a33f193",
+   "ResourceType": "AWS::EC2::SecurityGroupEgress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateService648C14B9",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petlistadoption-py",
+   "ResourceType": "AWS::ECS::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpyecsservicefargateServiceCloudmapService19EEDB82",
+   "PhysicalResourceId": "srv-3ek3uts65numuanq",
+   "ResourceType": "AWS::ServiceDiscovery::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpypetstorepetlistadoptionsmetricsurlA98253ED",
+   "PhysicalResourceId": "/petstore/petlistadoptionsmetricsurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpypetstorepetlistadoptionsurl73844B6C",
+   "PhysicalResourceId": "/petstore/petlistadoptionsurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskDefinitionB67E456E",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:task-definition/OneObservabilityMicroservicesMicroservicepetlistadoptionpytaskDefinitionDC0565FE:3",
+   "ResourceType": "AWS::ECS::TaskDefinition",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskDefinitionExecutionRoleDF630520",
+   "PhysicalResourceId": "Microservices-Microservic-petlistadoptionpytaskDefi-UFcjHEFx4IVk",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskDefinitionExecutionRoleDefaultPolicyC2C3418F",
+   "PhysicalResourceId": "Micro-petli-7iiFc35NaD8f",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskPolicy95C8E04C",
+   "PhysicalResourceId": "Micro-petli-tvQoTUVaYiZ6",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskRoleC3CD733C",
+   "PhysicalResourceId": "Microservices-Microservic-petlistadoptionpytaskRole-X9W1xanNIfOC",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petlistadoptionpytaskRoleDefaultPolicyE60286B5",
+   "PhysicalResourceId": "Micro-petli-vhz2F5cNQ0YX",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsloggroup5D1699AA",
+   "PhysicalResourceId": "Microservices-Microservice-petsearchjavaecsloggroup5D1699AA-BmVGH4oscbPW",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateLB8129728D",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:loadbalancer/app/LB-petsearch-java/870f08867d955e7c",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateLBPublicListener8F596CA2",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:listener/app/LB-petsearch-java/870f08867d955e7c/7bc72006a3e96499",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::Listener",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateLBPublicListenerECSGroup428AF806",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:targetgroup/Micros-petse-5EIL6FKQVZHP/7cda8de75d97670e",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateLBSecurityGroup25F10978",
+   "PhysicalResourceId": "sg-092dcbed8fff5cf22",
+   "ResourceType": "AWS::EC2::SecurityGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateLBSecurityGrouptoOneObservabilityMicroservicesMicroserviceImportedEcsSecurityGroup8425D5558080639A4664",
+   "PhysicalResourceId": "sgr-09789075b4853d2e7",
+   "ResourceType": "AWS::EC2::SecurityGroupEgress",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateServiceBFC1ACCF",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petsearch-java",
+   "ResourceType": "AWS::ECS::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavaecsservicefargateServiceCloudmapServiceF4122D4B",
+   "PhysicalResourceId": "srv-cjft3xikmdms6yvu",
+   "ResourceType": "AWS::ServiceDiscovery::Service",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavapetstoresearchapiurl5E46A685",
+   "PhysicalResourceId": "/petstore/searchapiurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskDefinition70C6B12A",
+   "PhysicalResourceId": "arn:aws:ecs:us-east-2:<account>:task-definition/OneObservabilityMicroservicesMicroservicepetsearchjavataskDefinition78CC8DE1:3",
+   "ResourceType": "AWS::ECS::TaskDefinition",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskDefinitionExecutionRole8F70DE36",
+   "PhysicalResourceId": "Microservices-Microservic-petsearchjavataskDefiniti-e5hVq9v9JYMn",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskDefinitionExecutionRoleDefaultPolicy4376E621",
+   "PhysicalResourceId": "Micro-petse-G3D94qbS03fP",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskDefinitionecscwagentLogGroupA062E140",
+   "PhysicalResourceId": "Microservices-Microservice-petsearchjavataskDefinitionecscwagentLogGroupA062E140-fiHDCROUZstc",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskPolicyA22BD54F",
+   "PhysicalResourceId": "Micro-petse-PfQyGuufatV6",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskRole80FCAF54",
+   "PhysicalResourceId": "Microservices-Microservic-petsearchjavataskRole80FC-VAcqFMTbRuxK",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsearchjavataskRoleDefaultPolicy40EEBAF5",
+   "PhysicalResourceId": "Micro-petse-MVHAgTCwXM8G",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitecanaryLambdaRoleDefaultPolicyB1EF8DB7",
+   "PhysicalResourceId": "Micro-petsi-jl74YiYx4YcW",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitecanaryLambdaRoleF80B2A86",
+   "PhysicalResourceId": "Microservices-Microservic-petsitecanaryLambdaRoleF8-vZXVcZrLzylS",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitecanaryMetricsDataPolicy16A4564F",
+   "PhysicalResourceId": "Micro-petsi-Mo6a0dmjyRzF",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitecanarycanarypetsitecanary65D2ECDF",
+   "PhysicalResourceId": "petsite-canary",
+   "ResourceType": "AWS::Synthetics::Canary",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitecanarypetsitecanaryparamterstorepolicyE4ECD7C5",
+   "PhysicalResourceId": "Micro-petsi-CearoIWFJ4Q5",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetCloudfrontAccessLogs102E75BF",
+   "PhysicalResourceId": "microservices-microservic-petsitenetcloudfrontacce-wu3omtwpfxvz",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetCloudfrontAccessLogsPolicy067C2030",
+   "PhysicalResourceId": "microservices-microservic-petsitenetcloudfrontacce-wu3omtwpfxvz",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetDistribution02C27DC1",
+   "PhysicalResourceId": "E1JRRJS27SG8ZO",
+   "ResourceType": "AWS::CloudFront::Distribution",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetKubernetesManifests5930C79B",
+   "PhysicalResourceId": "25c34175-2082-401d-8238-b06fef4f3723",
+   "ResourceType": "Custom::AWSCDK-EKS-KubernetesResource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetPetSitePolicy85BE6378",
+   "PhysicalResourceId": "Micro-petsi-FdNxi5WsKAgN",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetpetstorepetsiteurlF4F562DA",
+   "PhysicalResourceId": "/petstore/petsiteurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetpetstorerumscriptparameterCA6B9363",
+   "PhysicalResourceId": "/petstore/rumscriptparameter",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetpodIdentityAssociationFDF68D76",
+   "PhysicalResourceId": "arn:aws:eks:us-east-2:<account>:podidentityassociation/PetsiteEKS-cluster/a-zmtesemxxqvetyd3q",
+   "ResourceType": "AWS::EKS::PodIdentityAssociation",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petsitenetserviceAccountRoleC9447CE6",
+   "PhysicalResourceId": "Microservices-Microservic-petsitenetserviceAccountR-k6c8bivEqdSq",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeDeadLetterQueueD2D43950",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/petupdater-node-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeDeadLetterQueuePolicyF57D2119",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodeDeadLetterQueuePolicyF57D2-IZpRWPyUDuI6",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeLambdaRole1C2A474A",
+   "PhysicalResourceId": "Microservices-Microservic-petupdaternodeLambdaRole1-yMbkdfycgRUj",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeLambdaRoleDefaultPolicy3A4062D8",
+   "PhysicalResourceId": "Micro-petup-vW2bjELvBDVw",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeLogGroup054BC908",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodeLogGroup054BC908-DneMaEAWMxv2",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodeaccesslogsC026D99B",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodeaccesslogsC026D99B-nBnXTEubSl2r",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetstoreupdateadoptionstatusurlF59E9573",
+   "PhysicalResourceId": "/petstore/updateadoptionstatusurl",
+   "ResourceType": "AWS::SSM::Parameter",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiA630BD95",
+   "PhysicalResourceId": "rgtwpnyeec",
+   "ResourceType": "AWS::ApiGateway::RestApi",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiANYApiPermissionOneObservabilityMicroservicesMicroservicepetupdaternodepetupdaternodeapi435D1E73ANY3529C834",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodepetupdaternodeapiANYApiPermissionOneObservabil-xPkoQ1FGzHVB",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiANYApiPermissionTestOneObservabilityMicroservicesMicroservicepetupdaternodepetupdaternodeapi435D1E73ANY62904A59",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodepetupdaternodeapiANYApiPermissionTestOneObserv-v4j8oRxP8pvY",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiANYE08296BC",
+   "PhysicalResourceId": "rgtwpnyeec|nk69v9ipr7|ANY",
+   "ResourceType": "AWS::ApiGateway::Method",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiAccount8BA3A63A",
+   "PhysicalResourceId": "Micros-petup-yKlNGoqgXIOi",
+   "ResourceType": "AWS::ApiGateway::Account",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiCloudWatchRole9155CCD9",
+   "PhysicalResourceId": "Microservices-Microservic-petupdaternodepetupdatern-loUNqhNGhNdB",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiDeployment23C5E776eaa2ee4db83c0832f80a59d9eb5c3906",
+   "PhysicalResourceId": "o0nnn5",
+   "ResourceType": "AWS::ApiGateway::Deployment",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiDeploymentStageprodBB205BDC",
+   "PhysicalResourceId": "prod",
+   "ResourceType": "AWS::ApiGateway::Stage",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapipetupdaternodereqvalidator3C1E32C2",
+   "PhysicalResourceId": "9apgjf",
+   "ResourceType": "AWS::ApiGateway::RequestValidator",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiproxyANYApiPermissionOneObservabilityMicroservicesMicroservicepetupdaternodepetupdaternodeapi435D1E73ANYproxyFA702581",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodepetupdaternodeapiproxyANYApiPermissionOneObser-BED8ri5L918P",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiproxyANYApiPermissionTestOneObservabilityMicroservicesMicroservicepetupdaternodepetupdaternodeapi435D1E73ANYproxy40B4EBD9",
+   "PhysicalResourceId": "Microservices-Microservice-petupdaternodepetupdaternodeapiproxyANYApiPermissionTestOneO-DA6652DazgvQ",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiproxyANYCF27D26A",
+   "PhysicalResourceId": "rgtwpnyeec|ox7u2l|ANY",
+   "ResourceType": "AWS::ApiGateway::Method",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodeapiproxyC294C486",
+   "PhysicalResourceId": "ox7u2l",
+   "ResourceType": "AWS::ApiGateway::Resource",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "petupdaternodepetupdaternodefunction8C09B5C5",
+   "PhysicalResourceId": "petupdater-node",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "targetGroupD9C5A146",
+   "PhysicalResourceId": "arn:aws:elasticloadbalancing:us-east-2:<account>:targetgroup/TG-petsite-net/07dccd584969fddc",
+   "ResourceType": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeDeadLetterQueue56962E07",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/traffic-generator-node-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeDeadLetterQueuePolicy3039B656",
+   "PhysicalResourceId": "Microservices-Microservice-trafficgeneratornodeDeadLetterQueuePolic-lBZsmlxMUNvd",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeGetParameterPolicyC30A0892",
+   "PhysicalResourceId": "Micro-traff-KPWuhPg9lgud",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeLambdaRoleDefaultPolicyE3E4E3CD",
+   "PhysicalResourceId": "Micro-traff-xTMN9NN01tZO",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeLambdaRoleE4B168A5",
+   "PhysicalResourceId": "Microservices-Microservic-trafficgeneratornodeLambd-BSPK9qYNoK3i",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeLogGroupB4466E45",
+   "PhysicalResourceId": "Microservices-Microservice-trafficgeneratornodeLogGroupB4466E45-soCjona2J4mE",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeScheduleRule1B0D8026",
+   "PhysicalResourceId": "Microservices-Microservic-trafficgeneratornodeSched-YIeLKHbsNEUZ",
+   "ResourceType": "AWS::Events::Rule",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodeScheduleRuleAllowEventRuleOneObservabilityMicroservicesMicroservicetrafficgeneratornodetrafficgeneratornodefunctionAEFBAFB95BFDDF1C",
+   "PhysicalResourceId": "Microservices-Microservice-trafficgeneratornodeScheduleRuleAllowEventRuleOneObservabili-umUYwLAnlqUc",
+   "ResourceType": "AWS::Lambda::Permission",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "trafficgeneratornodetrafficgeneratornodefunction5669532C",
+   "PhysicalResourceId": "traffic-generator-node",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorDeadLetterQueue70A1D7B8",
+   "PhysicalResourceId": "https://sqs.us-east-2.amazonaws.com/<account>/user-creator-dlq",
+   "ResourceType": "AWS::SQS::Queue",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorDeadLetterQueuePolicyB11561B5",
+   "PhysicalResourceId": "Microservices-Microservice-usercreatorDeadLetterQueuePolicyB11561B5-wsjuyqRzzAfA",
+   "ResourceType": "AWS::SQS::QueuePolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorLambdaRoleB4C4B2F6",
+   "PhysicalResourceId": "Microservices-Microservic-usercreatorLambdaRoleB4C4-1udhYDstgWvU",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorLambdaRoleDefaultPolicy791C1F17",
+   "PhysicalResourceId": "Micro-userc-Um7OczNPQObk",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorLogGroupFB628CF3",
+   "PhysicalResourceId": "Microservices-Microservice-usercreatorLogGroupFB628CF3-XAGqoUeiwOvh",
+   "ResourceType": "AWS::Logs::LogGroup",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorUserCreatorPolicyF064D5E2",
+   "PhysicalResourceId": "Micro-userc-A8Ww66MCqYji",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorusercreatorfunction4BB0E105",
+   "PhysicalResourceId": "user-creator",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "usercreatorusercreatorfunctionSqsEventSourceOneObservabilityMicroservicesMicroserviceQueueResourcesQueue19BF82E64ACF0DE0",
+   "PhysicalResourceId": "40b8d33c-1ba1-473e-afe0-1847fad786ce",
+   "ResourceType": "AWS::Lambda::EventSourceMapping",
+   "ResourceStatus": "CREATE_COMPLETE"
+  }
+ ],
+ "OneObservability": [
+  {
+   "LogicalResourceId": "ArtifactBucket7410C9EF",
+   "PhysicalResourceId": "oneobservability-artifactbucket7410c9ef-jhpmd0594m3y",
+   "ResourceType": "AWS::S3::Bucket",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ArtifactBucketAutoDeleteObjectsCustomResource0BB47FD6",
+   "PhysicalResourceId": "eb2d1499-52e4-4b87-bc95-3e3efef500dd",
+   "ResourceType": "Custom::S3AutoDeleteObjects",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "ArtifactBucketPolicy4B4B7752",
+   "PhysicalResourceId": "oneobservability-artifactbucket7410c9ef-jhpmd0594m3y",
+   "ResourceType": "AWS::S3::BucketPolicy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CDKMetadata",
+   "PhysicalResourceId": "49c1b780-fd71-11f1-bba9-06812038679f",
+   "ResourceType": "AWS::CDK::Metadata",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CloudFormationPolicy22C883A4",
+   "PhysicalResourceId": "OneOb-Cloud-M0l0yNWwtKRm",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "PhysicalResourceId": "OneObservability-CustomS3AutoDeleteObjectsCustomRe-O1POYgfFRnOb",
+   "ResourceType": "AWS::Lambda::Function",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+   "PhysicalResourceId": "OneObservability-CustomS3AutoDeleteObjectsCustomRes-xAEth5laiQdX",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DDBSeedingPolicyE5D2BBAB",
+   "PhysicalResourceId": "OneOb-DDBSe-IaOJ1NJx9740",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DDBSeedingRole79A8C1E4",
+   "PhysicalResourceId": "OneObservability-DDBSeedingRole79A8C1E4-8HSDrFVPDino",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "DDBSeedingRoleDefaultPolicyCE9F3B67",
+   "PhysicalResourceId": "OneOb-DDBSe-wZZPwFOOt8ot",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "Pipeline9850B417",
+   "PhysicalResourceId": "OneObservability-pipeline",
+   "ResourceType": "AWS::CodePipeline::Pipeline",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset102484C317",
+   "PhysicalResourceId": "PipelineAssetsFileAsset1024-brCRGnTN6cRz",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset11D534F05C",
+   "PhysicalResourceId": "PipelineAssetsFileAsset11D5-Y0RJgSJrPZbv",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset12E916E136",
+   "PhysicalResourceId": "PipelineAssetsFileAsset12E9-ip5kFuWYyJdv",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset13BC3E73E7",
+   "PhysicalResourceId": "PipelineAssetsFileAsset13BC-cifuoyrwYHM7",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset14A3CA232F",
+   "PhysicalResourceId": "PipelineAssetsFileAsset14A3-h7F3CRUOjAYx",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset15B22B8501",
+   "PhysicalResourceId": "PipelineAssetsFileAsset15B2-NmpQ4sTmesPK",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset161A3A5D08",
+   "PhysicalResourceId": "PipelineAssetsFileAsset161A-5IjNrM4l3mTI",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset172B1ABD63",
+   "PhysicalResourceId": "PipelineAssetsFileAsset172B-lhyrxkahfPTT",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset185A67CB4",
+   "PhysicalResourceId": "PipelineAssetsFileAsset185A-8xBDiiI4xN9L",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset188630082E",
+   "PhysicalResourceId": "PipelineAssetsFileAsset1886-ccdjklqyxWpW",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset192EB5FBA6",
+   "PhysicalResourceId": "PipelineAssetsFileAsset192E-bsguLHVr77eI",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset20029B3B78",
+   "PhysicalResourceId": "PipelineAssetsFileAsset2002-pQmWL4gCk3Nr",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset21442424F4",
+   "PhysicalResourceId": "PipelineAssetsFileAsset2144-8SoTVouAT0Zg",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset22CDC8D936",
+   "PhysicalResourceId": "PipelineAssetsFileAsset22CD-gwgElt56I76Y",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset23A5E4949B",
+   "PhysicalResourceId": "PipelineAssetsFileAsset23A5-BPnI9e75Dm3J",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset240D3F5D3D",
+   "PhysicalResourceId": "PipelineAssetsFileAsset240D-4MBSDja5FjUr",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset24D2D639B",
+   "PhysicalResourceId": "PipelineAssetsFileAsset24D2-zXZd8F3bUPg1",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset25C2F636DD",
+   "PhysicalResourceId": "PipelineAssetsFileAsset25C2-KzqjLIQzfUVY",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset26CD3C46ED",
+   "PhysicalResourceId": "PipelineAssetsFileAsset26CD-LVBgnv0mdUPC",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset278581B380",
+   "PhysicalResourceId": "PipelineAssetsFileAsset2785-srAIX0EAgk0G",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset28D7887C5A",
+   "PhysicalResourceId": "PipelineAssetsFileAsset28D7-s4vGsS9FU0RK",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset2994CB4E12",
+   "PhysicalResourceId": "PipelineAssetsFileAsset2994-sCVvx5mZescn",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset30AA2C9CCE",
+   "PhysicalResourceId": "PipelineAssetsFileAsset30AA-yDoM7qftQ6pw",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset315BF305B1",
+   "PhysicalResourceId": "PipelineAssetsFileAsset315B-9svaK91rihHH",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset3FE71B523",
+   "PhysicalResourceId": "PipelineAssetsFileAsset3FE7-90SXdkf61bzt",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset474303B7D",
+   "PhysicalResourceId": "PipelineAssetsFileAsset4743-AnD7NWM0wXvc",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset5184A5C2F",
+   "PhysicalResourceId": "PipelineAssetsFileAsset5184-Pjgv4h00xJtv",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset669C72F3C",
+   "PhysicalResourceId": "PipelineAssetsFileAsset669C-bKemBYGaTUqV",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset7A51C54D0",
+   "PhysicalResourceId": "PipelineAssetsFileAsset7A51-JU0AXguEJxKb",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset81DAB433B",
+   "PhysicalResourceId": "PipelineAssetsFileAsset81DA-zdxYQ60xy0e8",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileAsset9F08741A2",
+   "PhysicalResourceId": "PipelineAssetsFileAsset9F08-eTJ0VGXeNhnX",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileRole59943A77",
+   "PhysicalResourceId": "OneObservability-PipelineAssetsFileRole59943A77-KZugWJTcNldy",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineAssetsFileRoleDefaultPolicy14DB8755",
+   "PhysicalResourceId": "OneOb-Pipel-SnlB1I5LJVbS",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineBackendStorageDDBSeedingE6A5690F",
+   "PhysicalResourceId": "PipelineBackendStorageDDBSe-70SY9UByiBcV",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineBackendStorageRDSSeeding0867C994",
+   "PhysicalResourceId": "PipelineBackendStorageRDSSe-RqKxX5kNC02S",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineBuildSynthCdkBuildProject6BEFA8E6",
+   "PhysicalResourceId": "PipelineBuildSynthCdkBuildP-Ee6YEhhQn3QD",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineBuildSynthCdkBuildProjectRole231EEA2A",
+   "PhysicalResourceId": "OneObservability-PipelineBuildSynthCdkBuildProjectR-IERrQz3MwBAs",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineBuildSynthCdkBuildProjectRoleDefaultPolicyFB6C941C",
+   "PhysicalResourceId": "OneOb-Pipel-4SQLqHLG7yz6",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineRoleDCFDBB91",
+   "PhysicalResourceId": "OneObservability-PipelineRoleDCFDBB91-V3VpkfoQIGsg",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineRoleDefaultPolicy77A82A74",
+   "PhysicalResourceId": "OneOb-Pipel-e7D1U3HSwE8O",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineUpdatePipelineSelfMutationDAA41400",
+   "PhysicalResourceId": "OneObservability-pipeline-selfupdate",
+   "ResourceType": "AWS::CodeBuild::Project",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineUpdatePipelineSelfMutationRole57E559E8",
+   "PhysicalResourceId": "OneObservability-PipelineUpdatePipelineSelfMutation-r34nputJtsvd",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "PipelineUpdatePipelineSelfMutationRoleDefaultPolicyA225DA4E",
+   "PhysicalResourceId": "OneOb-Pipel-WkVLGRssvrix",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RDSLambdaInvokePolicy2425CB2E",
+   "PhysicalResourceId": "OneOb-RDSLa-Lqz9LLkjVDZc",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RDSLambdaInvokeRoleD6479003",
+   "PhysicalResourceId": "OneObservability-RDSLambdaInvokeRoleD6479003-lbRjKJJOptPZ",
+   "ResourceType": "AWS::IAM::Role",
+   "ResourceStatus": "UPDATE_COMPLETE"
+  },
+  {
+   "LogicalResourceId": "RDSLambdaInvokeRoleDefaultPolicyA5CF17F9",
+   "PhysicalResourceId": "OneOb-RDSLa-aOt1WreL7yD2",
+   "ResourceType": "AWS::IAM::Policy",
+   "ResourceStatus": "CREATE_COMPLETE"
+  }
+ ]
+}

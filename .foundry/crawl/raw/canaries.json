@@ -1,0 +1,22 @@
+[
+ {
+  "Name": "housekeeping-canary",
+  "RuntimeVersion": "syn-nodejs-puppeteer-11.0",
+  "Schedule": {
+   "Expression": "rate(30 minutes)"
+  },
+  "Status": {
+   "State": "RUNNING"
+  }
+ },
+ {
+  "Name": "petsite-canary",
+  "RuntimeVersion": "syn-nodejs-puppeteer-11.0",
+  "Schedule": {
+   "Expression": "rate(1 minute)"
+  },
+  "Status": {
+   "State": "RUNNING"
+  }
+ }
+]
