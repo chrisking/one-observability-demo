@@ -1,0 +1,694 @@
+[
+ {
+  "FunctionName": "Storage-StorageStack-CustomCDKBucketDeployment8693-T9MS2IN9qkkP",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Storage-StorageStack-CustomCDKBucketDeployment8693-T9MS2IN9qkkP",
+  "Runtime": "python3.13",
+  "MemorySize": 1024,
+  "Timeout": 900,
+  "Architectures": [
+   "arm64"
+  ],
+  "LastModified": "2026-12-21T19:28:33.200+0000",
+  "CodeSize": 6163,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:WorkshopAssetspetimagesdeploymentAwsCliLayer85978C15:2"
+   }
+  ]
+ },
+ {
+  "FunctionName": "OneObservability-CDK-rStartDeploymentFunction-PZMX7BjUImGx",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-rStartDeploymentFunction-PZMX7BjUImGx",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:51.986+0000",
+  "CodeSize": 1730,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-CustomS3AutoDeleteObject-AY8ORolnkEWv",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-CustomS3AutoDeleteObject-AY8ORolnkEWv",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:16:19.777+0000",
+  "CodeSize": 2169,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Core-Stack-CustomS3AutoDeleteObjectsCustomResource-aQx9cuDO6bZz",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Core-Stack-CustomS3AutoDeleteObjectsCustomResource-aQx9cuDO6bZz",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:16:19.289+0000",
+  "CodeSize": 2169,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awsc-ProviderframeworkisCompl-FRhjCu9F3qQu",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awsc-ProviderframeworkisCompl-FRhjCu9F3qQu",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:45.919+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awsc-ProviderframeworkonTimeo-2pEnPO4ScQJt",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awsc-ProviderframeworkonTimeo-2pEnPO4ScQJt",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:45.887+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awscdkawseksK-Handler886CB40B-Clv729ffnfYm",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awscdkawseksK-Handler886CB40B-Clv729ffnfYm",
+  "Runtime": "python3.13",
+  "MemorySize": 1024,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:48:44.304+0000",
+  "CodeSize": 7590,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AwsCliLayerF44AAF94:4"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:PetsiteEKSkubectlBF07E0C9:2"
+   }
+  ]
+ },
+ {
+  "FunctionName": "rds-seeder",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:rds-seeder",
+  "Runtime": "python3.13",
+  "MemorySize": 256,
+  "Timeout": 300,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:29:03.672+0000",
+  "CodeSize": 24418914,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroPython:13"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Microservices-Microservic-CustomCDKBucketDeploymen-MINrgehFTFiW",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservic-CustomCDKBucketDeploymen-MINrgehFTFiW",
+  "Runtime": "python3.13",
+  "MemorySize": 1024,
+  "Timeout": 900,
+  "Architectures": [
+   "arm64"
+  ],
+  "LastModified": "2026-12-21T20:09:06.129+0000",
+  "CodeSize": 6163,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:WaggleAINutritionKbKbDocsAwsCliLayerE4ECE82C:3"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awscdk-OnEventHandler42BEBAE0-fRY31I2ORpdi",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awscdk-OnEventHandler42BEBAE0-fRY31I2ORpdi",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:20.792+0000",
+  "CodeSize": 422290,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:NodeProxyAgentLayer924C1971:2"
+   }
+  ]
+ },
+ {
+  "FunctionName": "cwsyn-petsite-canary-eabb1ebc-063f-40a1-9aa6-3f06be7183d4",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:cwsyn-petsite-canary-eabb1ebc-063f-40a1-9aa6-3f06be7183d4",
+  "Runtime": "nodejs20.x",
+  "MemorySize": 960,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:08:51.181+0000",
+  "CodeSize": 1420,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:Synthetics:66"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-ImageBuildGateFunction51-bswYZkQumQyR",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-ImageBuildGateFunction51-bswYZkQumQyR",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:17:18.150+0000",
+  "CodeSize": 342,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-rResourceCleanupFunction-KBjJ4HoUNAMr",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-rResourceCleanupFunction-KBjJ4HoUNAMr",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 300,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:48.973+0000",
+  "CodeSize": 1787,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-deletion-result-checker",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-deletion-result-checker",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:19.193+0000",
+  "CodeSize": 288,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Microservices-Microservic-CustomS3AutoDeleteObject-8sMo43qHJAy7",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservic-CustomS3AutoDeleteObject-8sMo43qHJAy7",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:08:48.802+0000",
+  "CodeSize": 2169,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "user-creator",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:user-creator",
+  "Runtime": "python3.13",
+  "MemorySize": 256,
+  "Timeout": 300,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:36.746+0000",
+  "CodeSize": 24418732,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroPython:13"
+   }
+  ]
+ },
+ {
+  "FunctionName": "OneObservability-CustomS3AutoDeleteObjectsCustomRe-O1POYgfFRnOb",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CustomS3AutoDeleteObjectsCustomRe-O1POYgfFRnOb",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:12:47.951+0000",
+  "CodeSize": 2169,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-cleanup-completion",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-cleanup-completion",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 300,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:19.171+0000",
+  "CodeSize": 1899,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Core-Stack-CustomVpcRestrictDefaultSGCustomResourc-jULUUg10SRzN",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Core-Stack-CustomVpcRestrictDefaultSGCustomResourc-jULUUg10SRzN",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:16:33.449+0000",
+  "CodeSize": 2725,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-AWSCDKCfnUtilsProviderCustomR-Tp0EvR2xzKkR",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-AWSCDKCfnUtilsProviderCustomR-Tp0EvR2xzKkR",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:15.731+0000",
+  "CodeSize": 2507,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "cwsyn-housekeeping-canary-a5cfb2ea-04e5-4bc1-b6e1-56a4ba703ce9",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:cwsyn-housekeeping-canary-a5cfb2ea-04e5-4bc1-b6e1-56a4ba703ce9",
+  "Runtime": "nodejs20.x",
+  "MemorySize": 960,
+  "Timeout": 840,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:08:48.910+0000",
+  "CodeSize": 1445,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:Synthetics:66"
+   }
+  ]
+ },
+ {
+  "FunctionName": "OneObservability-CDK-bucket-cleanup",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-bucket-cleanup",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 300,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:19.000+0000",
+  "CodeSize": 700,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-ImageBuildGateProviderfr-qxI0nt4bFGTA",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-ImageBuildGateProviderfr-qxI0nt4bFGTA",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:18:16.470+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-CustomAWSCDKOpenIdConnectProv-AsyJ8ayO2uBM",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-CustomAWSCDKOpenIdConnectProv-AsyJ8ayO2uBM",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:16.939+0000",
+  "CodeSize": 3603,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-cross-region-stack-ops",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-cross-region-stack-ops",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:19.601+0000",
+  "CodeSize": 665,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-cdk-stack-lister",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-cdk-stack-lister",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:19.083+0000",
+  "CodeSize": 1121,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-ImageBuildGateProviderfr-r5gifu3MGeIX",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-ImageBuildGateProviderfr-r5gifu3MGeIX",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:17:37.818+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "traffic-generator-node",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:traffic-generator-node",
+  "Runtime": "nodejs22.x",
+  "MemorySize": 128,
+  "Timeout": 90,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:35.803+0000",
+  "CodeSize": 3068690,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroJs:8"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Microservices-Microservic-ProviderframeworkonEvent-7EPxUEA4I56o",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservic-ProviderframeworkonEvent-7EPxUEA4I56o",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:28.471+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-rCDKOutputRetrieverFunction-XznLGd09Nb4W",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-rCDKOutputRetrieverFunction-XznLGd09Nb4W",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:58:17.499+0000",
+  "CodeSize": 2006,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "petfood-stock-processor-node",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:petfood-stock-processor-node",
+  "Runtime": "nodejs22.x",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:35.903+0000",
+  "CodeSize": 2934077,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroJs:8"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-ImageBuildGateProviderfr-MD7umvFziprQ",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-ImageBuildGateProviderfr-MD7umvFziprQ",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:17:37.828+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "OneObservability-CDK-cleanup-monitor",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:OneObservability-CDK-cleanup-monitor",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T18:59:23.126+0000",
+  "CodeSize": 2271,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Storage-StorageStack-LogRetentionaae0aa3c5b4d4f87b-Qs59rvv6Ngbc",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Storage-StorageStack-LogRetentionaae0aa3c5b4d4f87b-Qs59rvv6Ngbc",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:32.335+0000",
+  "CodeSize": 1539,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Microservices-Microservic-WaggleAIAutoReloadReload-OLoaMycpPNyQ",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservic-WaggleAIAutoReloadReload-OLoaMycpPNyQ",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 120,
+  "Architectures": [
+   "arm64"
+  ],
+  "LastModified": "2026-12-21T20:09:06.980+0000",
+  "CodeSize": 819,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awsc-ProviderframeworkonEvent-ovpJn7gR3Pjq",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awsc-ProviderframeworkonEvent-ovpJn7gR3Pjq",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:52:46.852+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "Microservices-Microservice-OneObse-Handler886CB40B-uSdxAcGDes0I",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservice-OneObse-Handler886CB40B-uSdxAcGDes0I",
+  "Runtime": "python3.13",
+  "MemorySize": 1024,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:00.697+0000",
+  "CodeSize": 7590,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AwsCliLayerF44AAF94:5"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:kubectl290BBFC9:3"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awsc-ProviderframeworkonEvent-SIBguUiQwKna",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awsc-ProviderframeworkonEvent-SIBguUiQwKna",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 900,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:29:44.675+0000",
+  "CodeSize": 5591,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "dynamo-capacity-test",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:dynamo-capacity-test",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:35.694+0000",
+  "CodeSize": 3066,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   }
+  ]
+ },
+ {
+  "FunctionName": "petfood-image-generator-python",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:petfood-image-generator-python",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:37.021+0000",
+  "CodeSize": 41007644,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroPython:13"
+   }
+  ]
+ },
+ {
+  "FunctionName": "petupdater-node",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:petupdater-node",
+  "Runtime": "nodejs22.x",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:36.051+0000",
+  "CodeSize": 3847129,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroJs:8"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Applications-ContainersSt-ImageBuildGateIsComplete-OSxz6eHtmyNc",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Applications-ContainersSt-ImageBuildGateIsComplete-OSxz6eHtmyNc",
+  "Runtime": "python3.13",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:17:18.112+0000",
+  "CodeSize": 661,
+  "PackageType": "Zip"
+ },
+ {
+  "FunctionName": "petfood-cleanup-processor-node",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:petfood-cleanup-processor-node",
+  "Runtime": "nodejs22.x",
+  "MemorySize": 128,
+  "Timeout": 30,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:09:35.813+0000",
+  "CodeSize": 2001,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:LambdaInsightsExtension:56"
+   },
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:AWSOpenTelemetryDistroJs:8"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Compute-ComputeStack-awsc-IsCompleteHandler7073F4D-rTAu8HsHpp9O",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Compute-ComputeStack-awsc-IsCompleteHandler7073F4D-rTAu8HsHpp9O",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 60,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T19:28:20.793+0000",
+  "CodeSize": 422290,
+  "PackageType": "Zip",
+  "Layers": [
+   {
+    "Arn": "arn:aws:lambda:us-east-2:<account>:layer:NodeProxyAgentLayer924C1971:2"
+   }
+  ]
+ },
+ {
+  "FunctionName": "Microservices-Microservic-AWS679f53fac002430cb0da5-IBalluya2jFR",
+  "FunctionArn": "arn:aws:lambda:us-east-2:<account>:function:Microservices-Microservic-AWS679f53fac002430cb0da5-IBalluya2jFR",
+  "Runtime": "nodejs24.x",
+  "MemorySize": 128,
+  "Timeout": 120,
+  "Architectures": [
+   "x86_64"
+  ],
+  "LastModified": "2026-12-21T20:08:48.737+0000",
+  "CodeSize": 87148,
+  "PackageType": "Zip"
+ }
+]

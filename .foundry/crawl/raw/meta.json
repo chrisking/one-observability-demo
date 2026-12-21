@@ -1,0 +1,26 @@
+{
+ "captured": "2026-12-21T20:38:16Z",
+ "region": "us-east-2",
+ "profile": "foundry-readonly",
+ "stacks": [
+  "Core-Stack",
+  "Applications-ContainersStack",
+  "Storage-StorageStack",
+  "Compute-ComputeStack",
+  "Microservices-Microservice",
+  "Core-GlobalStack",
+  "OneObservability"
+ ],
+ "calls": [
+  "cloudformation:describe_stacks",
+  "cloudformation:list_stack_resources",
+  "lambda:list_functions",
+  "ecs:list_clusters",
+  "ecs:list_services",
+  "synthetics:describe_canaries",
+  "resourcegroupstaggingapi:get_resources"
+ ],
+ "stacks_not_in_region": [
+  "Core-GlobalStack"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "arn:aws:ecs:us-east-2:<account>:cluster/PetsiteECS-cluster": [
+  "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petsearch-java",
+  "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petfood-rs",
+  "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/petlistadoption-py",
+  "arn:aws:ecs:us-east-2:<account>:service/PetsiteECS-cluster/payforadoption-go"
+ ]
+}

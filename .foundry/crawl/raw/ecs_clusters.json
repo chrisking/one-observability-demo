@@ -1,0 +1,3 @@
+[
+ "arn:aws:ecs:us-east-2:<account>:cluster/PetsiteECS-cluster"
+]
