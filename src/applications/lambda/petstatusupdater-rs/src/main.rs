@@ -10,6 +10,7 @@ mod request;
 mod telemetry;
 
 use std::collections::HashMap;
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use aws_lambda_events::apigw::{ApiGatewayProxyRequest, ApiGatewayProxyResponse};
@@ -187,6 +188,12 @@ impl App {
             show(&update.pettype),
             update.availability
         );
+        // A failed stdout write must not change the response: the table is already written.
+        let _ = writeln!(
+            std::io::stdout().lock(),
+            "{}",
+            emf_metric(&show(&update.pettype), update.availability, now_ms())
+        );
         Ok(success())
     }
 
@@ -277,6 +284,31 @@ fn show(v: &Option<AttributeValue>) -> String {
     }
 }
 
+/// The CloudWatch Embedded Metric Format document written to stdout, on one line, after each
+/// successful update: one `PetStatusUpdates` count with dimensions `PetType` and `Availability`.
+/// Keys are written in the spec's order.
+fn emf_metric(pettype: &str, availability: &str, timestamp_ms: u64) -> String {
+    format!(
+        concat!(
+            r#"{{"_aws":{{"Timestamp":{},"CloudWatchMetrics":[{{"Namespace":"PetAdoptions","#,
+            r#""Dimensions":[["PetType","Availability"]],"#,
+            r#""Metrics":[{{"Name":"PetStatusUpdates","Unit":"Count"}}]}}]}},"#,
+            r#""PetType":{},"Availability":{},"PetStatusUpdates":1}}"#
+        ),
+        timestamp_ms,
+        serde_json::Value::from(pettype),
+        serde_json::Value::from(availability),
+    )
+}
+
+/// The current time in milliseconds since the epoch.
+fn now_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
+        .unwrap_or(0)
+}
+
 /// `{statusCode: 200, body: "success"}`; the struct adds empty headers and
 /// `isBase64Encoded: false`, which API Gateway treats the same.
 fn success() -> ApiGatewayProxyResponse {
@@ -335,6 +367,41 @@ mod tests {
         assert_eq!(v["headers"], serde_json::json!({}));
         assert_eq!(v["multiValueHeaders"], serde_json::json!({}));
         assert_eq!(v["isBase64Encoded"], false);
+    }
+
+    #[test]
+    fn emf_metric_is_one_line_with_the_spec_shape() {
+        let pettype = " Emf \"Pup\" \\ é\n";
+        let line = emf_metric(pettype, "no", 1_797_854_400_123);
+        assert!(!line.contains('\n'));
+        let v: serde_json::Value = serde_json::from_str(&line).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({
+                "_aws": {
+                    "Timestamp": 1_797_854_400_123u64,
+                    "CloudWatchMetrics": [{
+                        "Namespace": "PetAdoptions",
+                        "Dimensions": [["PetType", "Availability"]],
+                        "Metrics": [{"Name": "PetStatusUpdates", "Unit": "Count"}],
+                    }],
+                },
+                "PetType": pettype,
+                "Availability": "no",
+                "PetStatusUpdates": 1,
+            })
+        );
+        assert_eq!(
+            emf_metric("puppy", "yes", 7),
+            r#"{"_aws":{"Timestamp":7,"CloudWatchMetrics":[{"Namespace":"PetAdoptions","Dimensions":[["PetType","Availability"]],"Metrics":[{"Name":"PetStatusUpdates","Unit":"Count"}]}]},"PetType":"puppy","Availability":"yes","PetStatusUpdates":1}"#
+        );
+    }
+
+    #[test]
+    fn now_ms_is_epoch_milliseconds() {
+        let t = now_ms();
+        // After 2020-01-01 and before 2100-01-01, in milliseconds.
+        assert!(t > 1_577_836_800_000 && t < 4_102_444_800_000);
     }
 
     #[test]
