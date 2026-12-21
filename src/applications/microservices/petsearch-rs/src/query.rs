@@ -83,6 +83,7 @@ pub struct SearchParams {
     pub pet_id_alias: String,
     pub user_id: String,
     pub user_id_alias: String,
+    pub availability: String,
 }
 
 impl SearchParams {
@@ -98,6 +99,7 @@ impl SearchParams {
             pet_id_alias: p("pet_id"),
             user_id: p("userId"),
             user_id_alias: p("user_id"),
+            availability: p("availability"),
         }
     }
 
@@ -112,6 +114,12 @@ impl SearchParams {
 
     pub fn resolved_user_id(&self) -> &str {
         Self::resolve(&self.user_id, &self.user_id_alias)
+    }
+
+    /// The `availability` filter: the raw value, compared exactly (no trimming or case
+    /// folding), or `None` when absent or blank.
+    pub fn availability_filter(&self) -> Option<&str> {
+        (!is_empty_parameter(&self.availability)).then_some(self.availability.as_str())
     }
 
     pub fn query(&self) -> SearchQuery {
@@ -221,6 +229,22 @@ mod tests {
         assert_eq!(p.resolved_user_id(), "u1");
         let p = SearchParams::from_query(Some("user_id=u2"));
         assert_eq!(p.resolved_user_id(), "u2");
+    }
+
+    #[test]
+    fn availability_filter_is_exact_and_ignores_blank() {
+        let f = |q: &str| {
+            SearchParams::from_query(Some(q))
+                .availability_filter()
+                .map(str::to_string)
+        };
+        assert_eq!(f("pettype=kitten"), None);
+        assert_eq!(f("availability="), None);
+        assert_eq!(f("availability=%20%09%20"), None);
+        assert_eq!(f("availability=yes"), Some("yes".into()));
+        assert_eq!(f("availability=%20YES%20"), Some(" YES ".into()));
+        assert_eq!(f("availability=yes&availability=no"), Some("yes,no".into()));
+        assert_eq!(f("Availability=no"), None);
     }
 
     #[test]

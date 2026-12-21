@@ -300,6 +300,12 @@ impl<B: Backend> SearchService<B> {
                     filters.push((name, value.clone()));
                 }
             }
+            if let Some(availability) = params.availability_filter() {
+                Context::current()
+                    .span()
+                    .set_attribute(KeyValue::new("availability", availability.to_string()));
+                filters.push(("availability", availability.to_string()));
+            }
             let items = self.backend.scan(&table, &filters).await?;
             let mut pets = Vec::with_capacity(items.len());
             for item in &items {
@@ -458,6 +464,24 @@ mod tests {
         assert_eq!(
             *fake.calls.lock().unwrap(),
             ["/petstore/dynamodbtablename", "/petstore/imagescdnurl"]
+        );
+    }
+
+    #[tokio::test]
+    async fn availability_is_an_exact_eq_filter_anded_with_the_others() {
+        let (fake, svc) = service(vec![item("001", "puppy", "brown", "p1")]);
+        let p = SearchParams::from_query(Some("availability=%20&pettype=puppy"));
+        svc.search(&p).await.unwrap();
+        let p = SearchParams::from_query(Some("pettype=puppy&availability=Yes&availability=no"));
+        svc.search(&p).await.unwrap();
+        let scans = fake.scans.lock().unwrap();
+        assert_eq!(scans[0].1, vec![("pettype", "puppy".to_string())]);
+        assert_eq!(
+            scans[1].1,
+            vec![
+                ("pettype", "puppy".to_string()),
+                ("availability", "Yes,no".to_string())
+            ]
         );
     }
 
