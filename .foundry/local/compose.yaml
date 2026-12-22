@@ -228,6 +228,42 @@ services:
       localstack:
         condition: service_healthy
 
+  # A scripted stand-in for the CodePipeline API, part of the pipeline-retry-python oracle (and
+  # frozen with it). It records every call, which is half of that contract.
+  codepipeline-fake:
+    image: public.ecr.aws/docker/library/node:26-slim
+    command: ["node", "/fake/server.ts"]
+    volumes:
+      - ../oracle/pipeline-retry-python/fake:/fake:ro
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18087:8080"
+    networks: [default, foundry]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/_fake/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      retries: 30
+
+  # The Lambda, in AWS's Python 3.13 base image under the Runtime Interface Emulator. The CDK no
+  # longer deploys it: runtime, handler and timeout are from its last wiring, removed in dcdbf674.
+  # That set no memory size, so Lambda's default of 128 MB applied.
+  pipelineretry:
+    image: public.ecr.aws/lambda/python:3.13
+    command: ["index.handler"]
+    environment:
+      <<: *aws-local
+      AWS_ENDPOINT_URL: http://codepipeline-fake:8080
+      AWS_LAMBDA_FUNCTION_NAME: PipelineRetryFunction
+      AWS_LAMBDA_FUNCTION_TIMEOUT: "60"
+      AWS_LAMBDA_FUNCTION_MEMORY_SIZE: "128"
+    volumes:
+      - ../../src/applications/lambda/pipeline-retry-python/index.py:/var/task/index.py:ro
+    ports:
+      - "${FOUNDRY_BIND:?run through foundry/bin/with-secrets}:18086:8080"
+    networks: [default, foundry]
+    depends_on:
+      codepipeline-fake:
+        condition: service_healthy
+
 volumes:
   adot-python: {}
   adot-java: {}

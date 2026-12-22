@@ -1,0 +1,78 @@
+[
+ {
+  "version": "0",
+  "id": "00000000-0000-4000-8000-000000000009",
+  "detail-type": "CodePipeline Stage Execution State Change",
+  "source": "aws.codepipeline",
+  "account": "000000000000",
+  "time": "2026-12-22T12:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+   "arn:aws:codepipeline:us-east-1:000000000000:baseline-retry"
+  ],
+  "detail": {
+   "pipeline": "baseline-retry",
+   "execution-id": "00000000-0000-4000-8000-000000000001",
+   "stage": "build",
+   "state": "FAILED",
+   "version": 1
+  }
+ },
+ {
+  "version": "0",
+  "id": "00000000-0000-4000-8000-000000000009",
+  "detail-type": "CodePipeline Stage Execution State Change",
+  "source": "aws.codepipeline",
+  "account": "000000000000",
+  "time": "2026-12-22T12:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+   "arn:aws:codepipeline:us-east-1:000000000000:baseline-second-failure"
+  ],
+  "detail": {
+   "pipeline": "baseline-second-failure",
+   "execution-id": "00000000-0000-4000-8000-000000000001",
+   "stage": "build",
+   "state": "FAILED",
+   "version": 1
+  }
+ },
+ {
+  "version": "0",
+  "id": "00000000-0000-4000-8000-000000000009",
+  "detail-type": "CodePipeline Stage Execution State Change",
+  "source": "aws.codepipeline",
+  "account": "000000000000",
+  "time": "2026-12-22T12:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+   "arn:aws:codepipeline:us-east-1:000000000000:baseline-max"
+  ],
+  "detail": {
+   "pipeline": "baseline-max",
+   "execution-id": "00000000-0000-4000-8000-000000000001",
+   "stage": "build",
+   "state": "FAILED",
+   "version": 1
+  }
+ },
+ {
+  "version": "0",
+  "id": "00000000-0000-4000-8000-000000000009",
+  "detail-type": "CodePipeline Stage Execution State Change",
+  "source": "aws.codepipeline",
+  "account": "000000000000",
+  "time": "2026-12-22T12:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+   "arn:aws:codepipeline:us-east-1:000000000000:baseline-other-stage"
+  ],
+  "detail": {
+   "pipeline": "baseline-other-stage",
+   "execution-id": "00000000-0000-4000-8000-000000000001",
+   "stage": "build",
+   "state": "FAILED",
+   "version": 1
+  }
+ }
+]
