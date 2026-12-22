@@ -1,4 +1,6 @@
-// A scripted stand-in for the CodePipeline API (AWS JSON 1.1), with zero dependencies.
+// A scripted stand-in for the CodePipeline API, with zero dependencies. It speaks both protocols
+// AWS SDKs use for it: AWS JSON 1.1 (boto3) and Smithy RPC v2 CBOR (Rust). Calls are recorded
+// the same way for both.
 // LocalStack is not used: the contract needs exact failure histories, injected AWS errors and a
 // record of every call. State is per pipeline name, so tests never see each other's data.
 //
@@ -6,9 +8,11 @@
 //   GET    /_fake/pipelines/<name>   {calls: [{op, input}]} in arrival order
 //   DELETE /_fake/pipelines/<name>
 //   GET    /_fake/health
-//   POST   /                         the AWS API, by X-Amz-Target
+//   POST   /                         the AWS API over JSON, by X-Amz-Target
+//   POST   /service/CodePipeline_20150709/operation/<op>   the AWS API over CBOR
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { decode, encode } from "./cbor.ts";
 
 type Failure = { type: string; message?: string; status?: number; times?: number };
 type Script = {
@@ -72,13 +76,19 @@ function answer(op: string, input: Record<string, any>): object {
 }
 
 createServer(async (req, res) => {
+  const rpc = /^\/service\/CodePipeline_20150709\/operation\/(\w+)$/.exec(req.url ?? "");
   const send = (status: number, body: object, headers = {}) => {
-    res.writeHead(status, { "Content-Type": "application/x-amz-json-1.1", ...headers });
-    res.end(JSON.stringify(body));
+    res.writeHead(status, rpc
+      ? { "Content-Type": "application/cbor", "smithy-protocol": "rpc-v2-cbor" }
+      : { "Content-Type": "application/x-amz-json-1.1", ...headers });
+    res.end(rpc ? encode(body) : JSON.stringify(body));
   };
   try {
-    let text = "";
-    for await (const chunk of req) text += chunk;
+    const parts: Buffer[] = [];
+    for await (const chunk of req) parts.push(chunk);
+    const raw = Buffer.concat(parts);
+    if (rpc) return send(200, answer(rpc[1], decode(raw) as Record<string, any>));
+    const text = raw.toString("utf8");
     const control = /^\/_fake\/pipelines\/([^/]+)$/.exec(req.url ?? "");
     if (req.url === "/_fake/health") return send(200, { ok: true });
     if (control) {

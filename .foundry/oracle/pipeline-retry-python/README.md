@@ -13,7 +13,9 @@ The tests are black-box, in TypeScript, on Node's test runner with **no npm depe
 check both halves of the contract:
 - **The result** of each invocation, through AWS's Runtime Interface Emulator.
 - **The CodePipeline calls**: which, in what order, with what input. `fake/server.ts` is a scripted
-  stand-in for the API that records them. It is part of the oracle and frozen with it.
+  stand-in for the API that records them. It is part of the oracle and frozen with it. It speaks
+  JSON, which boto3 uses, and CBOR, which AWS's Rust SDK uses, and records both the same way, so
+  the contract does not depend on the protocol.
 
 **Frozen once approved.** `MANIFEST.sha256` holds the hash of every file here. Changing the oracle
 needs a new `oracle/` branch and Chris's `/approve`.
