@@ -1,0 +1,144 @@
+{
+ "baseline-retry": {
+  "stages": [
+   {
+    "stageName": "Source",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Succeeded"
+    }
+   },
+   {
+    "stageName": "build",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Failed"
+    }
+   }
+  ],
+  "executions": [
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   },
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000002",
+    "status": "Succeeded",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   }
+  ]
+ },
+ "baseline-second-failure": {
+  "stages": [
+   {
+    "stageName": "Source",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Succeeded"
+    }
+   },
+   {
+    "stageName": "build",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Failed"
+    }
+   }
+  ],
+  "executions": [
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   },
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000002",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   },
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000003",
+    "status": "Succeeded",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   }
+  ]
+ },
+ "baseline-max": {
+  "stages": [
+   {
+    "stageName": "Source",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Succeeded"
+    }
+   },
+   {
+    "stageName": "build",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Failed"
+    }
+   }
+  ],
+  "executions": [
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   },
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000002",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   },
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000003",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   }
+  ]
+ },
+ "baseline-other-stage": {
+  "stages": [
+   {
+    "stageName": "Source",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Failed"
+    }
+   },
+   {
+    "stageName": "build",
+    "actionStates": [],
+    "latestExecution": {
+     "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+     "status": "Succeeded"
+    }
+   }
+  ],
+  "executions": [
+   {
+    "pipelineExecutionId": "00000000-0000-4000-8000-000000000001",
+    "status": "Failed",
+    "startTime": 1789000000.5,
+    "lastUpdateTime": 1789000100.5
+   }
+  ]
+ }
+}

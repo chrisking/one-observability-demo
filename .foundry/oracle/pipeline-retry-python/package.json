@@ -1,0 +1,11 @@
+{
+  "name": "oracle-pipeline-retry",
+  "private": true,
+  "type": "module",
+  "description": "Behavioral contract for pipeline-retry-python. Frozen once approved; see README.md.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 contract/*.test.ts",
+    "faults": "node --test --test-concurrency=1 faults/*.test.ts"
+  }
+}

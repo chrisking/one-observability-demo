@@ -8,12 +8,15 @@ cd "$(git rev-parse --show-toplevel)"
 cfg="$HOME/.config/foundry/runtime.env"   # non-secret settings only (FOUNDRY_BIND)
 [[ -f "$cfg" ]] && { set -a; source "$cfg"; set +a; }
 host="${FOUNDRY_BIND:-127.0.0.1}"
-declare -A PORT=( [petlistadoptions-py]=18080 [petsearch-java]=18082 [petstatusupdater-node]=18084 )
+declare -A PORT=( [petlistadoptions-py]=18080 [petsearch-java]=18082 [petstatusupdater-node]=18084
+  [pipeline-retry-python]=18086 )
 # Reachability probe per oracle: an HTTP path that answers 2xx, or "tcp" for a service with no
 # such path (a Lambda under the Runtime Interface Emulator only serves its Invoke API).
-declare -A PROBE=( [petstatusupdater-node]=tcp )
+declare -A PROBE=( [petstatusupdater-node]=tcp [pipeline-retry-python]=tcp )
 # DynamoDB endpoint for oracles that read what the service wrote (LocalStack, published).
 export ORACLE_DDB_URL="${ORACLE_DDB_URL:-http://$host:14566}"
+# The fake CodePipeline API that pipeline-retry-python calls and its oracle reads.
+export ORACLE_CODEPIPELINE_URL="${ORACLE_CODEPIPELINE_URL:-http://$host:18087}"
 command -v node >/dev/null || { echo "FAIL: node not installed (oracles need Node 24+)"; exit 1; }
 for dir in .foundry/oracle/*/; do
   [[ -d "$dir/contract" ]] || continue
