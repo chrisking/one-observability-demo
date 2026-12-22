@@ -1,0 +1,6 @@
+format_version = 1
+service = "petlistadoptions-py"
+autonomy = "L2"
+required_checks = ["foundry/gate", "oracle", "shadow-zero-mismatch"]
+merge_approver = "chrisking"
+approved_in = "https://github.com/chrisking/claudefoundry/issues/111"
