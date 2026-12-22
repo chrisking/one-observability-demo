@@ -1,0 +1,24 @@
+[package]
+name = "pipeline-retry-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Rust port of pipeline-retry-python: retries a failed `build` stage of a CodePipeline"
+
+[[bin]]
+name = "pipeline-retry-rs"
+path = "src/main.rs"
+
+[dependencies]
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-codepipeline = "1"
+lambda_runtime = "1.5.1"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
