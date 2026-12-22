@@ -1,0 +1,15 @@
+# Rules for differences the shadow comparison may ignore. Every rule needs a reason;
+# the evidence pack lists them all. See docs/FOUNDRY-FORMAT.md (claudefoundry).
+# INVOKE pairs are invocation results, CALLS pairs the CodePipeline calls each side made.
+format_version = 1
+
+[[rule]]
+id = "handled-error-text"
+where = "body"
+path = "$.message"
+statuses = [500]
+methods = ["INVOKE"]
+action = "regex"
+pattern = "(?s)^Failed to retry: .+$"
+replace = "Failed to retry: <text>"
+reason = "The text after the prefix comes from Python, boto3 or the Rust SDK, and names the endpoint each side called. The approved oracle fixes only the prefix (oracle README, judgment calls), and EventBridge discards the result. The prefix, the status and the calls made are still compared."
