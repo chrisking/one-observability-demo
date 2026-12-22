@@ -1,0 +1,32 @@
+{
+ "format_version": 1,
+ "run": "20261222T211735Z-a67999",
+ "service": "pipeline-retry-python",
+ "kind": "lambda",
+ "original": "833b1175",
+ "port": "c73bf1a1",
+ "traffic": {
+  "recorded": 0,
+  "generated": 280
+ },
+ "phases": {
+  "steady": 280,
+  "codepipeline-fake-down": 6,
+  "codepipeline-fake-recovered": 6
+ },
+ "pairs": 578,
+ "requests": 578,
+ "matched": 578,
+ "mismatched": 0,
+ "normalized_by_rule": {
+  "handled-error-text": 98
+ },
+ "rules_sha256": "69eb1fac35231fff5affb8aa62ed0cb8e406415380eec112ab072021cdabe95a",
+ "mismatches": {
+  "added": [],
+  "fixed": [],
+  "normalized": [],
+  "still_open": []
+ },
+ "open": []
+}
